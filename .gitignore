@@ -1,0 +1,51 @@
+# Root ignores for the monorepo. backend/ and frontend/ keep their own .gitignore
+# for the rules specific to each stack; this file covers what spans both.
+
+# ── Secrets — nothing here may ever be committed ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# ── Local data ───────────────────────────────────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+backend/backups/
+backend/custom_tools_log.json
+
+# ── Heavy media, deliberately not in this repo ───────────────────────────────
+# ~150 MB of decorative background video. The app degrades to flat colour
+# without it; the originals live in the split repos kept as the media archive.
+frontend/public/media/video/
+
+# The internship presentation deck — not part of the product.
+frontend/deck/
+
+# ── Build output and dependencies ────────────────────────────────────────────
+node_modules/
+.next/
+out/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+tsconfig.tsbuildinfo
+frontend/screenshots/
+
+# ── Runtime logs ─────────────────────────────────────────────────────────────
+*.log
+!backend/sample.log
+uvicorn.out
+
+# ── Editor / OS ──────────────────────────────────────────────────────────────
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
