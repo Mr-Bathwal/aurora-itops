@@ -29,10 +29,14 @@
  */
 
 // Base URL of the backend (same default as api.ts).
+// NEXT_PUBLIC_ prefix = this env var is inlined into the BROWSER bundle at build time (so never put
+// a secret in it); `??` falls back only when it is null/undefined.
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 // ControlApiError: carries the HTTP status so callers can tell 401 (signed out) from 502 (host
 // unreachable).
+// WHY a custom Error subclass (cross-Q): callers can test `err instanceof ControlApiError` and read
+// `err.status` instead of parsing message text.
 export class ControlApiError extends Error {
   // Parameter properties: `public status` becomes a field automatically.
   constructor(
@@ -54,8 +58,13 @@ export class ControlApiError extends Error {
 }
 
 // request<T>: the generic fetch wrapper for authenticated calls.
+// WHY one generic wrapper (cross-Q): auth, JSON headers and error handling live in ONE place, so
+// every call below is a one-liner. NOTE: `<T>` is a compile-time promise only - the JSON is cast,
+// not validated at runtime (a schema library like zod would add that, at the cost of more code).
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // Declared first so the code after try/catch can use it.
+  // `let` without a value: assigned inside the try block, used after it (TypeScript knows it is
+  // definitely assigned because the catch always throws).
   let res: Response;
   // try/catch only around the network call.
   try {
@@ -95,6 +104,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ControlApiError(res.status, detail);
   }
   // 204 No Content has no body to parse.
+  // `undefined as T`: a type assertion so void-style calls (204 No Content) still satisfy the
+  // generic return type.
   if (res.status === 204) return undefined as T;
   // Success: parse the JSON as T.
   return res.json();
@@ -104,9 +115,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 /* ---------- types ---------- */
 
 // The signed-in user (from GET /api/auth/me).
+// type vs interface: `type` aliases are used throughout this file for plain data shapes that mirror
+// backend JSON.
 export type Session = { user_id: string; org_id: string; email: string; role: string };
 
 // Which transport a host uses (who opens the connection).
+// String-literal UNION types: the compiler only accepts these exact values, which prevents typos
+// like 'ssh ' or 'SSH'.
 export type ConnectionType = "local" | "agent" | "ssh";
 // Host lifecycle status.
 export type HostStatus = "pending" | "online" | "offline" | "error";
@@ -116,8 +131,11 @@ export type HostStatus = "pending" | "online" | "offline" | "error";
 export type Host = {
   id: string;
   name: string;
+  // connection_type decides WHO opens the connection: local = same machine, agent = the customer's
+  // agent dials OUT to us, ssh = we dial IN.
   connection_type: ConnectionType;
   status: HostStatus;
+  // os_family / os_version / hostname are null until the first successful probe fills them in.
   os_family: string | null;
   os_version: string | null;
   hostname: string | null;
@@ -125,12 +143,15 @@ export type Host = {
   last_seen_at: string | null;
   last_error: string | null;
   created_at: string;
+  // Optional fields (`?`) exist only on some endpoints (e.g. address is only for SSH hosts).
   address?: string | null;
   enrolled_at?: string | null;
 };
 
 // Response from creating an agent host: the host plus the ONE-TIME enrolment token and the install
 // command.
+// Intersection type `Host & {...}`: a Host with extra fields. The enrolment token is shown ONCE;
+// only its hash is stored server-side.
 export type NewAgentHost = Host & {
   enrol_token: string;
   enrol_expires_at: string;
@@ -176,6 +197,8 @@ export type Evaluation = {
 };
 
 // A snapshot: a dictionary of probes, plus the evaluation.
+// Snapshot = a dictionary of probe results (cpu, memory...) INTERSECTED with an optional
+// `evaluation` object computed by backend code.
 export type Snapshot = Record<string, Record<string, unknown>> & { evaluation?: Evaluation };
 
 // Background collector status (is it running, last cycle, last error).
@@ -207,6 +230,8 @@ export type RunRecord = {
 /* ---------- calls ---------- */
 
 // `control.x()` is how components talk to the authenticated backend.
+// `control` is a plain object of arrow functions (not a class): easy to import, tree-shakes and
+// mocks well in tests.
 export const control = {
   // POST /api/auth/signup: create a workspace and sign in (the cookie is set by the response).
   signup: (email: string, password: string, org_name: string) =>
@@ -225,6 +250,8 @@ export const control = {
   // POST /api/auth/logout.
   logout: () => request<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   // GET /api/auth/me: who am I? Used by useSession on every protected page.
+  // WHY me() exists (cross-Q): the session cookie is HttpOnly, so JavaScript cannot read it - the
+  // only way to know who is signed in is to ask the server.
   me: () => request<Session>("/api/auth/me"),
 
   // GET /api/hosts: the host inventory.
@@ -290,9 +317,13 @@ export const control = {
 
   // POST health check: the explicit AI health check (costs a model call, so it is a deliberate
   // button).
+  // WHY health check is a POST and separate from snapshot (cross-Q): it calls the LLM (slow, costs
+  // money, not idempotent), while snapshot is a cheap deterministic read.
   healthCheck: (id: string, query?: string) =>
     request<{ report: string; severity: string; run_id: string; host_name: string }>(
       // The optional question is URL-encoded.
+      // encodeURIComponent: escapes spaces and special characters so a free-text question cannot
+      // break the URL.
       `/api/hosts/${id}/health${query ? `?query=${encodeURIComponent(query)}` : ""}`,
       { method: "POST" }
     ),

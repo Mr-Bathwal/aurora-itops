@@ -12,6 +12,8 @@
 // and still
 // authorises every request.
 // 'use client': this file uses hooks, so it must run in the browser (a Client Component boundary).
+// WHY a hook that asks the server (cross-Q): the cookie is HttpOnly, so client JavaScript can not
+// read it; the backend's /api/auth/me is the only source of truth.
 "use client";
 
 // React hooks used here.
@@ -45,6 +47,7 @@ export type SessionStatus = "loading" | "authenticated" | "anonymous";
 // useSession: ask the backend who is signed in, once on mount.
 export function useSession() {
   // The session object (user id, org id, email, role) or null.
+  // `Session | null` union: null = nobody (yet) signed in; avoids a fake empty-object session.
   const [session, setSession] = useState<Session | null>(null);
   // Starts as 'loading' until the first answer arrives.
   const [status, setStatus] = useState<SessionStatus>("loading");
@@ -104,6 +107,8 @@ export function useSession() {
 
   // refresh(): a stable function (useCallback with no deps) that bumps reloadKey to force a re-
   // check.
+  // WHY useCallback (cross-Q): keeps `refresh` the SAME function between renders, so a component
+  // that lists it in a dependency array does not re-run its effect on every render.
   const refresh = useCallback(() => setReloadKey((k) => k + 1), []);
 
   // signOut(): call POST /api/auth/logout, then clear local state.
@@ -128,6 +133,8 @@ export function useSession() {
 // useRequireSession: the GUARD. Wrap a protected page with this; it redirects anonymous visitors to
 // /login.
 /** Redirects to /login when the session check comes back anonymous. */
+// WHY a guard HOOK and not middleware/proxy.ts (cross-Q): the session cookie belongs to the
+// backend's origin, so the Next server never sees it and cannot check it before rendering.
 export function useRequireSession() {
   // Reuse useSession.
   const state = useSession();

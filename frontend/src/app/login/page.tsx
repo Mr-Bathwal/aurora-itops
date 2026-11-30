@@ -37,6 +37,8 @@ import { ControlApiError, control } from "@/lib/control-api";
 // useSession: to detect an already signed-in visitor.
 import { useSession } from "@/hooks/use-session";
 
+// WHY ONE PAGE FOR BOTH (cross-Q): a separate /signup route would duplicate the whole form;
+// toggling `mode` in place is less code and friendlier.
 /** Sign in / create an account.
  *
  * One page, two modes. A separate /signup route would duplicate the whole form to change a
@@ -50,6 +52,8 @@ export default function LoginPage() {
   // Only the session status is needed.
   const { status } = useSession();
   // One page, two modes: login or signup. A string-literal union type.
+  // Union type 'login' | 'signup': TypeScript will reject any other string, so the mode can never
+  // be invalid.
   const [mode, setMode] = useState<"login" | "signup">("login");
   // Controlled input state: email.
   const [email, setEmail] = useState("");
@@ -58,6 +62,8 @@ export default function LoginPage() {
   // Controlled input state: organisation name (signup only).
   const [orgName, setOrgName] = useState("");
   // busy: true while the request runs (disables the button, shows a spinner).
+  // `busy` doubles as the guard against double-clicks AND the loading UI flag (one piece of state,
+  // two jobs).
   const [busy, setBusy] = useState(false);
   // Error text for the red alert.
   const [error, setError] = useState<string | null>(null);
@@ -68,6 +74,8 @@ export default function LoginPage() {
   useEffect(() => {
     // If authenticated, send them to /hosts. replace (not push) keeps /login out of the back-button
     // history.
+    // WHY replace() not push() (cross-Q): the login page should not stay in the back-button history
+    // after signing in.
     if (status === "authenticated") router.replace("/hosts");
   }, [status, router]);
 
@@ -81,6 +89,8 @@ export default function LoginPage() {
    *  the gap shows up. */
   // submit: used by the form's onSubmit AND the button's onClick. The event is optional because the
   // button calls it without one.
+  // WHY submit has an optional event (cross-Q): it is called from onSubmit (Enter key) and from
+  // onClick (button) - base-ui's Button does not trigger native form submit, so both are wired.
   async function submit(e?: React.FormEvent) {
     // preventDefault stops the browser's own form submission (a full page reload).
     e?.preventDefault();
@@ -118,8 +128,12 @@ export default function LoginPage() {
   // canSubmit: derived on every render (not stored in state). Email must look non-trivial, the
   // password needs 8+ characters when signing up (1+ when logging in), and nothing may be in
   // flight.
+  // WHY derived and not useState (cross-Q): canSubmit can always be computed from
+  // email/password/mode/busy, so storing it would risk it getting out of sync.
   const canSubmit =
     email.trim().length > 3 &&
+    // Signup needs an 8+ character password; login only needs something non-empty (the server
+    // checks the real password).
     password.length >= (mode === "signup" ? 8 : 1) &&
     !busy;
 
@@ -142,16 +156,24 @@ export default function LoginPage() {
         scrim="radial-gradient(46% 44% at 50% 46%, rgba(3,5,7,0.88), rgba(3,5,7,0.42) 64%, transparent 100%)"
       />
 
+      {/* motion.div = a framer-motion animated div: starts invisible and 16px lower, */}
+      {/* animates to visible / in place over 0.45 s (entrance animation). `ease` is a cubic- */}
+      {/* bezier curve. */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
         className="w-full max-w-[420px]"
       >
+        {/* Header block: a small 'eyebrow' label, the big heading and a one-line description */}
+        {/* - their text switches with `mode`. */}
         <div className="mb-7 text-center">
           <div className="mb-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-brand">
             {mode === "login" ? "Welcome back" : "Get started"}
           </div>
+          {/* Gradient headline trick: set a gradient as the background, clip it to the text */}
+          {/* with background-clip: text, and make the text fill transparent so the gradient */}
+          {/* shows through. (WebKit-prefixed copies are for Safari/Chrome.) */}
           <h1
             className="font-heading font-bold"
             style={{
@@ -166,6 +188,7 @@ export default function LoginPage() {
           >
             {mode === "login" ? "Sign in to Aurora Ops" : "Create your workspace"}
           </h1>
+          {/* Sub-heading: different explanation for each mode (ternary on `mode`). */}
           <p className="mt-3 text-[14px] leading-[1.6] text-muted-foreground">
             {mode === "login"
               ? "Your fleet, your run history, and every agent you have deployed."
@@ -173,16 +196,25 @@ export default function LoginPage() {
           </p>
         </div>
 
+        {/* <form onSubmit={submit}>: pressing Enter in any field calls submit(). Styled as */}
+        {/* frosted glass: translucent background + backdrop-blur-2xl + soft shadow. */}
         <form
           onSubmit={submit}
           className="rounded-[20px] border border-white/10 bg-[rgba(10,14,22,0.6)] p-6 backdrop-blur-2xl"
           style={{ boxShadow: "0 24px 60px -30px rgba(0,0,0,0.9)" }}
         >
+          {/* CONDITIONAL RENDERING with &&: the Organisation field exists only in signup */}
+          {/* mode (it is not in the DOM at all in login mode). */}
           {mode === "signup" && (
             <div className="mb-4">
               <Label htmlFor="org" className="mb-1.5 block text-[13px]">Organisation</Label>
+              {/* `relative` wrapper so the icon can be absolutely positioned INSIDE the */}
+              {/* input's left padding. */}
               <div className="relative">
                 <Building2 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" size={15} />
+                {/* CONTROLLED INPUT: value comes from state, onChange writes back to state */}
+                {/* (React is the single source of truth). autoComplete hints let password */}
+                {/* managers fill it correctly. */}
                 <Input
                   id="org"
                   value={orgName}
@@ -195,6 +227,9 @@ export default function LoginPage() {
             </div>
           )}
 
+          {/* Email field: type='email' + required give free browser validation; Label */}
+          {/* htmlFor/Input id link them for accessibility (clicking the label focuses the */}
+          {/* input). */}
           <div className="mb-4">
             <Label htmlFor="email" className="mb-1.5 block text-[13px]">Email</Label>
             <div className="relative">
@@ -212,6 +247,8 @@ export default function LoginPage() {
             </div>
           </div>
 
+          {/* Password field: type='password' masks the text; autoComplete is 'new-password' */}
+          {/* on signup (offers to generate one) and 'current-password' on login. */}
           <div className="mb-5">
             <Label htmlFor="password" className="mb-1.5 block text-[13px]">Password</Label>
             <div className="relative">
@@ -227,6 +264,8 @@ export default function LoginPage() {
                 autoComplete={mode === "signup" ? "new-password" : "current-password"}
               />
             </div>
+            {/* Live hint under the password in signup mode: counts how many more characters */}
+            {/* are needed (and pluralises 'character(s)'). */}
             {mode === "signup" && password.length > 0 && password.length < 8 && (
               <p className="mt-1.5 text-[12px] text-warn">
                 {8 - password.length} more character{8 - password.length === 1 ? "" : "s"} needed.
@@ -234,6 +273,8 @@ export default function LoginPage() {
             )}
           </div>
 
+          {/* Error alert: only rendered when `error` is set; role='alert' makes screen */}
+          {/* readers announce it immediately. */}
           {error && (
             <div
               role="alert"
@@ -243,12 +284,15 @@ export default function LoginPage() {
             </div>
           )}
 
+          {/* Submit button: disabled until canSubmit; onClick calls submit() because this */}
+          {/* Button does not do native form submission (see submit()). */}
           <Button
             type="submit"
             onClick={() => void submit()}
             disabled={!canSubmit}
             className="w-full gap-1.5 bg-grad text-[#0c0f14] hover:brightness-110 disabled:opacity-50"
           >
+            {/* While busy show a spinning Loader2 icon, otherwise the label + arrow icon. */}
             {busy ? (
               <Loader2 className="animate-spin" size={16} />
             ) : (
@@ -259,6 +303,8 @@ export default function LoginPage() {
             )}
           </Button>
 
+          {/* Mode switch link: flips login <-> signup and clears any error. type='button' so */}
+          {/* it never submits the form. */}
           <p className="mt-4 text-center text-[13px] text-muted-foreground">
             {mode === "login" ? "No account yet?" : "Already have one?"}{" "}
             <button

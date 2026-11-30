@@ -10,6 +10,9 @@
 // the activity log
 //       -> toast -> loading false (in finally, so it ALWAYS resets).
 // 'use client': hooks and state, so this runs in the browser.
+// WHY a custom hook (cross-Q): the 'call API -> track loading/error -> save to history -> toast'
+// routine is identical for all three agents, so it is written once and reused (no copy-paste in
+// three components).
 "use client";
 
 // useState: local state inside the hook.
@@ -41,6 +44,8 @@ const RUN_LABEL: Record<RunnableAgent, string> = {
 };
 
 // useRunAgent(agentKey): one instance per agent card. Returns run(), data, loading and error.
+// One INSTANCE per agent: calling useRunAgent('health') and useRunAgent('log') gives two
+// independent sets of state.
 export function useRunAgent(agentKey: RunnableAgent) {
   // The last successful result (report + trace) or null.
   const [data, setData] = useState<AgentReport | null>(null);
@@ -50,9 +55,12 @@ export function useRunAgent(agentKey: RunnableAgent) {
   const [error, setError] = useState<string | null>(null);
   // Select ONLY the `add` action from the store. A selector means this hook re-renders only if
   // `add` changes (it never does).
+  // WHY a selector `(s) => s.add` (cross-Q): subscribing only to the function means this component
+  // does NOT re-render when the history list changes.
   const add = useActivityStore((s) => s.add);
 
   // run(): the function the button calls. `query` is optional.
+  // run() is async: it awaits the network call; `query` only matters for the health agent.
   async function run(query?: string) {
     // Show the spinner.
     setLoading(true);
@@ -85,12 +93,16 @@ export function useRunAgent(agentKey: RunnableAgent) {
     // Network error, a 4xx/5xx ApiError, or anything else thrown above.
     } catch (e) {
       // Use the Error's message when there is one.
+      // `e instanceof Error` narrows the unknown caught value to something with a .message (catch
+      // variables are `unknown` in strict TypeScript).
       const message = e instanceof Error ? e.message : "Something went wrong";
       // Show it inline.
       setError(message);
       // And as an error toast.
       toast.error(`${RUN_LABEL[agentKey]} failed`, { description: message });
       // Return null so callers can tell it failed.
+      // WHY return null instead of throwing (cross-Q): the error is already shown (inline + toast);
+      // returning null lets the caller continue without its own try/catch.
       return null;
     // finally runs on success AND failure, so the spinner can never get stuck.
     } finally {
@@ -101,6 +113,8 @@ export function useRunAgent(agentKey: RunnableAgent) {
 
   // Return an object and give it an explicit type with `as`, so callers see the exact signature of
   // run().
+  // WHY the explicit `as {...}` type (cross-Q): it documents the hook's public contract and keeps
+  // the inferred return type from widening.
   return { run, data, loading, error } as {
     run: (query?: string) => Promise<AgentReport | null>;
     data: AgentReport | null;
