@@ -1,9 +1,27 @@
+// =====================================================================================
+// FILE: components/run/report-card.tsx  -  THE REPORT CARD (status chip + report text + exact
+// numbers)
+// =====================================================================================
+// KEYWORDS: props with an optional prop (kv?), conditional rendering, list rendering with
+// key={row.label},
+//           `cn` for severity colours, Prose (a minimal renderer for the model's text: paragraphs
+// and bold only, NO
+//           dangerouslySetInnerHTML, so model output can never inject markup).
+// WHAT YOU SEE: title + outcome chip (from inferOutcome), the report text, and below it key-value
+// rows parsed from the
+// tools' raw output.
+// cn(): conditional class names.
 import { cn } from "@/lib/utils";
+// StatusBadge: the coloured chip for ok / warn / crit.
 import { StatusBadge } from "@/components/aurora/status";
+// Prose: renders model text safely (paragraphs and bold).
 import { Prose } from "@/components/aurora/prose";
+// Severity type.
 import type { Severity } from "@/lib/outcome";
+// KvRow type from parse-trace.
 import type { KvRow } from "@/lib/parse-trace";
 
+// ReportCard: props are destructured in the parameter list.
 export function ReportCard({
   title,
   severity,
@@ -15,8 +33,14 @@ export function ReportCard({
   severity: Severity;
   label: string;
   report: string;
+  // kv is OPTIONAL (the ? means it may be undefined); only health and backup have rows.
   kv?: KvRow[];
 }) {
+  // RENDER: a panel with a glowing top line; a header with the title and the StatusBadge showing
+  // the outcome label; the body with the report as Prose; and, if there are rows, a list built with
+  // kv.map where each row shows a label on the left and a value on the right whose colour comes
+  // from its severity (green, amber or red via cn). key={row.label} is safe because labels are
+  // unique within a report.
   return (
     <div className="panel-deep overflow-hidden rounded-[20px] border">
       <div className="h-[2px] w-full" style={{

@@ -1,14 +1,39 @@
+// =====================================================================================
+// FILE: app/hosts/page.tsx  -  THE FLEET INVENTORY PAGE (/hosts)  [Client Component]
+// =====================================================================================
+// KEYWORDS: useRequireSession (client-side auth guard), POLLING with setInterval every 6 s inside
+// useEffect,
+//           Promise.all with a per-call .catch (one failure must not hide the host list), `active`
+// cancel flag,
+//           reloadKey pattern, useCallback, early return for loading/unauthenticated,
+// window.confirm,
+//           conditional rendering (loading / empty / list), list rendering with map + key, framer-
+// motion stagger.
+// WHY POLL: enrolment is asynchronous (the agent must start, enrol and check in), so 'awaiting
+// enrolment' must turn
+// into 'online' by itself, without anyone pressing refresh.
+// 'use client': state, effects and window APIs.
 "use client";
 
+// React hooks.
 import { useCallback, useEffect, useState } from "react";
+// next/link: client-side navigation links.
 import Link from "next/link";
+// framer-motion for the staggered row animation.
 import { motion } from "framer-motion";
+// Icons.
 import { Activity, Loader2, Plus, RefreshCw, Server, Trash2 } from "lucide-react";
+// Page header.
 import { PageHeader } from "@/components/aurora/page-header";
+// Button and `buttonVariants` (the button's class generator, used to style a Link like a button).
 import { Button, buttonVariants } from "@/components/ui/button";
+// The 'Connect a server' dialog (agent or SSH).
 import { AddHostDialog } from "@/components/hosts/add-host-dialog";
+// Small presentational pieces: connection badge, status pill, relative time ('3m ago').
 import { ConnectionBadge, StatusPill, relativeTime } from "@/components/hosts/host-status";
+// The guard hook: redirects anonymous visitors to /login.
 import { useRequireSession } from "@/hooks/use-session";
+// The authenticated API client and its types.
 import { ControlApiError, control, type CollectorStatus, type Host } from "@/lib/control-api";
 
 /** The fleet inventory — every machine this organisation has connected.
@@ -17,80 +42,137 @@ import { ControlApiError, control, type CollectorStatus, type Host } from "@/lib
  * check in), so a host that says "awaiting enrolment" has to become "online" without anyone
  * reaching for the refresh button, or the flow feels broken exactly when it is working.
  */
+// How often the list refreshes: every 6 seconds.
 const POLL_MS = 6000;
 
+// HostsPage: the default export Next.js renders for /hosts.
 export default function HostsPage() {
+  // Only the status is needed from the session hook. Renaming with `status: sessionStatus` avoids
+  // clashing with other variables.
   const { status: sessionStatus } = useRequireSession();
+  // The list of hosts, starting empty.
   const [hosts, setHosts] = useState<Host[]>([]);
+  // Collector status (the background collection health chip).
   const [collector, setCollector] = useState<CollectorStatus | null>(null);
+  // True until the first load finishes (shows the spinner).
   const [loading, setLoading] = useState(true);
+  // Error message for the red alert.
   const [error, setError] = useState<string | null>(null);
+  // Is the Add Host dialog open?
   const [showAdd, setShowAdd] = useState(false);
+  // Id of the host currently being tested (shows a spinner on its button), or null.
   const [testing, setTesting] = useState<string | null>(null);
 
   // Bumping this re-runs the effect below. The fetch lives inside the effect rather than in
   // a useCallback the effect calls, which is what the React Compiler's set-state-in-effect
   // rule wants — and the `active` guard it makes room for is worth having regardless, since
   // a poll landing after unmount would otherwise setState on a dead component.
+  // reloadKey: bumping it re-runs the effect below (a manual refresh).
   const [reloadKey, setReloadKey] = useState(0);
+  // load(): a stable function (useCallback with no deps) that bumps reloadKey. It is passed to
+  // children as onAdded and used by Refresh.
   const load = useCallback(() => setReloadKey((k) => k + 1), []);
 
+  // Polling effect.
   useEffect(() => {
+    // Do nothing until the session is confirmed authenticated (no 401 flood while the guard
+    // redirects).
     if (sessionStatus !== "authenticated") return;
+    // Cancel flag, flipped in the cleanup.
     let active = true;
 
+    // fetchAll: load the hosts AND the collector status.
     async function fetchAll() {
+      // try/catch/finally.
       try {
+        // Promise.all runs both requests IN PARALLEL. Array destructuring pulls out `hosts`
+        // (renamed `list`) and the collector result.
         const [{ hosts: list }, coll] = await Promise.all([
           control.hosts(),
+          // The collector call has its own .catch(() => null), so a collector failure cannot hide
+          // the host list.
           control.collector().catch(() => null),
         ]);
+        // Unmounted while waiting: ignore the result.
         if (!active) return;
+        // Store the hosts.
         setHosts(list);
+        // Store the collector status.
         setCollector(coll);
+        // Clear the error.
         setError(null);
+      // Any failure lands here.
       } catch (e) {
         if (!active) return;
+        // A 401 means the guard is already redirecting to /login: say nothing.
         if (e instanceof ControlApiError && e.isAuthError) return; // the guard is redirecting
+        // Otherwise show the backend's message or a generic one.
         setError(e instanceof ControlApiError ? e.message : "Could not load hosts.");
+      // finally: hide the loading spinner after the first attempt, success or failure.
       } finally {
         if (active) setLoading(false);
       }
     }
 
+    // Fetch immediately on mount...
     fetchAll();
+    // ...and then every 6 seconds. window.setInterval returns a number id.
     const id = window.setInterval(fetchAll, POLL_MS);
+    // Cleanup on unmount or before the effect re-runs.
     return () => {
+      // Stop late responses from touching state.
       active = false;
+      // Stop the timer so polling never leaks.
       window.clearInterval(id);
     };
+  // Re-run the effect when the session status or reloadKey changes.
   }, [sessionStatus, reloadKey]);
 
+  // testHost: the Test button handler.
   async function testHost(id: string) {
+    // Remember which host is being tested (spinner).
     setTesting(id);
+    // try/finally so the spinner always clears.
     try {
+      // POST /api/hosts/{id}/test.
       await control.testHost(id);
+      // Refresh the list so the status updates.
       load();
     } finally {
+      // Clear the testing state.
       setTesting(null);
     }
   }
 
+  // removeHost: delete a host.
   async function removeHost(host: Host) {
+    // window.confirm: a native confirm dialog. Cancel returns early.
     if (!window.confirm(`Remove "${host.name}"? Its history and metrics go with it.`)) return;
     try {
+      // DELETE /api/hosts/{id}.
       await control.deleteHost(host.id);
+      // Refresh the list.
       load();
     } catch (e) {
+      // Show a readable error.
       setError(e instanceof ControlApiError ? e.message : "Could not remove the host.");
     }
   }
 
+  // EARLY RETURN while the session is not authenticated. An anonymous visitor is mid-redirect, and
+  // rendering the real page would flash the heading and empty state first. Anything short of
+  // 'authenticated' shows the spinner.
   // Not just "loading". An anonymous visitor is mid-redirect, and falling through to the
   // real markup meant the guarded page rendered in full — heading, empty state and all —
   // before the navigation landed. Anything short of authenticated shows the spinner.
   if (sessionStatus !== "authenticated") return <CentredSpinner />;
 
+  // RENDER, top to bottom: PageHeader; a toolbar with 'Connect a server' (opens the dialog),
+  // 'Refresh' (calls load) and the collector chip; an error alert (role='alert' for screen readers)
+  // when there is an error; then a three-way conditional: loading -> spinner, no hosts ->
+  // EmptyState, otherwise a list of HostRow components (hosts.map with key={host.id}, wrapped in
+  // motion.div with a staggered fade-in capped at 6 rows); finally the AddHostDialog when showAdd
+  // is true.
   return (
     <div>
       <PageHeader
@@ -146,9 +228,16 @@ export default function HostsPage() {
   );
 }
 
+// HostRow: ONE row of the inventory. Props: the host, whether it is being tested, and two
+// callbacks.
 function HostRow({
   host, testing, onTest, onRemove,
 }: { host: Host; testing: boolean; onTest: () => void; onRemove: () => void }) {
+  // RENDER: name link to /hosts/{id}, a status pill and a connection badge (local / agent / ssh),
+  // then hostname, OS, address, agent version and 'seen X ago'; an error line for failed hosts and
+  // an 'awaiting enrolment' line for pending ones; on the right a Test button (spinner while
+  // testing), an Open link styled with buttonVariants (a Link inside a Button would be invalid
+  // HTML), and a Remove button hidden for the local host.
   return (
     <div className="group rounded-[16px] border border-white/10 bg-[rgba(10,14,22,0.6)] p-4 backdrop-blur-xl transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-brand/40">
       <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
@@ -210,8 +299,13 @@ function HostRow({
   );
 }
 
+// CollectorChip: shows whether background collection is healthy.
 function CollectorChip({ collector }: { collector: CollectorStatus }) {
+  // Healthy means it is running and has no last error.
   const healthy = collector.running && !collector.last_error;
+  // RENDER: a pill with a green or red dot and a text label chosen by a nested ternary: healthy ->
+  // 'Collecting every Ns', enabled but not healthy -> 'Collector stopped', otherwise 'Collector
+  // disabled'. The title (tooltip) shows the last error or the cycle count.
   return (
     <span
       className="ml-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-muted-foreground"
@@ -230,6 +324,7 @@ function CollectorChip({ collector }: { collector: CollectorStatus }) {
   );
 }
 
+// EmptyState: shown when the org has no hosts, with a call to action.
 function EmptyState({ onAdd }: { onAdd: () => void }) {
   return (
     <div className="rounded-[20px] border border-dashed border-white/12 bg-white/[0.02] px-6 py-14 text-center">
@@ -247,6 +342,7 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
   );
 }
 
+// CentredSpinner: a centred loading icon used while loading or while the guard decides.
 function CentredSpinner() {
   return (
     <div className="grid place-items-center py-20">

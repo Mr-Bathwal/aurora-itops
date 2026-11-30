@@ -1,14 +1,40 @@
+// =====================================================================================
+// FILE: app/login/page.tsx  -  SIGN IN / CREATE ACCOUNT (one page, two modes)  [Client Component]
+// =====================================================================================
+// KEYWORDS: controlled inputs (value + onChange), a mode state ('login' | 'signup'), form onSubmit
+// + preventDefault,
+//           async submit with try/catch, `busy` flag to block double submits, derived `canSubmit`,
+// redirect when
+//           already signed in (router.replace), FULL page navigation after login
+// (window.location.href),
+//           autoComplete attributes, role='alert' for errors, conditional rendering.
+// GOTCHA FOUND IN THIS FILE: the UI kit's Button (base-ui) does not take part in native form
+// submission, so a
+// type='submit' button does nothing by itself. The submit handler is therefore wired to BOTH the
+// form's onSubmit
+// (so the Enter key works) AND the button's onClick.
+// 'use client': state and effects.
 "use client";
 
+// React hooks.
 import { useEffect, useState } from "react";
+// useRouter for redirects.
 import { useRouter } from "next/navigation";
+// framer-motion for the card's entrance animation.
 import { motion } from "framer-motion";
+// Icons.
 import { ArrowRight, Loader2, Lock, Mail, Building2 } from "lucide-react";
+// UI kit Button.
 import { Button } from "@/components/ui/button";
+// UI kit Input.
 import { Input } from "@/components/ui/input";
+// UI kit Label.
 import { Label } from "@/components/ui/label";
+// Decorative background image.
 import { SkyBackdrop } from "@/components/aurora/sky-backdrop";
+// API client and its error class.
 import { ControlApiError, control } from "@/lib/control-api";
+// useSession: to detect an already signed-in visitor.
 import { useSession } from "@/hooks/use-session";
 
 /** Sign in / create an account.
@@ -17,18 +43,31 @@ import { useSession } from "@/hooks/use-session";
  * heading and one field, and the two are close enough that toggling between them in place is
  * both less code and a better experience for anyone who lands on the wrong one.
  */
+// LoginPage: the default export for /login.
 export default function LoginPage() {
+  // Router for the redirect.
   const router = useRouter();
+  // Only the session status is needed.
   const { status } = useSession();
+  // One page, two modes: login or signup. A string-literal union type.
   const [mode, setMode] = useState<"login" | "signup">("login");
+  // Controlled input state: email.
   const [email, setEmail] = useState("");
+  // Controlled input state: password.
   const [password, setPassword] = useState("");
+  // Controlled input state: organisation name (signup only).
   const [orgName, setOrgName] = useState("");
+  // busy: true while the request runs (disables the button, shows a spinner).
   const [busy, setBusy] = useState(false);
+  // Error text for the red alert.
   const [error, setError] = useState<string | null>(null);
 
   // Someone already signed in has no business on this page.
+  // Someone already signed in has no business on this page.
+  // Effect: runs when the session status changes.
   useEffect(() => {
+    // If authenticated, send them to /hosts. replace (not push) keeps /login out of the back-button
+    // history.
     if (status === "authenticated") router.replace("/hosts");
   }, [status, router]);
 
@@ -40,31 +79,57 @@ export default function LoginPage() {
    *  correctly, and then does nothing at all when clicked. Every other page in this codebase
    *  uses `onClick` for exactly that reason; this is the first form, so it is the first place
    *  the gap shows up. */
+  // submit: used by the form's onSubmit AND the button's onClick. The event is optional because the
+  // button calls it without one.
   async function submit(e?: React.FormEvent) {
+    // preventDefault stops the browser's own form submission (a full page reload).
     e?.preventDefault();
+    // Guard against double submission.
     if (busy) return;
+    // Show the spinner and disable the button.
     setBusy(true);
+    // Clear any old error.
     setError(null);
+    // try/catch around the network call.
     try {
+      // Signup mode...
       if (mode === "signup") {
+        // ...POST /api/auth/signup: creates the org, the admin user, a 'local' host and a session
+        // cookie.
         await control.signup(email, password, orgName);
+      // Login mode...
       } else {
+        // ...POST /api/auth/login: the server sets the HttpOnly session cookie in the response.
         await control.login(email, password);
       }
+      // A FULL navigation rather than router.push: every guarded page reads the session on mount,
+      // and a client-side transition could render them before the cookie has settled.
       // A full navigation rather than router.push: every guarded page reads the session on
       // mount, and a client-side transition can render them before the cookie has settled.
       window.location.href = "/hosts";
+    // Failure: show the backend's message ('Incorrect email or password.') or a generic one.
     } catch (err) {
       setError(err instanceof ControlApiError ? err.message : "Something went wrong.");
+      // Re-enable the form.
       setBusy(false);
     }
   }
 
+  // canSubmit: derived on every render (not stored in state). Email must look non-trivial, the
+  // password needs 8+ characters when signing up (1+ when logging in), and nothing may be in
+  // flight.
   const canSubmit =
     email.trim().length > 3 &&
     password.length >= (mode === "signup" ? 8 : 1) &&
     !busy;
 
+  // RENDER: a centred container; a decorative SkyBackdrop behind a glass card; a motion.div fade-
+  // in; a heading and subtitle that depend on `mode`; then a <form onSubmit={submit}> with (in
+  // signup mode only) an Organisation field, an Email field (type=email, required), a Password
+  // field (autoComplete changes between new-password and current-password) with a live 'N more
+  // characters needed' hint in signup mode; an error alert (role='alert'); the submit Button
+  // (spinner while busy, label depends on mode); and a toggle link that switches mode and clears
+  // the error.
   return (
     <div className="flex min-h-[calc(100vh-13rem)] items-center justify-center px-4">
       {/* The card below is glass — translucent fill, `backdrop-blur-2xl` — and was drawn that

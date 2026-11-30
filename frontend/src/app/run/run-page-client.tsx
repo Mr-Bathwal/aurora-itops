@@ -1,28 +1,71 @@
+// =====================================================================================
+// FILE: app/run/run-page-client.tsx  -  THE /run PAGE (specialist agents + orchestrator tabs)
+// [Client Component]
+// =====================================================================================
+// WHAT IT DOES: three agent tabs (System Health, Log Analyzer, Backup & DR) and a fourth
+// Orchestrator tab.
+// Each agent tab has a pre-run state (MascotConsole with suggestions), a loading state (skeletons)
+// and a result
+// state (ReasoningTrace + ReportCard).
+// KEYWORDS: 'use client', useState with a lazy initialiser, THREE useRunAgent hooks (one per
+// agent), a lookup table
+//           (Record<AgentTabValue, ...>) instead of if/else chains, useRef + useEffect for a ONE-
+// TIME autorun,
+//           router.replace to keep ?tab= in the URL, derived values (kv, outcome, showSkeleton,
+// showRunPanel),
+//           conditional rendering, AnimatePresence (framer-motion), props passed to child
+// components.
+// FLOW: pick tab -> type or click a suggestion -> runCurrent() -> useRunAgent().run() -> API ->
+// data -> trace
+//       parsed by parseHealthKv/parseBackupKv, outcome by inferOutcome -> render trace + report
+// card.
+// 'use client': state, effects and browser APIs are used here.
 "use client";
 
+// React hooks: state, side effects, and a ref.
 import { useEffect, useRef, useState } from "react";
+// useRouter to update the URL without a full reload.
 import { useRouter } from "next/navigation";
+// Icons.
 import { Play, RefreshCw } from "lucide-react";
+// framer-motion: AnimatePresence animates components as they leave the tree; motion.div animates a
+// div.
 import { AnimatePresence, motion } from "framer-motion";
+// Page heading component.
 import { PageHeader } from "@/components/aurora/page-header";
+// Tabs and their type guards (isAgentTab / isRunTab check that a string is a valid tab).
 import { AgentTabs, isAgentTab, isRunTab, type AgentTabValue, type RunTabValue } from "@/components/run/agent-tabs";
+// The pre-run console: a chat-like box where the operator types or picks a suggestion.
 import { MascotConsole } from "@/components/run/mascot-console";
+// Shows the agent's tool calls and results as a step-by-step trace.
 import { ReasoningTrace } from "@/components/run/reasoning-trace";
+// Shows the final report, the outcome chip and the key-value rows.
 import { ReportCard } from "@/components/run/report-card";
+// Decorative background.
 import { RunBackdrop } from "@/components/run/run-backdrop";
+// The Orchestrator tab (plain English to the router).
 import { OrchestratorConsole } from "@/components/orchestrator/orchestrator-console";
+// Loading skeleton blocks.
 import { Skeleton } from "@/components/ui/skeleton";
+// Button from the UI kit.
 import { Button } from "@/components/ui/button";
+// The hook that calls the API and records history.
 import { useRunAgent } from "@/hooks/use-run-agent";
+// inferOutcome: severity and label from the report text.
 import { inferOutcome } from "@/lib/outcome";
+// Parsers that read exact numbers from the trace.
 import { parseBackupKv, parseHealthKv } from "@/lib/parse-trace";
 
+// PLAN: what each agent will do, shown before and during a run. A Record keyed by tab, so adding a
+// tab forces a new entry.
 const PLAN: Record<AgentTabValue, string> = {
   health: "Plan: inspect CPU, memory, disk, network, and top processes; flag anything above 85%.",
   log: "Plan: read the log file, then count and summarize errors and warnings.",
   backup: "Plan: back up the data folder, then check disaster-recovery status.",
 };
 
+// SUGGESTIONS: clickable example prompts per agent. For the health agent they are real queries; for
+// the others they narrate the fixed playbook (those endpoints take no query).
 /** For the health agent these are real queries the operator can send; for the other two
  * they narrate the fixed playbook, since those endpoints take no query. */
 const SUGGESTIONS: Record<AgentTabValue, string[]> = {
@@ -36,51 +79,83 @@ const SUGGESTIONS: Record<AgentTabValue, string[]> = {
   backup: ["Back up the data folder", "Check disaster-recovery status", "Report the snapshot timestamp"],
 };
 
+// AGENT_META: display name and colour per agent.
 const AGENT_META: Record<AgentTabValue, { name: string; color: string }> = {
   health: { name: "System Health", color: "#34f5c5" },
   log: { name: "Log Analyzer", color: "#5ac8ff" },
   backup: { name: "Backup & DR", color: "#2f7fe0" },
 };
 
+// TITLE: the report card heading per agent.
 const TITLE: Record<AgentTabValue, string> = {
   health: "Health report",
   log: "Log summary",
   backup: "Backup & DR report",
 };
 
+// The component. Props come from the SERVER component page.tsx: initialTab (from ?tab=) and autorun
+// (from ?autorun=1).
 export function RunPageClient({ initialTab, autorun }: { initialTab: string | null; autorun: boolean }) {
+  // router: used to update the URL when the tab changes.
   const router = useRouter();
+  // Lazy initialiser: the function runs only on the first render. Use the URL's tab if it is valid,
+  // otherwise 'health'.
   const [activeTab, setActiveTab] = useState<RunTabValue>(() => (isRunTab(initialTab) ? initialTab : "health"));
+  // ONE useRunAgent per agent, so each tab keeps its own result, loading and error state.
   const health = useRunAgent("health");
   const log = useRunAgent("log");
   const backup = useRunAgent("backup");
+  // A lookup object so the code can say runners[agentTab].
   const runners = { health, log, backup };
 
+  // On the orchestrator tab agentTab is null: it has no runner of its own because it hands the
+  // request to one of these three on the server.
   // Null on the orchestrator tab, which has no runner of its own — it hands the request to
   // one of these three on the server side instead.
+  // isAgentTab is a TYPE GUARD: it narrows the string to health | log | backup, or null.
   const agentTab = isAgentTab(activeTab) ? activeTab : null;
+  // current = the active agent's hook object (or null on the orchestrator tab).
   const current = agentTab ? runners[agentTab] : null;
 
+  // A ref survives re-renders without causing one. Used as a flag so autorun fires only ONCE.
   const autoranRef = useRef(false);
+  // Effect with an empty dependency array: runs once after the first render.
   useEffect(() => {
+    // Already ran: do nothing (also protects against React StrictMode running effects twice in
+    // development).
     if (autoranRef.current) return;
+    // If the URL said ?autorun=1 and the tab is an agent tab...
     if (autorun && isRunTab(initialTab) && isAgentTab(initialTab)) {
+      // Flip the flag first.
       autoranRef.current = true;
+      // ...start that agent's run (used by deep links from other pages).
       runners[initialTab].run();
     }
+    // The linter wants `runners` in the dependency list, but adding it would re-run the effect; the
+    // empty array is intentional here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // handleTabChange: switch tab and keep the URL in sync.
   function handleTabChange(tab: RunTabValue) {
+    // Update state.
     setActiveTab(tab);
+    // router.replace (not push) updates ?tab= without adding a history entry; scroll:false keeps
+    // the scroll position.
     router.replace(`/run?tab=${tab}`, { scroll: false });
   }
 
+  // runCurrent: only the health endpoint accepts a query; the other two always run their fixed
+  // playbook.
   /** Only the health endpoint accepts a query; the others always run their fixed playbook. */
   function runCurrent(query?: string) {
+    // Optional chaining: do nothing if there is no current agent.
     current?.run(agentTab === "health" ? query : undefined);
   }
 
+  // DERIVED VALUES (computed each render, not stored in state): kv = the key-value rows, parsed
+  // from the trace. Nested ternary: health -> parseHealthKv, backup -> parseBackupKv, otherwise
+  // undefined.
   const kv = current?.data
     ? agentTab === "health"
       ? parseHealthKv(current.data.trace)
@@ -88,10 +163,21 @@ export function RunPageClient({ initialTab, autorun }: { initialTab: string | nu
       ? parseBackupKv(current.data.trace)
       : undefined
     : undefined;
+  // outcome = severity and label inferred from the report text (or null before a result exists).
   const outcome = current?.data ? inferOutcome(current.data.report) : null;
+  // showSkeleton: a request is in flight and there is no data yet. `!!` converts to a real boolean.
   const showSkeleton = !!current?.loading && !current?.data;
+  // showRunPanel: an agent tab with no data and not loading = show the pre-run MascotConsole.
   const showRunPanel = !!current && !current.data && !current.loading;
 
+  // RENDER, top to bottom: (1) RunBackdrop (decoration); (2) PageHeader with a subtitle that
+  // depends on the tab; (3) AgentTabs, whose onValueChange is handleTabChange; (4)
+  // OrchestratorConsole, only when no agent tab is active; (5) inside AnimatePresence, the
+  // MascotConsole pre-run state with the agent's name, colour, plan, suggestions and
+  // onRun=runCurrent (animated in/out with framer-motion); (6) the RESULTS grid, shown while
+  // loading or when data exists: on the left a Skeleton or the ReasoningTrace, on the right a
+  // Skeleton or the ReportCard (title, severity, label, report text and kv rows); (7) a 'Run again'
+  // Button, shown when data exists and disabled while loading (a spinner icon swaps in).
   return (
     <div>
       <RunBackdrop />
