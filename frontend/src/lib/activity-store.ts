@@ -12,9 +12,15 @@
 "use client";
 
 // create: Zustand's store factory. It returns a React hook.
+// WHY Zustand (cross-Q): tiny global store with NO Provider component, selectors for fine-grained
+// re-renders, and a persist middleware in three lines - Redux/Context would be heavier for one
+// list.
 import { create } from "zustand";
 // persist: middleware that saves the store to localStorage and restores it on load, so the audit
 // trail survives a refresh.
+// WHY persist (cross-Q): the history survives a page reload. LIMIT: it is per browser
+// (localStorage), so it is a convenience log; the authoritative audit trail is the backend's `runs`
+// table.
 import { persist } from "zustand/middleware";
 // Severity type reused from outcome.ts.
 import type { Severity } from "@/lib/outcome";
@@ -71,6 +77,8 @@ interface ActivityState {
 
 // Create the store. `create<ActivityState>()(...)` is Zustand's curried form that keeps TypeScript
 // inference working with middleware.
+// `create<ActivityState>()(...)`: the double call is Zustand's pattern for correct TypeScript
+// inference with middleware.
 export const useActivityStore = create<ActivityState>()(
   // Wrap it in persist so it is saved to localStorage.
   persist(
@@ -82,22 +90,30 @@ export const useActivityStore = create<ActivityState>()(
       add: (entry) =>
         // set(fn): the function receives the CURRENT state and returns the NEW partial state
         // (immutable update, never mutate).
+        // WHY a function inside set() (cross-Q): it receives the latest state, so two quick adds
+        // can never overwrite each other (no stale reads).
         set((state) => ({
           // Build a new array: the new entry first, then all the old ones...
           entries: [
             {
               ...entry,
               // Unique id from a timestamp plus a short random string.
+              // Math.random is fine here: it runs inside an ACTION (an event), not during render,
+              // so purity rules are not violated.
               id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
               // ISO timestamp.
               timestamp: new Date().toISOString(),
               // The operator label is hard-coded to the author's name in this demo (a real build
               // would use the signed-in user).
+              // HONEST NOTE: hard-coded demo operator name; a real build would use the signed-in
+              // user from useSession.
               operator: "Gourav B.",
             },
             // ...followed by the previous entries.
             ...state.entries,
           // slice(0, 200): keep only the newest 200 so localStorage cannot grow forever.
+          // Cap = 200 newest entries (the oldest fall off) so localStorage (about 5 MB limit) can
+          // not fill up.
           ].slice(0, 200),
         })),
     }),
@@ -108,6 +124,8 @@ export const useActivityStore = create<ActivityState>()(
 
 // lastRunFor: the most recent entry for one agent. `entries` is newest-first, so .find returns the
 // latest.
+// Selector-style helper: `entries` is newest-first, so .find returns the most recent run for that
+// agent.
 export function lastRunFor(entries: ActivityEntry[], agentKey: AgentKey) {
   return entries.find((e) => e.agentKey === agentKey);
 }

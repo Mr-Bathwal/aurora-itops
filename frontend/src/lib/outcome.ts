@@ -13,6 +13,10 @@
 // HONEST LIMIT: this is heuristic text scanning. The proper fix is a structured status from the
 // backend.
 // The three severities used for colours: green, amber, red.
+// WHY the frontend infers the outcome (cross-Q): the backend returns LLM prose by design, so the
+// chip colour is derived by READING it. Trade-off: heuristics can misjudge unusual wording; a
+// structured `status` field from the backend would be more robust (the evaluate() findings in
+// probes.py already provide that for the host pages).
 export type Severity = "ok" | "warn" | "crit";
 
 // The result of the inference: a severity and a short label for the chip.
@@ -33,6 +37,8 @@ const NEGATION = /\b(not|no|never|isn'?t|wasn'?t|cannot|can'?t|couldn'?t|failed|
  * loudest possible way to say the opposite of what the agent wrote. A plain `includes` cannot
  * see the "not" four words upstream; a window can. */
 // Default window of 44 characters looks back about 6-8 words.
+// `window` = how many characters before the term to inspect for a negation (default 44 = roughly
+// 6-8 words).
 function negated(text: string, term: string, window = 44): boolean {
   // Where does the term first appear?
   const i = text.indexOf(term);
@@ -51,6 +57,8 @@ function negated(text: string, term: string, window = 44): boolean {
  * error/warning counts first, then risk language, then a healthy default.
  */
 // Public function: report text in, {severity, label} out.
+// RULE ORDER IS PRIORITY: the first rule that matches wins, so the most alarming/most specific
+// signals are checked first and the 'healthy' default comes last.
 export function inferOutcome(report: string): Outcome {
   // Lower-case once so every check is case-insensitive.
   const text = report.toLowerCase();
@@ -67,6 +75,8 @@ export function inferOutcome(report: string): Outcome {
     // Label is 'At risk' if that phrase was used, otherwise 'Critical'.
     return { severity: "crit", label: text.includes("at risk") ? "At risk" : "Critical" };
   }
+// WHY unresolved/negation is checked before 'healthy' words (cross-Q): a report like 'healthy
+// overall but the issue was not resolved' must NOT show green.
 
   // RULE 3: an EXPLICITLY DENIED resolution beats every positive word later in the report.
   // Explicitly-denied resolution outranks every positive word later in the same report.
@@ -118,6 +128,7 @@ export function inferOutcome(report: string): Outcome {
     // Amber: Advisory.
     return { severity: "warn", label: "Advisory" };
   }
+// Only reached when nothing alarming matched.
 
   // RULE 7 (the happy path, only reached if nothing above matched): protected, healthy, or resolved
   // are green.
@@ -126,5 +137,7 @@ export function inferOutcome(report: string): Outcome {
   if (text.includes("resolved")) return { severity: "ok", label: "Resolved" };
   // Default: green Healthy. Because the earlier rules are the cautious ones, reaching here means no
   // bad signal was found.
+  // Default = green. KNOWN LIMITATION: an unusual failure phrase not listed above would fall
+  // through to Healthy, so the incomplete-run phrases above are kept as an explicit list.
   return { severity: "ok", label: "Healthy" };
 }

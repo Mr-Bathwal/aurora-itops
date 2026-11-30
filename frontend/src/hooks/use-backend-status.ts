@@ -10,6 +10,9 @@
 // it fails and the
 //       indicator shows offline even though the server is running.
 // 'use client': uses hooks.
+// WHY polling a cheap endpoint to learn 'online' (cross-Q): there is no push channel, and
+// /api/vitals is a few-millisecond read, so a 15 s ping is the simplest reliable heartbeat for the
+// status dot in the navbar.
 "use client";
 
 // React hooks.
@@ -20,6 +23,8 @@ import { api } from "@/lib/api";
 // intervalMs defaults to 15000 (15 s) but callers can change it.
 export function useBackendStatus(intervalMs = 15000) {
   // Tri-state: null = not checked yet, true = online, false = offline.
+  // WHY tri-state `boolean | null` (cross-Q): 'unknown yet' must look different from 'offline',
+  // otherwise the indicator flashes red on every page load.
   const [online, setOnline] = useState<boolean | null>(null);
 
   // Effect: starts polling after mount.

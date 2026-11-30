@@ -12,10 +12,16 @@
 // wording changes; the proper fix is structured JSON from the backend plus unit tests on these
 // functions.
 // Types only: TraceStep (a tool_call or tool_result) and Severity ('ok' | 'warn' | 'crit').
+// WHY parse the TOOL OUTPUTS and not the model's prose (cross-Q): tool results are deterministic
+// strings from psutil, so the numbers are exact; LLM text can round, reword or omit them. The
+// report card shows both: prose for explanation, parsed rows for facts.
 import type { TraceStep } from "@/lib/api";
 import type { Severity } from "@/lib/outcome";
 
 // toolResult: find the OUTPUT of a named tool in the trace, or null.
+// CONTRACT NOTE: these regexes depend on the exact text the backend tools return (agents.py). If a
+// tool's output format changes, the matching parser here must change too - the tool name strings
+// are the coupling.
 function toolResult(trace: TraceStep[], name: string): string | null {
   // Find the first step that is a tool_result for this tool name.
   const step = trace.find((s) => s.type === "tool_result" && s.name === name);
@@ -25,6 +31,8 @@ function toolResult(trace: TraceStep[], name: string): string | null {
 
 // severityForPercent: 90 or more is critical, 70 or more is warning, otherwise ok. (The console's
 // own colour rule, separate from the backend's thresholds.)
+// Same thresholds as the backend's defaults would give (70 warn / 90 crit are the console's display
+// rules).
 function severityForPercent(value: number): Severity {
   if (value >= 90) return "crit";
   if (value >= 70) return "warn";
@@ -57,6 +65,8 @@ export function parseHealthKv(trace: TraceStep[]): KvRow[] {
     // The agent did not call it: skip this row.
     if (!raw) continue;
     // Regex with a capture group: `([\d.]+)%` captures the number before a percent sign.
+    // Regex `([\d.]+)%`: one or more digits/dots followed by a percent sign; parentheses capture
+    // just the number.
     const match = raw.match(/([\d.]+)%/);
     // Convert the captured text to a number, or null if there was no match.
     const pct = match ? Number(match[1]) : null;
