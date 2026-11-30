@@ -1,11 +1,38 @@
+/* ===================================================================================== */
+/* FILE: src/app/globals.css  -  THE GLOBAL STYLESHEET: Tailwind v4 setup, design tokens (colours, */
+/* type scale, radii), base styles, custom utilities and all keyframe animations */
+/* ===================================================================================== */
+/* KEYWORDS: Tailwind CSS v4 (CSS-first config: @import "tailwindcss", @theme inline, @utility, */
+/* @custom-variant), CSS custom properties (variables) on :root, semantic token mapping (shadcn */
+/* names -> our palette), @layer base, CSS nesting (&::before), background-clip:text gradients, */
+/* backdrop-filter glass, @keyframes + animation, prefers-reduced-motion, WebKit scrollbar pseudo- */
+/* elements. */
+/* CROSS-Q (brief): WHY CSS variables for the palette?  A: one place to retheme, usable from both */
+/* Tailwind utilities (via @theme) and plain CSS/inline styles. WHY @theme inline?  A: Tailwind */
+/* generates utilities (bg-brand, text-muted-foreground...) from these names, and `inline` resolves */
+/* the var() references at build time. WHY only two accents (blue + mint)?  A: a deliberate design */
+/* rule - the comment on :root explains drift came from adding 'one more colour'. WHY animate only */
+/* transform/opacity/stroke-dashoffset?  A: those composite off the main thread and avoid */
+/* layout/paint cost. WHY a prefers-reduced-motion block?  A: accessibility - motion is switched off */
+/* for users who ask for it. */
+/* Tailwind v4 entry point: pulls in Tailwind's base (preflight reset), theme and utilities. */
 @import "tailwindcss";
+/* tw-animate-css: animation utility classes (animate-in, fade-in, zoom-in...) used by the shadcn */
+/* components. */
 @import "tw-animate-css";
+/* shadcn's own Tailwind additions (variants such as data-open/data-closed). */
 @import "shadcn/tailwind.css";
 
+/* Define the `dark:` variant as 'inside an element with class .dark' (class-based dark mode, not OS */
+/* preference). */
 @custom-variant dark (&:is(.dark *));
 
 /* ============ AURORA OPS theme tokens ============ */
+/* @theme inline: every --font-, --color-, --text- and --radius- variable declared here becomes a */
+/* Tailwind utility (e.g. --color-brand -> bg-brand, text-brand). */
 @theme inline {
+  /* Font families come from next/font CSS variables set in layout.tsx (--font-inter, --font- */
+  /* manrope, --font-jetbrains-mono). */
   --font-sans: var(--font-inter);
   --font-heading: var(--font-manrope);
   --font-mono: var(--font-jetbrains-mono);
@@ -22,6 +49,9 @@
   --text-h2: 2.625rem;     /* 42 — section headings */
   --text-h1: 4rem;         /* 64 — the one hero headline */
 
+  /* Semantic colours: the shadcn token names (background, foreground, card, primary, border...) */
+  /* mapped to variables defined in :root below, so classes like bg-background / text-foreground use */
+  /* our palette. */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -57,6 +87,8 @@
   /* Aurora-specific accents, exposed as Tailwind utilities (bg-brand, text-cyan, etc.) */
   --color-ink: var(--bg);
   --color-ink-2: var(--bg-2);
+  /* Aurora accent colours exposed as utilities: faint, brand (blue), brand-2 (mint), cyan alias, */
+  /* and ok/warn/crit status colours with soft (translucent) variants. */
   --color-faint: var(--faint);
   --color-brand: var(--brand);
   --color-brand-2: var(--brand-2);
@@ -68,12 +100,14 @@
   --color-crit: var(--crit);
   --color-crit-soft: var(--crit-s);
 
+  /* Surface colours (card faces) and a 'mint' alias. */
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-mint: var(--brand-2);
 
   /* Three radii and a pill, not a ramp. The reference uses 8 / 20 / 90 and essentially
      nothing else, and that restraint is a large part of why its cards read as one family. */
+  /* Corner radii: small 8px, medium 12px, large 20px (cards), extra-large 28px, pill 90px. */
   --radius-sm: 0.5rem;     /* 8 — inputs, chips */
   --radius-md: 0.75rem;    /* 12 — nested panels */
   --radius-lg: 1.25rem;    /* 20 — cards. The dominant radius on the reference */
@@ -82,6 +116,8 @@
   --radius-pill: 90px;     /* every button and label on the reference */
 }
 
+/* :root = the document element: the actual colour VALUES live here as CSS variables, available to */
+/* every element. */
 :root {
   /* Palette measured off the reference build, not sampled from a screenshot.
      Two accents and no more. Every previous revision of this file drifted because there was
@@ -92,22 +128,29 @@
      where nothing is drawn. #0C0F14 is a *surface*: the reference uses it for section
      blocks and cards, and its 4% blue is what makes those read as lit panels sitting on the
      floor rather than as holes in it. Swapping them flattens the page. */
+  /* Background colours: page floor, raised section/panel colour, third dark tone. */
   --bg: #050707;                /* page floor */
   --bg-2: #0c0f14;              /* section blocks and raised panels */
   --bg-3: #060a0d;
   --surface: #1f242c;           /* card face */
   --surface-2: #272d37;         /* raised nested panel */
   --surface-mint: #142722;      /* the mint-tinted chip behind positive labels */
+  /* Translucent whites used for glass cards (3.5% and 6% opacity). */
   --card-glass: rgba(255, 255, 255, 0.035);
   --card-glass-2: rgba(255, 255, 255, 0.06);
+  /* Hairline border colours (9% and 5.5% white). */
   --line: rgba(255, 255, 255, 0.09);
   --line-soft: rgba(255, 255, 255, 0.055);
+  /* Text colours: main text, muted text, faint text. */
   --text: #f7f9fc;
   --muted-text: #acb5c4;        /* the most-used colour on the reference, by a wide margin */
   --faint: #55657a;
+  /* The two brand accents: blue (--brand) and mint (--brand-2), plus a cyan alias kept so older */
+  /* pages still resolve. */
   --brand: #3e9cff;             /* blue */
   --brand-2: #34f5c5;           /* mint */
   --cyan: #34f5c5;              /* retained alias so existing pages keep resolving */
+  /* Brand gradients: solid (blue -> mint at 32deg) and a soft translucent version. */
   --grad: linear-gradient(32deg, #3e9cff 40%, #34f5c5);
   --grad-soft: linear-gradient(32deg, rgba(62, 156, 255, 0.16), rgba(52, 245, 197, 0.12));
   /* Two headline gradients, both applied with background-clip:text + a transparent
@@ -116,17 +159,24 @@
      across the rest, which is what dims the tail of each line without touching its opening.
      --grad-text is what every section heading below the hero uses — symmetrical, so a
      centred heading is lit in the middle and soft at both ends. */
+  /* Headline text gradients (see the comment above): --grad-h1 for the hero, --grad-text for */
+  /* section headings. */
   --grad-h1: linear-gradient(107deg, #ffffff 36%, #55657a);
   --grad-text: linear-gradient(80deg, #acb5c4, #ffffff 40%, #ffffff 60%, #acb5c4);
+  /* Status colours with their soft backgrounds: ok = mint, warn = amber, crit = rose/red. */
   --ok: #34f5c5;                /* the reference makes mint do double duty as "good" */
   --ok-s: rgba(52, 245, 197, 0.13);
   --warn: #ffc56b;
   --warn-s: rgba(255, 197, 107, 0.14);
   --crit: #ff6b81;
   --crit-s: rgba(255, 107, 129, 0.13);
+  /* Standard drop shadow for raised panels. */
   --aurora-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
 
   /* shadcn semantic mapping -> Aurora values */
+  /* shadcn semantic variables pointing at our palette: background/foreground, card, popover, */
+  /* primary (blue), secondary, muted, accent, destructive (= crit), border/input, focus ring, chart */
+  /* colours, base radius and sidebar colours. */
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--card-glass);
@@ -161,17 +211,25 @@
   --sidebar-ring: var(--ring);
 }
 
+/* @layer base: element-level default styles (lowest priority, so utility classes still override */
+/* them). */
 @layer base {
+  /* Every element: default border colour and a translucent focus outline colour via @apply. */
   * {
     @apply border-border outline-ring/50;
   }
+  /* html: body font (sans) and full height. */
   html {
     @apply font-sans h-full;
   }
+  /* body: page background/text colours, minimum viewport height and font smoothing; */
+  /* position:relative so the fixed overlays below stack correctly. */
   body {
     @apply bg-background text-foreground min-h-screen antialiased;
     position: relative;
   }
+  /* body::before: a fixed, non-interactive glow behind everything - blue lobe top-right and mint */
+  /* lobe top-left (two radial gradients). */
   body::before {
     content: "";
     position: fixed;
@@ -182,6 +240,8 @@
       radial-gradient(58% 48% at 80% -6%, rgba(62, 156, 255, 0.17), transparent 70%),
       radial-gradient(48% 42% at 10% 6%, rgba(52, 245, 197, 0.1), transparent 70%);
   }
+  /* body::after: a fixed film-grain overlay - an inline SVG feTurbulence noise (data URI) at 3.5% */
+  /* opacity with overlay blending. */
   body::after {
     content: "";
     position: fixed;
@@ -192,14 +252,19 @@
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  /* Text selection highlight colour (translucent blue). */
   ::selection {
     background: rgba(62, 156, 255, 0.3);
   }
 }
 
+/* @utility defines a custom Tailwind utility: usable as a class (e.g. class='panel-deep'), supports */
+/* variants like hover:. */
 /* ============ Aurora utilities ============ */
 
 /* Deep glass panel — overpowers matrix rain for clear result visibility */
+/* panel-deep: a near-opaque dark panel with a strong blue border and layered glows, so results stay */
+/* readable over busy animated backgrounds. */
 @utility panel-deep {
   background: rgba(4, 4, 16, 0.98);
   border-color: rgba(62, 156, 255, 0.82);
@@ -215,6 +280,8 @@
   -webkit-backdrop-filter: blur(32px);
 }
 
+/* text-grad: gradient-coloured text (clip the gradient to the glyphs and make the text colour */
+/* transparent). */
 @utility text-grad {
   background-image: var(--grad);
   background-clip: text;
@@ -222,6 +289,7 @@
   color: transparent;
 }
 
+/* bg-grad / bg-grad-soft: the brand gradients as background utilities. */
 @utility bg-grad {
   background-image: var(--grad);
 }
@@ -231,6 +299,7 @@
 }
 
 /* Hero headline scale — the one place type goes bigger than in-page headers */
+/* text-hero: fluid hero headline size - clamp(min, preferred, max) scales with the viewport width. */
 @utility text-hero {
   font-size: clamp(2.75rem, 2vw + 2.25rem, 4.75rem);
   line-height: 1.04;
@@ -240,7 +309,11 @@
 /* Glassmorphism 2.0 — frosted-glass card material with a radial spotlight that tracks the
    cursor via --spot-x/--spot-y (set per-element by useMousePosition, unlike `.spot` below
    which is driven by a single document-level listener keyed off --mx/--my). */
+/* glass-panel: frosted-glass card (blur, hairline border, translucent fill) with a cursor-following */
+/* spotlight. */
 @utility glass-panel {
+  /* Needs position:relative + overflow:hidden so the spotlight pseudo-element is clipped to the */
+  /* rounded card. */
   position: relative;
   overflow: hidden;
   /* --radius-lg, not --radius-2xl. At 36px this rounded harder than every other card on the
@@ -249,11 +322,14 @@
   border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
+  /* backdrop-filter blur gives the frosted effect (the -webkit- prefix is for Safari). */
   backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 24px 70px -24px rgba(0, 0, 0, 0.8);
+  /* CSS nesting: &::before is the spotlight layer - a radial gradient centred at --spot-x/--spot-y */
+  /* (set from JS by useMousePosition); invisible until hover. */
   &::before {
     content: "";
     position: absolute;
@@ -268,9 +344,11 @@
       transparent 65%
     );
   }
+  /* Show the spotlight while hovering the card. */
   &:hover::before {
     opacity: 1;
   }
+  /* Direct children sit above the spotlight (z-index 1). */
   & > * {
     position: relative;
     z-index: 1;
@@ -279,6 +357,8 @@
 
 /* Composites a full-bleed video/photo backdrop into the page's own --bg color so it
    reads as atmosphere behind glass panels, not a foreign layer bolted on top. */
+/* media-scrim: a gradient from translucent to the page colour laid over a video/photo so it blends */
+/* into the page. */
 @utility media-scrim {
   position: absolute;
   inset: 0;
@@ -286,6 +366,8 @@
   pointer-events: none;
 }
 
+/* spot: the lighter spotlight effect driven by --mx/--my (set from a document-level listener); used */
+/* on rows/cards. */
 @utility spot {
   position: relative;
   overflow: hidden;
@@ -304,11 +386,14 @@
   }
 }
 
+/* rise: entrance animation - starts invisible and 14px low, animates to rest; `forwards` keeps the */
+/* end state. */
 @utility rise {
   opacity: 0;
   transform: translateY(14px);
   animation: aurora-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
+/* rise-d1..d4: stagger delays (0.05s - 0.26s) for children of a list. */
 @utility rise-d1 {
   animation-delay: 0.05s;
 }
@@ -322,6 +407,8 @@
   animation-delay: 0.26s;
 }
 
+/* dot: a small circular status indicator; dot-ok/warn/crit colour it with a soft ring (box-shadow); */
+/* dot-live adds a pulsing ring. */
 @utility dot {
   width: 8px;
   height: 8px;
@@ -345,6 +432,7 @@
   animation: aurora-pulse 2.2s infinite;
 }
 
+/* aurora-drift: a slow floating background movement. */
 @utility aurora-drift {
   animation: aurora-drift 11s ease-in-out infinite alternate;
 }
@@ -363,6 +451,8 @@
 /* The slow drift of the plasma behind the closing CTA. 28s, because the whole illusion is
  * light moving of its own accord — anything fast enough to track reads as a loading spinner
  * and turns the button into something that looks busy rather than ready. */
+/* aura-spin: a 360deg rotation keyframe used by the slow plasma behind the closing call-to-action */
+/* (28s linear loop). */
 @keyframes aura-spin {
   to {
     transform: rotate(360deg);
@@ -373,12 +463,14 @@
   animation: aura-spin 28s linear infinite;
 }
 
+/* Reduced motion: stop that rotation. */
 @media (prefers-reduced-motion: reduce) {
   .aura-spin {
     animation: none;
   }
 }
 
+/* steps-glass: three very soft radial gradients behind the 'steps' band so it doesn't look flat. */
 @utility steps-glass {
   background-image:
     radial-gradient(34% 60% at 9% 0%, rgba(228, 228, 228, 0.043), rgba(228, 228, 228, 0) 100%),
@@ -386,6 +478,8 @@
     radial-gradient(28% 54% at 62% 98%, rgba(52, 245, 197, 0.039), rgba(52, 245, 197, 0) 100%);
 }
 
+/* Keyframes: aurora-rise (to visible/at rest), aurora-pulse (ring grows and fades), aurora-drift */
+/* (slow translate + scale). */
 @keyframes aurora-rise {
   to {
     opacity: 1;
@@ -410,6 +504,7 @@
 /* The auto-remediate backdrop's slow breath. Scaled past 1 at both ends so the drift never
    pulls a hard edge of the bitmap into frame, and slow enough (48s) that it reads as the room
    being alive rather than as something moving. */
+/* plexus-drift: a 48s slow zoom/pan of the auto-remediate backdrop. */
 @keyframes plexus-drift {
   0% {
     transform: scale(1.06) translate3d(0, 0, 0);
@@ -421,10 +516,12 @@
     transform: scale(1.06) translate3d(0, 0, 0);
   }
 }
+/* .plexus-drift applies it; will-change hints the browser to promote it to its own layer. */
 .plexus-drift {
   animation: plexus-drift 48s ease-in-out infinite;
   will-change: transform;
 }
+/* Reduced motion: no animation, fixed scale. */
 @media (prefers-reduced-motion: reduce) {
   .plexus-drift {
     animation: none;
@@ -432,6 +529,8 @@
   }
 }
 
+/* Global reduced-motion rule: anything with .rise or a rise-dN class is shown immediately */
+/* (!important beats the animation's initial hidden state). */
 @media (prefers-reduced-motion: reduce) {
   .rise,
   [class*="rise-d"] {
@@ -441,20 +540,27 @@
   }
 }
 
+/* Interactive effects (used by SVG diagrams and hover states). */
 /* ============ Interactive effects ============ */
 
+/* electric-dash: moves a dashed stroke along its path by animating stroke-dashoffset (a 'marching */
+/* ants' flow). */
 @keyframes electric-dash {
   to { stroke-dashoffset: -9; }
 }
 /* The surge along an active orchestration connection. Paths are drawn agent -> hub, so a
    decreasing offset pushes the dashes inward, reading as energy flowing to the router. */
+/* orchestration-flow: pushes dashes toward the hub along the lit orchestration cable. */
 @keyframes orchestration-flow {
   to { stroke-dashoffset: -140; }
 }
+/* hover-ring-pulse: opacity breathing 0.8 -> 0.3. */
 @keyframes hover-ring-pulse {
   0%, 100% { opacity: 0.8; }
   50% { opacity: 0.3; }
 }
+/* flowing-border: slides a 200%-wide gradient sideways (background-position) so a line appears to */
+/* flow. */
 @keyframes flowing-border {
   from { background-position: 200% 0; }
   to   { background-position: -200% 0; }
@@ -470,6 +576,7 @@
    thread; none animate layout. The reduce-motion block at the end of this section turns the
    whole set off rather than leaving a subset running. */
 
+/* glyph-beat: heartbeat scale pulses (two beats per cycle). */
 @keyframes glyph-beat {
   0%, 100% { transform: scale(1); }
   10%      { transform: scale(1.085); }
@@ -479,10 +586,13 @@
 }
 /* The trace is drawn twice: a dim full-length path and this bright short dash riding along
    it, which is what makes it read as a sweep rather than as a line that blinks. */
+/* glyph-trace: moves the bright ECG dash along the path (dashoffset). */
 @keyframes glyph-trace {
   from { stroke-dashoffset: 150; }
   to   { stroke-dashoffset: -150; }
 }
+/* glyph-rim: rim opacity breathing; glyph-sheen: a light sweep across the shield; glyph-scan: a bar */
+/* moving down the stack. */
 @keyframes glyph-rim {
   0%, 100% { opacity: 0.25; }
   50%      { opacity: 1; }
@@ -501,11 +611,13 @@
 /* The lower CTA on every card. Deliberately a ring that grows and fades rather than a
    colour throb — the button keeps one legible resting state and the pulse happens outside
    its edge, so the label never dims. */
+/* cta-pulse: a ring that grows to 104% and fades (the call-to-action pulse outside the button). */
 @keyframes cta-pulse {
   0%   { opacity: 0.55; transform: scale(1); }
   70%  { opacity: 0;    transform: scale(1.04); }
   100% { opacity: 0;    transform: scale(1.04); }
 }
+/* badge-throb: an expanding red ring around the error badge. */
 @keyframes badge-throb {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 129, 0.42); }
   60%      { box-shadow: 0 0 0 7px rgba(255, 107, 129, 0); }
@@ -514,6 +626,8 @@
    next. Transform-only, so the travelling part composites and the rail itself never
    repaints. The percentages are of the *segment*, not the rail, which is why the end value
    looks so much larger than 100%. */
+/* anchor-fall / anchor-slide: a bright segment travelling along a rail (vertical / horizontal); */
+/* anchor-node: a node's glow breathing. */
 @keyframes anchor-fall {
   0%   { transform: translateY(-140%); opacity: 0; }
   14%  { opacity: 1; }
@@ -531,6 +645,8 @@
   50%      { opacity: 1;    box-shadow: 0 0 0 5px transparent; }
 }
 
+/* Classes binding the keyframes to elements (transform-box: fill-box makes SVG transforms use the */
+/* element's own bounding box and centre). */
 .glyph-beat  { transform-box: fill-box; transform-origin: center; animation: glyph-beat 2.4s ease-in-out infinite; }
 .glyph-trace { animation: glyph-trace 2.4s linear infinite; }
 .glyph-sheen { transform-box: fill-box; animation: glyph-sheen 4.2s ease-in-out infinite; }
@@ -541,6 +657,7 @@
 .anchor-slide { animation: anchor-slide 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 .anchor-node  { animation: anchor-node 3.6s ease-in-out infinite; }
 
+/* Reduced motion: switch off ALL these decorative animations (rails stay, riders hide). */
 @media (prefers-reduced-motion: reduce) {
   .glyph-beat, .glyph-trace, .glyph-sheen, .glyph-scan,
   .cta-pulse, .badge-throb,
@@ -553,6 +670,8 @@
   .anchor-node { opacity: 0.7 !important; }
 }
 
+/* .navbar-flow-line: a 1px gradient line along the navbar's bottom edge that slides forever (200% */
+/* wide background + flowing-border). */
 .navbar-flow-line {
   pointer-events: none;
   position: absolute;
@@ -572,10 +691,15 @@
   animation: flowing-border 3.5s linear infinite;
 }
 
+/* Orchestration canvas: styles for the SVG graph on the dashboard, scoped under .orch-canvas so */
+/* they only apply inside that SVG. */
 /* ============ Orchestration canvas (scoped SVG presentation classes) ============ */
+/* Soft radial blue glow behind the graph. */
 .orch-canvas {
   background: radial-gradient(70% 80% at 50% 30%, rgba(62, 156, 255, 0.07), transparent);
 }
+/* node-card: the dark rounded node rectangles (SVG uses fill/stroke instead of background/border); */
+/* .center has a blue stroke. */
 .orch-canvas .node-card {
   fill: rgba(20, 22, 38, 0.92);
   stroke: var(--border);
@@ -584,6 +708,8 @@
 .orch-canvas .node-card.center {
   stroke: rgba(62, 156, 255, 0.5);
 }
+/* ring-ok / ring-warn / ring-crit / ring-idle: the status ring colours around a node (mint / amber */
+/* / red / grey). */
 .orch-canvas .ring-ok {
   fill: none;
   stroke: var(--ok);
@@ -608,11 +734,13 @@
   stroke-width: 1.5;
   opacity: 0.3;
 }
+/* edge: the connecting lines (translucent blue). */
 .orch-canvas .edge {
   fill: none;
   stroke: rgba(62, 156, 255, 0.28);
   stroke-width: 1.5;
 }
+/* ntitle / nsub: node title (heading font) and subtitle (mono, faint) text styles. */
 .orch-canvas .ntitle {
   font-family: var(--font-heading);
   font-size: 13px;
@@ -624,6 +752,7 @@
   font-size: 9.5px;
   fill: var(--faint);
 }
+/* nicon / nicon-c: stroked outline icons (brand mint / white for the centre). */
 .orch-canvas .nicon {
   fill: none;
   stroke: var(--brand-2);
@@ -638,6 +767,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* flow: the travelling dot with a glow. */
 .orch-canvas .flow {
   fill: var(--cyan);
   filter: drop-shadow(0 0 4px var(--cyan));
@@ -652,7 +782,10 @@
    falling midtone, dark core where the cylinder turns away, then the bounce
    light coming back up off the drawer face. That core band is what stops it
    reading as a flat grey pill. */
+/* Second :root block: the materials of the log 'rack' as CSS variables (multi-stop gradients are */
+/* easier to tune here than inline in JSX). */
 :root {
+  /* --chrome: a vertical gradient that imitates a polished metal cylinder lit from above. */
   --chrome: linear-gradient(
     180deg,
     /* A round bar lit from above, read off the reference: a narrow specular peak high up,
@@ -665,6 +798,7 @@
     #2f3841 60%, #4e5865 70%, #77828f 80%, #9aa5b3 88%,
     #525c68 95%, #090d12 100%
   );
+  /* Chassis edge, chassis face and drawer face gradients. */
   --chassis-edge: linear-gradient(160deg, #7c8794, #262c33 30%, #0c0f13 62%, #5a646f);
   --chassis-face: linear-gradient(180deg, #39414a, #1d232a 22%, #14181d 70%, #232a31);
   --drawer-face: linear-gradient(180deg, #1e242c 0%, #161b22 45%, #0e1218 100%);
@@ -675,12 +809,16 @@
 /* Firefox only. In Chrome 121+ the presence of `scrollbar-width` switches the element to
    the standard scrollbar and makes it ignore every ::-webkit-scrollbar rule below, so this
    has to stay behind a query Chrome fails. */
+/* Firefox-only scrollbar styling (Chrome 121+ would ignore the WebKit rules if `scrollbar-width` */
+/* were set, hence the feature query). */
 @supports not selector(::-webkit-scrollbar) {
   .rack-scroll {
     scrollbar-width: thin;
     scrollbar-color: #4b5560 transparent;
   }
 }
+/* WebKit scrollbar parts for .rack-scroll: width, track (groove) and thumb (handle, with a hover */
+/* state) restyled to match the metal rack. */
 .rack-scroll::-webkit-scrollbar {
   width: 10px;
 }

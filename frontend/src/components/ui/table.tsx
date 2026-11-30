@@ -1,9 +1,18 @@
+// =====================================================================================
+// FILE: ui/table.tsx  -  SEMANTIC TABLE PRIMITIVES: Table (with a horizontal-scroll wrapper),
+// TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption
+// =====================================================================================
+// KEYWORDS: real <table> markup (accessibility), overflow-x-auto wrapper so wide tables scroll on
+// small screens, hover row styles, caption-bottom, data-slot attributes.
+// CROSS-Q: WHY wrap <table> in a div?  A: a table can't scroll itself; the wrapper provides the
+// horizontal scrollbar.
 "use client"
 
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+// Table: a scroll container div around the real <table>.
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
@@ -19,6 +28,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   )
 }
 
+// TableHeader (<thead>): bottom border under header rows.
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
@@ -29,6 +39,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   )
 }
 
+// TableBody (<tbody>): no border on the last row.
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
@@ -39,6 +50,7 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   )
 }
 
+// TableFooter (<tfoot>): top border and subtle background.
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
@@ -52,6 +64,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
+// TableRow (<tr>): row border, hover and selected highlight.
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
@@ -65,6 +78,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
+// TableHead (<th>): header cell styles.
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
@@ -78,6 +92,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   )
 }
 
+// TableCell (<td>): body cell padding.
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
@@ -91,6 +106,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   )
 }
 
+// TableCaption: caption text below the table.
 function TableCaption({
   className,
   ...props

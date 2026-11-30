@@ -1,12 +1,28 @@
+// =====================================================================================
+// FILE: ui/dialog.tsx  -  MODAL DIALOG (Base UI Dialog): Dialog (root) / Trigger / Portal / Overlay
+// (backdrop) / Content / Header / Footer / Title / Description / Close
+// =====================================================================================
+// KEYWORDS: Base UI compound primitive (focus trap, Esc to close, aria-modal handled for us),
+// Portal (renders at document level), Backdrop with blur, the `render` prop (render the Close as
+// our <Button>), showCloseButton option, data-open animation classes, sr-only text for
+// accessibility.
+// CROSS-Q: WHY a library primitive for modals?  A: focus trapping, scroll lock, Esc/overlay click
+// and ARIA roles are easy to get wrong by hand. WHY Portal?  A: the dialog must escape any
+// overflow/transform ancestors. WHY `render={<Button .../>}`?  A: the close control keeps Base UI's
+// behaviour but looks like our button.
 "use client"
 
 import * as React from "react"
+// Base UI Dialog parts.
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
 import { cn } from "@/lib/utils"
+// Our Button (used to render the close control) and an X icon.
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
+// Thin wrappers: each re-exports a Base UI part with a data-slot attribute (a stable styling hook)
+// and forwards all props.
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
@@ -23,6 +39,7 @@ function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
+// DialogOverlay: the dimmed, slightly blurred full-screen backdrop behind the dialog.
 function DialogOverlay({
   className,
   ...props
@@ -39,6 +56,7 @@ function DialogOverlay({
   )
 }
 
+// DialogContent: the centred popup; `showCloseButton` (default true) adds the X button.
 function DialogContent({
   className,
   children,
@@ -48,8 +66,12 @@ function DialogContent({
   showCloseButton?: boolean
 }) {
   return (
+    // Portal: mount the dialog at the end of <body>.
     <DialogPortal>
+      {/* Backdrop first, then the popup on top. */}
       <DialogOverlay />
+      {/* Popup: fixed and centred (top/left 50% + translate -50%), max width, rounded, */}
+      {/* animated by data-open/data-closed classes. */}
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
@@ -58,10 +80,13 @@ function DialogContent({
         )}
         {...props}
       >
+        {/* The dialog's own content. */}
         {children}
+        {/* Optional close button in the top-right corner. */}
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
+            // render={<Button .../>}: render the close control as a ghost icon button.
             render={
               <Button
                 variant="ghost"
@@ -70,8 +95,10 @@ function DialogContent({
               />
             }
           >
+            {/* The X icon. */}
             <XIcon
             />
+            {/* Screen-reader-only label 'Close' (the icon has no text). */}
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
@@ -80,6 +107,7 @@ function DialogContent({
   )
 }
 
+// DialogHeader: a column for the title and description.
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -90,6 +118,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// DialogFooter: bottom action bar (reverse column on mobile, row from sm); optional Close button.
 function DialogFooter({
   className,
   showCloseButton = false,
@@ -107,7 +136,9 @@ function DialogFooter({
       )}
       {...props}
     >
+      {/* Footer content (the action buttons). */}
       {children}
+      {/* Optional outline 'Close' button. */}
       {showCloseButton && (
         <DialogPrimitive.Close render={<Button variant="outline" />}>
           Close
@@ -117,6 +148,7 @@ function DialogFooter({
   )
 }
 
+// DialogTitle: the accessible title (Base UI links it with aria-labelledby).
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
@@ -130,6 +162,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   )
 }
 
+// DialogDescription: the accessible description (aria-describedby).
 function DialogDescription({
   className,
   ...props

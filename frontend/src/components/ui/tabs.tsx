@@ -1,3 +1,13 @@
+// =====================================================================================
+// FILE: ui/tabs.tsx  -  TABS (Base UI Tabs): Tabs (root) + TabsList + TabsTrigger + TabsContent,
+// with 'default' and 'line' list variants
+// =====================================================================================
+// KEYWORDS: compound components sharing state, orientation (data-horizontal / data-vertical), cva
+// variants for the list, `group/tabs` named groups so triggers style themselves from the list's
+// variant and the active state (data-active), underline indicator via ::after.
+// CROSS-Q: WHY Base UI Tabs?  A: it provides roles, arrow-key navigation and aria wiring; we only
+// add the look.
+// 'use client': interactive primitive.
 "use client"
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
@@ -5,6 +15,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+// Tabs (root): orientation defaults to horizontal (stacked column layout).
 function Tabs({
   className,
   orientation = "horizontal",
@@ -23,6 +34,8 @@ function Tabs({
   )
 }
 
+// tabsListVariants: 'default' = filled pill container, 'line' = transparent with an underline
+// indicator.
 const tabsListVariants = cva(
   "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
   {
@@ -38,6 +51,7 @@ const tabsListVariants = cva(
   }
 )
 
+// TabsList: the row of triggers; passes its variant to children via data-variant.
 function TabsList({
   className,
   variant = "default",
@@ -53,6 +67,7 @@ function TabsList({
   )
 }
 
+// TabsTrigger: one tab button; data-active styles the selected tab (background, text, underline).
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
@@ -69,6 +84,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   )
 }
 
+// TabsContent: the panel shown for the selected tab.
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
@@ -79,4 +95,5 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   )
 }
 
+// Exports (tabsListVariants too, for reuse).
 export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }

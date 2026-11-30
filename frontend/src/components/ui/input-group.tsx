@@ -1,3 +1,14 @@
+// =====================================================================================
+// FILE: ui/input-group.tsx  -  AN INPUT WITH ADD-ONS (icons, text, buttons) INSIDE ONE BORDER:
+// InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupInput,
+// InputGroupTextarea
+// =====================================================================================
+// KEYWORDS: group semantics (role='group'), cva variants for the addon alignment (inline-start /
+// inline-end / block-start / block-end), `group/input-group` parent selectors (focus ring and
+// invalid state live on the wrapper, not the inner input), onClick that focuses the input unless a
+// button inside the addon was clicked.
+// CROSS-Q: WHY put the border on the group and strip the inner input's border?  A: the whole
+// combined control looks like one field and shows one focus ring.
 "use client"
 
 import * as React from "react"
@@ -8,6 +19,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 
+// InputGroup: the bordered wrapper (focus-within ring, invalid state).
 function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -22,6 +34,8 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// inputGroupAddonVariants: where the add-on sits (before/after the input or above/below it) and its
+// spacing.
 const inputGroupAddonVariants = cva(
   "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
   {
@@ -43,6 +57,7 @@ const inputGroupAddonVariants = cva(
   }
 )
 
+// InputGroupAddon: a decoration slot; clicking empty addon space focuses the input.
 function InputGroupAddon({
   className,
   align = "inline-start",
@@ -54,6 +69,8 @@ function InputGroupAddon({
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
+      // Click handler: ignore clicks that hit a <button> in the addon; otherwise focus the group's
+      // <input>.
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("button")) {
           return
@@ -65,6 +82,7 @@ function InputGroupAddon({
   )
 }
 
+// inputGroupButtonVariants: compact sizes for buttons inside the group.
 const inputGroupButtonVariants = cva(
   "flex items-center gap-2 text-sm shadow-none",
   {
@@ -83,6 +101,7 @@ const inputGroupButtonVariants = cva(
   }
 )
 
+// InputGroupButton: our Button with compact defaults (type 'button', ghost, size xs).
 function InputGroupButton({
   className,
   type = "button",
@@ -104,6 +123,7 @@ function InputGroupButton({
   )
 }
 
+// InputGroupText: static text add-on.
 function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -116,6 +136,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+// InputGroupInput: our Input with its own border/ring removed (the group provides them).
 function InputGroupInput({
   className,
   ...props
@@ -132,6 +153,7 @@ function InputGroupInput({
   )
 }
 
+// InputGroupTextarea: the same for a textarea.
 function InputGroupTextarea({
   className,
   ...props
