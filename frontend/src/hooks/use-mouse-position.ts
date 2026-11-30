@@ -1,14 +1,12 @@
 // FILE: src/hooks/use-mouse-position.ts - per-element cursor tracking (x, y relative to the
-// element) for glass 'spotlight' cards. KEYWORDS: ref, useCallback, onMouseMove handler returned
-// from a hook, generic element type.
+// element) for glass 'spotlight' cards.
 // 'use client'.
 "use client";
 
 import { useCallback, useRef, useState, type MouseEvent } from "react";
 
-// WHY two spotlight hooks (cross-Q): useSpotlight = one global listener keyed on a CSS class; this
-// one is scoped to ONE element via a ref (more idiomatic for a component that owns its own
-// handler).
+// WHY two spotlight hooks: useSpotlight = one global listener keyed on a CSS class; this one is
+// scoped to ONE element via a ref (more idiomatic for a component that owns its own handler).
 /** Per-element cursor tracking for glassmorphic spotlight cards. Unlike `useSpotlight`
  * (one document-level listener keyed off a shared `.spot` class), this is scoped to a
  * single element via ref — the idiomatic shape for a `<GlassCard onMouseMove>` consumer. */

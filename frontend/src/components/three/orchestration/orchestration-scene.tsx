@@ -5,13 +5,10 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: React Three Fiber scene graph, frameloop='demand' (render only when invalidated), a
-// zustand store subscription that calls invalidate(), procedural lighting with drei <Environment> +
-// <Lightformer> (no HDRI download), fixed 3D positions for the nodes.
-// CROSS-Q: WHY frameloop='demand'?  A: a dashboard stays open for hours - don't redraw 60 times a
+// DESIGN NOTE: WHY frameloop='demand'? A dashboard stays open for hours - don't redraw 60 times a
 // second when nothing moves; IdleInvalidator adds a capped 24 fps heartbeat for the slow idle
-// motion and hover/click/store changes invalidate immediately. WHY a procedural environment?  A:
-// chrome needs something to reflect; Lightformers provide it without a photographic image.
+// motion and hover/click/store changes invalidate immediately. WHY a procedural environment? Chrome
+// needs something to reflect; Lightformers provide it without a photographic image.
 // 'use client': WebGL scene.
 "use client";
 

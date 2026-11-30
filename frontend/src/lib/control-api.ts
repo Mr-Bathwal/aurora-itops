@@ -1,11 +1,6 @@
 // =====================================================================================
 // FILE: lib/control-api.ts  -  THE AUTHENTICATED API CLIENT (accounts, hosts, metrics, runs)
 // =====================================================================================
-// KEYWORDS: credentials: "include" (send the HttpOnly session cookie), CORS vs SameSite (site vs
-// origin),
-//           custom Error class with an isAuthError getter, generic request<T>, TypeScript types
-// mirroring the
-//           backend's JSON, a `control` object with one function per endpoint.
 // WHY A SECOND CLIENT: api.ts sends no credentials. Mixing them would make every call carry a
 // credentials flag that
 // only half need. Every call here is authenticated and host-scoped.
@@ -35,7 +30,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 // ControlApiError: carries the HTTP status so callers can tell 401 (signed out) from 502 (host
 // unreachable).
-// WHY a custom Error subclass (cross-Q): callers can test `err instanceof ControlApiError` and read
+// WHY a custom Error subclass: callers can test `err instanceof ControlApiError` and read
 // `err.status` instead of parsing message text.
 export class ControlApiError extends Error {
   // Parameter properties: `public status` becomes a field automatically.
@@ -58,9 +53,9 @@ export class ControlApiError extends Error {
 }
 
 // request<T>: the generic fetch wrapper for authenticated calls.
-// WHY one generic wrapper (cross-Q): auth, JSON headers and error handling live in ONE place, so
-// every call below is a one-liner. NOTE: `<T>` is a compile-time promise only - the JSON is cast,
-// not validated at runtime (a schema library like zod would add that, at the cost of more code).
+// WHY one generic wrapper: auth, JSON headers and error handling live in ONE place, so every call
+// below is a one-liner. NOTE: `<T>` is a compile-time promise only - the JSON is cast, not
+// validated at runtime (a schema library like zod would add that, at the cost of more code).
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // Declared first so the code after try/catch can use it.
   // `let` without a value: assigned inside the try block, used after it (TypeScript knows it is
@@ -250,8 +245,8 @@ export const control = {
   // POST /api/auth/logout.
   logout: () => request<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   // GET /api/auth/me: who am I? Used by useSession on every protected page.
-  // WHY me() exists (cross-Q): the session cookie is HttpOnly, so JavaScript cannot read it - the
-  // only way to know who is signed in is to ask the server.
+  // WHY me() exists: the session cookie is HttpOnly, so JavaScript cannot read it - the only way to
+  // know who is signed in is to ask the server.
   me: () => request<Session>("/api/auth/me"),
 
   // GET /api/hosts: the host inventory.
@@ -317,8 +312,8 @@ export const control = {
 
   // POST health check: the explicit AI health check (costs a model call, so it is a deliberate
   // button).
-  // WHY health check is a POST and separate from snapshot (cross-Q): it calls the LLM (slow, costs
-  // money, not idempotent), while snapshot is a cheap deterministic read.
+  // WHY health check is a POST and separate from snapshot: it calls the LLM (slow, costs money, not
+  // idempotent), while snapshot is a cheap deterministic read.
   healthCheck: (id: string, query?: string) =>
     request<{ report: string; severity: string; run_id: string; host_name: string }>(
       // The optional question is URL-encoded.

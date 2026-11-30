@@ -1,6 +1,4 @@
 // FILE: src/hooks/use-count-up.ts - animates a number from 0 up to `target` (e.g. KPI counters).
-// KEYWORDS: requestAnimationFrame, performance.now, progress 0..1, ref for the frame id, cleanup.
-// 'use client'.
 "use client";
 
 import { useEffect, useRef, useState } from "react";

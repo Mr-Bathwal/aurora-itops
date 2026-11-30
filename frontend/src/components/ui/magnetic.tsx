@@ -2,12 +2,9 @@
 // FILE: ui/magnetic.tsx  -  "MAGNETIC" HOVER EFFECT: the wrapped element is pulled toward the
 // cursor and springs back on leave
 // =====================================================================================
-// KEYWORDS: framer-motion useMotionValue + useSpring (physics-based smoothing without re-renders),
-// mouse position relative to the element centre, `strength` multiplier, wrapper only (the child's
-// own hover/click keeps working).
 // STATUS NOTE: not currently imported by any page (available primitive).
-// CROSS-Q: WHY MotionValues and not state?  A: they update the DOM transform directly, so mouse
-// moves never re-render React. WHY a spring?  A: a natural overshoot/settle feel on release.
+// DESIGN NOTE: WHY MotionValues and not state? They update the DOM transform directly, so mouse
+// moves never re-render React. WHY a spring? A natural overshoot/settle feel on release.
 // 'use client': mouse events and animation.
 "use client";
 

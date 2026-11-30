@@ -1,9 +1,7 @@
 // FILE: src/components/aurora/page-header.tsx - THE HEADER OF EVERY WORKING PAGE (eyebrow, title,
-// optional subtitle), left-aligned. KEYWORDS: design-scale tokens (var(--text-h3)), presentational
-// component, optional prop (&&).
-// WHY left-aligned and solid (cross-Q, see the note): these are tools, not landing chapters; the
-// centred shimmer gradient would fade a short two-word title to grey, which looks like a rendering
-// fault.
+// optional subtitle), left-aligned.
+// WHY left-aligned and solid: these are tools, not landing chapters; the centred shimmer gradient
+// would fade a short two-word title to grey, which looks like a rendering fault.
 /** The working pages' header.
  *
  * Shares SectionHeading's grammar — an accent eyebrow in mono caps, then the title, then a

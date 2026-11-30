@@ -2,17 +2,11 @@
 // FILE: src/components/auto-remediate/remediation-graph.tsx  -  THE ANIMATED "CHAIN" DIAGRAM (hand-
 // drawn SVG) FOR AUTO-REMEDIATION
 // =====================================================================================
-// KEYWORDS: inline SVG scene with a fixed viewBox (scales to any width), data-driven nodes/edges
-// (NODES, EDGES arrays), time-ordered 'BEATS' (delay = beat x STEP), framer-motion animating SVG
-// attributes,
-//           `pathLength={1}` + strokeDasharray/strokeDashoffset to move a 'packet of light' along a
-// curve, useInView(once) to start when scrolled into view, useReducedMotion (accessibility), re-
-// keying (`key={replayToken}`) to REPLAY an animation.
 // WHAT IT SHOWS: Log Analyzer -> Decision Router -> (Backup & DR | Network Sentinel | Disk Auditor)
 // -> Chain Supervisor -> Verdict. This mirrors the LangGraph graph in backend/auto_ops.py.
-// HONEST NOTE (kept visible in the UI): only Log Analyzer, Router, Backup & DR and Chain Supervisor
-// are 'live'. Network Sentinel and Disk Auditor are 'standby' (lanes the router can fan out to but
-// with no endpoint yet) and are drawn with a STANDBY chip, not a green pip.
+// NOTE (kept visible in the UI): only Log Analyzer, Router, Backup & DR and Chain Supervisor are
+// 'live'. Network Sentinel and Disk Auditor are 'standby' (lanes the router can fan out to but with
+// no endpoint yet) and are drawn with a STANDBY chip, not a green pip.
 // 'use client': animation hooks and browser observers.
 "use client";
 
@@ -26,8 +20,8 @@ import { DatabaseBackup, FileSearch, HardDrive, Network, ShieldCheck, Waypoints 
 
 /** The auto-remediation graph, told as a light travelling through it.
  *
- // WHY drawn SVG and not an exported image (cross-Q): one viewBox scales cleanly at every width,
- // the labels stay real selectable text, and renaming a stage needs no re-export.
+ // WHY drawn SVG and not an exported image: one viewBox scales cleanly at every width, the labels
+ // stay real selectable text, and renaming a stage needs no re-export.
  * Drawn rather than rendered: one fixed viewBox scales cleanly at every width, the labels
  * stay real text, and nothing has to be re-exported when a stage is renamed.
  *
@@ -179,8 +173,8 @@ export function RemediationGraph({ replayToken = 0 }: { replayToken?: number }) 
   // true when the user's OS asks for reduced motion (accessibility).
   const reduced = useReducedMotion();
 
-  // WHY (cross-Q): with reduced motion the choreography is skipped - the graph just appears lit,
-  // i.e. the information without the animation.
+  // WHY: with reduced motion the choreography is skipped - the graph just appears lit, i.e. the
+  // information without the animation.
   // With reduced motion the story is not told — the graph simply arrives lit, which is the
   // information without the choreography.
   // lit = animate now? (immediately for reduced motion, otherwise once in view).
@@ -368,8 +362,8 @@ export function RemediationGraph({ replayToken = 0 }: { replayToken?: number }) 
 
                 {/* Status pip — green only where the lane actually reaches an endpoint. */}
                 {/* STATUS PIP: live = a solid green dot with its own glow; standby = an */}
-                {/* empty grey ring. WHY (cross-Q): a diagram that shows an agent running */}
-                {/* when it cannot run is worse than one that admits the lane is empty. */}
+                {/* empty grey ring. WHY: a diagram that shows an agent running when it */}
+                {/* cannot run is worse than one that admits the lane is empty. */}
                 {n.status === "live" ? (
                   <>
                     <motion.circle

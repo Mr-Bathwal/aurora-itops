@@ -4,8 +4,8 @@
 // HTTP redirect on the server.
 import { redirect } from "next/navigation";
 
-// WHY keep the route at all (cross-Q, see the note): it was linked from the hero, footer and search
-// palette, and bookmarks should land somewhere sensible.
+// WHY keep the route at all: it was linked from the hero, footer and search palette, and bookmarks
+// should land somewhere sensible.
 /** The orchestrator lost its own nav slot: it is not a fourth agent, it is a way of reaching
  * the other three, so it now lives as a tab on /run beside them. This route stays because it
  * was linked from the hero, the footer and the search palette, and because anyone who

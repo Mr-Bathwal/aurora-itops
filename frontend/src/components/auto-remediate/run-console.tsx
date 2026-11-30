@@ -2,12 +2,6 @@
 // FILE: src/components/auto-remediate/run-console.tsx  -  A CHAT TRANSCRIPT FOR THE 4-STAGE AUTO-
 // REMEDIATION CHAIN
 // =====================================================================================
-// KEYWORDS: transcript UI (operator bubble -> agent bubbles), speaker lookup table, framer-motion
-// (staggered entrance, AnimatePresence for the empty state, repeating 'typing' dots), auto-scroll
-// of the transcript's own scrollTop,
-//           controlled input (Enter to send), suggestion chips, derived `empty` flag. Props down /
-// events up: the PAGE owns `history` and `loading`; this component only renders and calls onSend().
-// 'use client'.
 "use client";
 
 // useEffect + useRef for auto-scroll, useState for the input text.
@@ -33,9 +27,9 @@ export type Exchange = {
   error: string | null;
 };
 
-// WHY a transcript and not one report card (cross-Q): the output IS a conversation between four
-// parties - the operator asks and three agents answer in turn - and a single card would throw away
-// what makes the chain interesting.
+// WHY a transcript and not one report card: the output IS a conversation between four parties - the
+// operator asks and three agents answer in turn - and a single card would throw away what makes the
+// chain interesting.
 /** The console you actually drive the chain from.
  *
  * A transcript rather than a form, because the output *is* a conversation between four
@@ -140,9 +134,8 @@ export function RunConsole({
   // Ref to the scrollable transcript element.
   const scrollerRef = useRef<HTMLDivElement>(null);
 
-  // WHY scrollTo on our own element (cross-Q, see the note): `scrollIntoView` scrolls EVERY
-  // scrollable ancestor including the window, which dragged the whole page down to the console on
-  // mount.
+  // WHY scrollTo on our own element: `scrollIntoView` scrolls EVERY scrollable ancestor including
+  // the window, which dragged the whole page down to the console on mount.
   /** Keep the newest turn in view as the transcript grows — by moving the transcript's own
    *  scrollTop, never `scrollIntoView`.
    *

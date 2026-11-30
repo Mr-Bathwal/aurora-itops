@@ -1,7 +1,5 @@
 // FILE: src/components/activity/activity-kpis.tsx - THE "FLEET OVERVIEW" KPI BLOCK (total events,
 // success rate, last 24 h, top agent)
-// KEYWORDS: derived data (computed each render, no state), Array.filter / Object.entries / sort,
-// useCountUp animated numbers, decorative SVG glyph, Partial<Record<...>>.
 // 'use client': uses the useCountUp hook (state + animation frames).
 "use client";
 
@@ -10,8 +8,8 @@ import { useCountUp } from "@/hooks/use-count-up";
 // Label lookup and the entry type.
 import { AGENT_LABELS, type ActivityEntry } from "@/lib/activity-store";
 
-// WHY a module-level helper (cross-Q): a lint rule forbids impure calls like Date.now() directly in
-// the render path; keeping it outside the component also makes it testable.
+// WHY a module-level helper: a lint rule forbids impure calls like Date.now() directly in the
+// render path; keeping it outside the component also makes it testable.
 // Module-scope helper (not inlined in the component body) so the lint rule against
 // impure calls during render doesn't see a literal Date.now() in the render path.
 function isWithinLast24h(iso: string): boolean {
@@ -19,8 +17,8 @@ function isWithinLast24h(iso: string): boolean {
   return new Date(iso).getTime() >= Date.now() - 24 * 60 * 60 * 1000;
 }
 
-// Decorative 'level meter' glyph. WHY identical for every stat (cross-Q): varying it per value
-// would imply a measurement that is not being taken.
+// Decorative 'level meter' glyph. WHY identical for every stat: varying it per value would imply a
+// measurement that is not being taken.
 /** A little level-meter set beside each figure. Decorative, and deliberately identical for
  * every stat — it is a texture that marks these as live instrument readouts, not a second
  * chart. Varying it per value would imply a reading that isn't being taken. */

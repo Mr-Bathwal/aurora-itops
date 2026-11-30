@@ -1,6 +1,4 @@
 // FILE: src/hooks/use-vitals.ts - POLLS /api/vitals (CPU, memory, disk %) every few seconds.
-// KEYWORDS: polling with setInterval, `active` flag against late responses, derived `loading`,
-// effect cleanup.
 // 'use client': hooks run in the browser.
 "use client";
 
@@ -36,8 +34,8 @@ export function useVitals(intervalMs = 6000) {
     load();
     // ...then repeat every intervalMs.
     const id = setInterval(load, intervalMs);
-    // Cleanup: stop updates and clear the timer - WHY (cross-Q): otherwise the interval keeps
-    // running after navigation (a leak).
+    // Cleanup: stop updates and clear the timer - WHY: otherwise the interval keeps running after
+    // navigation (a leak).
     return () => {
       active = false;
       clearInterval(id);

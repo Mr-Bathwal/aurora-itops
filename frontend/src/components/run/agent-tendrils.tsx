@@ -3,21 +3,15 @@
 // ON ANIMATED CURVES (the nodes are real clickable buttons placed at the tips of the curves)   [NOT
 // CURRENTLY USED by any page]
 // =====================================================================================
-// KEYWORDS: requestAnimationFrame loop writing straight to the DOM through refs (NO React state per
-// frame), cubic Bezier maths (two control points swinging on sine waves), unit-normal wobble,
-// easeOutCubic grow-in driven by scroll (useScroll + useSpring read with .get()), percentage-
-// positioned HTML nodes from the same solve as the SVG path, mix-blend-mode: screen on the mascot,
-// preserveAspectRatio='none' with a locked wrapper ratio, reduced-motion fallback, separate mobile
-// list.
-// CROSS-Q: WHY compute the curve in JavaScript instead of a keyframed path/video?  A: we know
+// DESIGN NOTE: WHY compute the curve in JavaScript instead of a keyframed path/video? We know
 // exactly where the tip is every frame, so the clickable node sits exactly there - a baked
-// animation could never be clicked accurately. WHY no React state?  A: 4 moving things x 60 fps
-// would be hundreds of re-renders a second; one rAF loop updates attributes/styles directly and
-// React renders once. WHY read grow.get() instead of subscribing?  A: the loop already runs every
-// frame. WHY buttons and not links?  A: this sits on /run, so picking an agent is a tab change; a
-// link would remount the page. WHY DOM order and not z-index for layering?  A: z-index would create
-// a stacking context that isolates the screen blend and the mascot's black frame would show (see
-// the comment in the JSX).
+// animation could never be clicked accurately. WHY no React state? 4 moving things x 60 fps would
+// be hundreds of re-renders a second; one rAF loop updates attributes/styles directly and React
+// renders once. WHY read grow.get() instead of subscribing? The loop already runs every frame. WHY
+// buttons and not links? This sits on /run, so picking an agent is a tab change; a link would
+// remount the page. WHY DOM order and not z-index for layering? Z-index would create a stacking
+// context that isolates the screen blend and the mascot's black frame would show (see the comment
+// in the JSX).
 // 'use client': refs, effects and animation.
 "use client";
 

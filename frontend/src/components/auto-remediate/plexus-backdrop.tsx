@@ -2,9 +2,9 @@
 // image for /auto-remediate, via the shared SkyBackdrop (image + opacity + scrim + vignette).
 import { SkyBackdrop } from "@/components/aurora/sky-backdrop";
 
-// WHY heavier scrim here (cross-Q): the page's body copy sits directly on the backdrop (no panels),
-// so a bright node behind a 13px line would turn atmosphere into noise; it also must stay dimmer
-// than the remediation graph's own glow so the graph stays the brightest thing.
+// WHY heavier scrim here: the page's body copy sits directly on the backdrop (no panels), so a
+// bright node behind a 13px line would turn atmosphere into noise; it also must stay dimmer than
+// the remediation graph's own glow so the graph stays the brightest thing.
 /** The plexus field behind /auto-remediate.
  *
  * Held further back than the /run sky and scrimmed harder through the middle, because this

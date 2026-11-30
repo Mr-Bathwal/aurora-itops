@@ -2,11 +2,6 @@
 // FILE: src/components/auto-remediate/process-intro.tsx  -  CHAPTER 1 OF /auto-remediate: "what the
 // workflow is" (text on the left, an animated instrument panel on the right)
 // =====================================================================================
-// KEYWORDS: small ANIMATED SCENES (each a component), framer-motion (whileInView, viewport once,
-// whileHover, keyframe arrays, repeat: Infinity), useReducedMotion (accessibility: static
-// fallback), useInView, pointer-follow spotlight (onPointerMove + state),
-//           data-driven PHASES array rendered by PhaseColumn, inline SVG, CSS masks (maskImage),
-// grid layout with fractional columns.
 // STRUCTURE: ProcessIntro > [telemetry strip] [left copy] [right panel: PhaseColumn(1) | Conduit |
 // PhaseColumn(2)] [operator badge]. Phase 1 scene = LogSweepScene (a beam scanning log lines);
 // Phase 2 scene = ForkScene (the router choosing a lane).
@@ -21,9 +16,9 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 // Icons for the two phases.
 import { ScanSearch, Split } from "lucide-react";
 
-// DESIGN NOTE (cross-Q): the reference design had a red wash; red means 'failing check' (--crit)
-// everywhere else in the product, so a red glow on a healthy process would read as an alarm. It is
-// mint-into-blue instead.
+// DESIGN NOTE: the reference design had a red wash; red means 'failing check' (--crit) everywhere
+// else in the product, so a red glow on a healthy process would read as an alarm. It is mint-into-
+// blue instead.
 /** The opening chapter: the workflow explained on the left, and the chain itself as one
  * instrument panel on the right.
  *
@@ -39,8 +34,8 @@ import { ScanSearch, Split } from "lucide-react";
  * come through the card rather than stopping at its edge. They earn their colour on hover.
  */
 
-// WHY a fixed string, not random (cross-Q): Math.random() at render is impure under the React
-// Compiler rule, and a data stream that reshuffled on every re-render would look like a glitch.
+// WHY a fixed string, not random: Math.random() at render is impure under the React Compiler rule,
+// and a data stream that reshuffled on every re-render would look like a glitch.
 /* Fixed, not generated. A `Math.random()` at render is impure under the React Compiler's
    purity rule, and a data stream that reshuffles on every re-render is worse anyway — the eye
    catches the change and reads it as a glitch. */
@@ -280,8 +275,8 @@ function Conduit() {
               stream at all — it reads as one dense bar down the gutter, louder than the
               packet it is supposed to be background for. */}
           {/* The bit stream: a narrow masked box (mask fades both ends) containing vertical */}
-          {/* monospace text that slowly scrolls (`y` animates). WHY mask (cross-Q): unmasked */}
-          {/* it reads as one dense bar louder than the packet it is background for. */}
+          {/* monospace text that slowly scrolls (`y` animates). WHY mask: unmasked it reads */}
+          {/* as one dense bar louder than the packet it is background for. */}
           <div
             className="absolute inset-y-0 left-1/2 w-8 -translate-x-1/2 overflow-hidden"
             style={{
@@ -463,8 +458,8 @@ export function ProcessIntro() {
         {/* ── Right: the instrument panel ─────────────────────────────────────────────── */}
         {/* RIGHT COLUMN: the instrument panel. whileHover lifts it 5px; onPointerMove stores */}
         {/* the pointer's position relative to the panel; onPointerLeave clears it. WHY a */}
-        {/* motion value and not a Tailwind hover class (cross-Q, see the note): framer- */}
-        {/* motion owns the inline transform, and an inline style beats a class. */}
+        {/* motion value and not a Tailwind hover class: framer- motion owns the inline */}
+        {/* transform, and an inline style beats a class. */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

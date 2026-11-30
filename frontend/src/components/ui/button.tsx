@@ -1,12 +1,9 @@
 // =====================================================================================
 // FILE: ui/button.tsx  -  THE BUTTON PRIMITIVE (shadcn-style, Base UI + cva): 6 variants x 8 sizes
 // =====================================================================================
-// KEYWORDS: @base-ui/react Button (accessible button behaviour), class-variance-authority variants
-// + sizes + defaultVariants, data-slot='button', Tailwind arbitrary variants (has-data-[icon=...],
-// in-data-[slot=button-group]), cn().
-// CROSS-Q: WHY a wrapper around a primitive?  A: the primitive gives correct button semantics/focus
-// handling; our wrapper adds the design-system look. WHY `size` variants like icon-xs?  A: square
-// icon buttons need fixed widths rather than horizontal padding. WHY data-slot?  A: stable hook for
+// DESIGN NOTE: WHY a wrapper around a primitive? The primitive gives correct button semantics/focus
+// handling; our wrapper adds the design-system look. WHY `size` variants like icon-xs? Square icon
+// buttons need fixed widths rather than horizontal padding. WHY data-slot? Stable hook for
 // CSS/tests and for parent components (e.g. button-group) to style children.
 // Base UI's unstyled Button (handles disabled, keyboard and focus correctly).
 import { Button as ButtonPrimitive } from "@base-ui/react/button"

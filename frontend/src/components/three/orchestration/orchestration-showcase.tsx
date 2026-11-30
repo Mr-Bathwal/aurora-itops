@@ -4,8 +4,6 @@
 // =====================================================================================
 // STATUS NOTE: this is the ENTRY of the optional 3D set, but nothing imports it, so it is not
 // mounted anywhere.
-// KEYWORDS: next/dynamic with ssr:false (the 3D chunk is only downloaded when needed), useGpuTier
-// (detect-gpu), progressive enhancement, no layout shift (the SVG shows until the tier resolves).
 "use client";
 
 // dynamic(): code-splits the 3D chunk.

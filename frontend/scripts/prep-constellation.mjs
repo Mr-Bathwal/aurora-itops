@@ -3,10 +3,6 @@
 // watermark from the /run backdrop image by cloning a clean patch of sky over it (feathered edge)
 // and save a resized WebP
 // =====================================================================================
-// KEYWORDS: sharp composite with blend 'dest-in' (keep the patch only where the feather mask has
-// alpha), radial-gradient feather mask rendered from SVG, donor patch chosen by matching mean
-// luminance, two-pass pipeline (sharp applies resize before composite), automated check for
-// leftover mid-grey pixels.
 // NOTE: a build-time tool (not part of the web app); SRC is a machine-specific local path.
 /** Prepares the /run constellation backdrop from its generated source.
  *

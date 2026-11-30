@@ -1,8 +1,5 @@
 // FILE: src/components/layout/app-shell.tsx - THE PAGE FRAME AROUND EVERY ROUTE: navbar +
 // <main>{children}</main> + footer + the search overlay (+ the Ctrl/Cmd+K shortcut).
-// KEYWORDS: layout composition, children prop, global keyboard shortcut (document keydown) with
-// cleanup, lifting state up (searchOpen lives here because both the navbar button and the shortcut
-// open it), key-based reset.
 // 'use client': state and a global key listener.
 "use client";
 
@@ -42,9 +39,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("keydown", handleKeydown);
   }, []);
 
-  // WHY no global WebGL background any more (cross-Q, see the note): it showed through the hero as
-  // a drift of cyan specks that clashed with the star field; each section now owns its own
-  // background.
+  // WHY no global WebGL background any more: it showed through the hero as a drift of cyan specks
+  // that clashed with the star field; each section now owns its own background.
   // No sitewide WebGL wash any more. It was a second, animated, cyan-tinted atmosphere
   // sitting behind every section's own backdrop — on the hero it showed through as a drift
   // of cyan specks that had nothing to do with the star field in front of it. Sections own
@@ -65,9 +61,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
       {/* Footer. */}
       <Footer />
-      {/* SearchOverlay. WHY `key={searchOpen ? 'open' : 'closed'}` (cross-Q): changing the */}
-      {/* key REMOUNTS the component each time it opens or closes, which resets its typed */}
-      {/* query without any reset code. */}
+      {/* SearchOverlay. WHY `key={searchOpen ? 'open' : 'closed'}`: changing the key */}
+      {/* REMOUNTS the component each time it opens or closes, which resets its typed query */}
+      {/* without any reset code. */}
       <SearchOverlay key={searchOpen ? "open" : "closed"} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );

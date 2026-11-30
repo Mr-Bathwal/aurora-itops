@@ -1,19 +1,14 @@
 // =====================================================================================
 // FILE: hooks/use-session.ts  -  THE CLIENT-SIDE SESSION HOOK (useSession + useRequireSession)
 // =====================================================================================
-// KEYWORDS: custom hook, THREE-STATE status (loading / authenticated / anonymous), useEffect with
-// an `active` flag
-//           (cancel flag: no setState after unmount), HttpOnly cookie, client-side guard instead of
-// proxy.ts,
-//           reloadKey pattern to re-run an effect, useCallback, router.replace.
 // WHY CLIENT-SIDE: the session cookie is HttpOnly and set by FastAPI on ITS origin (port 8000), so
 // the Next server
 // never receives it. A server-side guard could not see it. The backend remains the source of truth
 // and still
 // authorises every request.
 // 'use client': this file uses hooks, so it must run in the browser (a Client Component boundary).
-// WHY a hook that asks the server (cross-Q): the cookie is HttpOnly, so client JavaScript can not
-// read it; the backend's /api/auth/me is the only source of truth.
+// WHY a hook that asks the server: the cookie is HttpOnly, so client JavaScript can not read it;
+// the backend's /api/auth/me is the only source of truth.
 "use client";
 
 // React hooks used here.
@@ -107,8 +102,8 @@ export function useSession() {
 
   // refresh(): a stable function (useCallback with no deps) that bumps reloadKey to force a re-
   // check.
-  // WHY useCallback (cross-Q): keeps `refresh` the SAME function between renders, so a component
-  // that lists it in a dependency array does not re-run its effect on every render.
+  // WHY useCallback: keeps `refresh` the SAME function between renders, so a component that lists
+  // it in a dependency array does not re-run its effect on every render.
   const refresh = useCallback(() => setReloadKey((k) => k + 1), []);
 
   // signOut(): call POST /api/auth/logout, then clear local state.
@@ -133,8 +128,8 @@ export function useSession() {
 // useRequireSession: the GUARD. Wrap a protected page with this; it redirects anonymous visitors to
 // /login.
 /** Redirects to /login when the session check comes back anonymous. */
-// WHY a guard HOOK and not middleware/proxy.ts (cross-Q): the session cookie belongs to the
-// backend's origin, so the Next server never sees it and cannot check it before rendering.
+// WHY a guard HOOK and not middleware/proxy.ts: the session cookie belongs to the backend's origin,
+// so the Next server never sees it and cannot check it before rendering.
 export function useRequireSession() {
   // Reuse useSession.
   const state = useSession();

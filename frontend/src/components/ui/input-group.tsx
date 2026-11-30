@@ -3,11 +3,7 @@
 // InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupInput,
 // InputGroupTextarea
 // =====================================================================================
-// KEYWORDS: group semantics (role='group'), cva variants for the addon alignment (inline-start /
-// inline-end / block-start / block-end), `group/input-group` parent selectors (focus ring and
-// invalid state live on the wrapper, not the inner input), onClick that focuses the input unless a
-// button inside the addon was clicked.
-// CROSS-Q: WHY put the border on the group and strip the inner input's border?  A: the whole
+// DESIGN NOTE: WHY put the border on the group and strip the inner input's border? The whole
 // combined control looks like one field and shows one focus ring.
 "use client"
 

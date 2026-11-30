@@ -2,14 +2,10 @@
 // FILE: src/components/home/hero-backdrop.tsx  -  THE DEEP-SPACE BACKGROUND behind the landing
 // hero: nebula photo + soft light shaft + an orbiting dot + bottom fade
 // =====================================================================================
-// KEYWORDS: next/image with fill + priority + sizes, objectPosition framing, mix-blend-mode: screen
-// (glows ADD light instead of covering it), SVG <animateMotion> + <mpath> (a dot travelling along
-// an invisible path, pure SVG/SMIL, no JS), gradient hand-off to the page background. A Server
-// Component (no 'use client').
-// CROSS-Q: WHY screen blending?  A: it can only lighten, so stars underneath stay visible through
-// the beam; normal painting buries them. WHY priority on the image?  A: it is the largest above-
-// the-fold image (LCP) - preload it. WHY sizes='100vw'?  A: it spans the full viewport width. WHY
-// SVG animateMotion and not JS?  A: declarative, GPU-friendly and zero React work.
+// DESIGN NOTE: WHY screen blending? It can only lighten, so stars underneath stay visible through
+// the beam; normal painting buries them. WHY priority on the image? It is the largest above- the-
+// fold image (LCP) - preload it. WHY sizes='100vw'? It spans the full viewport width. WHY SVG
+// animateMotion and not JS? Declarative, GPU-friendly and zero React work.
 // next/image: optimised <img> (resizing, modern formats, lazy by default).
 import Image from "next/image";
 

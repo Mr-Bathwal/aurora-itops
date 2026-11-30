@@ -2,10 +2,6 @@
 // FILE: src/app/auto-remediate/page.tsx  -  THE AUTO-REMEDIATE PAGE (/auto-remediate): a scroll-
 // told story + the console that drives the chain
 // =====================================================================================
-// KEYWORDS: Client Component page, chat-style history state (Exchange[]), API call -> inferOutcome
-// -> Zustand history -> toast, `replayToken` (bump to remount/re-animate a child), SectionBand /
-// SectionHeading layout components,
-//           four 'chapters': intro, animated graph, console, workflow chart.
 // BACKEND CHAIN BEING DRIVEN (backend/auto_ops.py, a LangGraph graph): diagnose (Log Analyzer) ->
 // decide (router: does this need Backup & DR?) -> act (Backup & DR, only if needed) -> verify
 // (supervisor writes the report).

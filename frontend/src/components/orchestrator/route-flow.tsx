@@ -1,7 +1,5 @@
 // FILE: src/components/orchestrator/route-flow.tsx - A THREE-BOX DIAGRAM: Request -> Orchestrator
-// (matched agent) -> Result. KEYWORDS: small presentational sub-components (FlowNode,
-// FlowConnector), ReactNode children, active state styling, `line-clamp-2`, HTML entities (&hellip;
-// &rarr;).
+// (matched agent) -> Result.
 // ReactNode: type for children.
 import type { ReactNode } from "react";
 // Arrow icon used as the connector.

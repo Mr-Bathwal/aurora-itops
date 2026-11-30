@@ -2,10 +2,6 @@
 // FILE: src/components/hosts/add-host-dialog.tsx  -  THE "CONNECT A SERVER" MODAL (two ways to add
 // a machine to the fleet)
 // =====================================================================================
-// KEYWORDS: modal dialog (fixed overlay, role='dialog', aria-modal), state machine `mode` ('choose'
-// | 'agent' | 'ssh' | 'enrolled'), controlled inputs, async handlers with busy/error state,
-//           one-time enrolment token (only a hash is stored server-side), Clipboard API,
-// conditional rendering with &&, small private sub-components (ErrorBox, EnrolmentInstructions).
 // THE TWO PATHS: AGENT = we give an install command, the customer's server runs it and dials OUT to
 // us (works behind NAT/firewalls, no credentials stored here).
 //                SSH   = we dial IN using a username + password/private key that we store
@@ -27,8 +23,8 @@ import { Textarea } from "@/components/ui/textarea";
 // one-time token + install command).
 import { ControlApiError, control, type NewAgentHost } from "@/lib/control-api";
 
-// WHY two real choices and not 'default + fallback' (cross-Q): agent suits anything long-lived or
-// behind a firewall; SSH suits a box nobody will install software on, or a quick trial.
+// WHY two real choices and not 'default + fallback': agent suits anything long-lived or behind a
+// firewall; SSH suits a box nobody will install software on, or a quick trial.
 /** Connecting a server, both ways.
  *
  * The two paths are presented as a genuine choice rather than a default and a fallback,
@@ -127,9 +123,8 @@ export function AddHostDialog({ onClose, onAdded }: { onClose: () => void; onAdd
       role="dialog"
       aria-modal="true"
       aria-label="Connect a server"
-      // WHY `e.target === e.currentTarget` (cross-Q): clicks that land on the dark BACKDROP close
-      // the dialog, but clicks bubbling up from inside the card do not (their target is a child
-      // element).
+      // WHY `e.target === e.currentTarget`: clicks that land on the dark BACKDROP close the dialog,
+      // but clicks bubbling up from inside the card do not (their target is a child element).
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       {/* The card itself: scrolls internally if tall (`overflow-y-auto`, max height 88vh), */}
@@ -398,9 +393,9 @@ function EnrolmentInstructions({ host, onDone }: { host: NewAgentHost; onDone: (
         {copied ? "Copied" : "Copy command"}
       </Button>
 
-      {/* WARNING box: WHY it is shown once (cross-Q) - the backend stores only a HASH of the */}
-      {/* token, so it cannot be shown again; the token is single-use and expires in an hour. */}
-      {/* Lost it? Reissue from the host page. */}
+      {/* WARNING box: WHY it is shown once - the backend stores only a HASH of the token, so */}
+      {/* it cannot be shown again; the token is single-use and expires in an hour. Lost it? */}
+      {/* Reissue from the host page. */}
       <div className="mt-4 flex gap-2 rounded-[12px] border border-warn/35 bg-warn/8 px-3.5 py-3 text-[12.5px] leading-[1.55] text-warn">
         <AlertTriangle size={15} className="mt-0.5 shrink-0" />
         <span>

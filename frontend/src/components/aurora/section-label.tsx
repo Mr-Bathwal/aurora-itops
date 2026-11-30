@@ -1,5 +1,5 @@
 // FILE: src/components/aurora/section-label.tsx - a tiny uppercase label that titles a group of
-// controls/rows. KEYWORDS: children slot, cn() merge for className override.
+// controls/rows.
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

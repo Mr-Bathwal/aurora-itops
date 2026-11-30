@@ -3,12 +3,9 @@
 // and report only deviations (off-system fonts, font sizes, text colours, accent colours, radii)
 // =====================================================================================
 // USAGE: node scripts/audit-design.mjs [--w 1440]   (with the app running on localhost:3000)
-// KEYWORDS: playwright-core, DOM-wide getComputedStyle sweep, frequency maps with a sample element
-// for each finding, CANON sets mirroring globals.css, saturation filter to find stray accent
-// colours, guard against a 'clean' result on a page that failed to render.
-// CROSS-Q: WHY an audit script?  A: screenshots show two pages look different but not WHICH value
+// DESIGN NOTE: WHY an audit script? Screenshots show two pages look different but not WHICH value
 // is off; this prints the exact value and an element that uses it. WHY keep CANON in sync with
-// globals.css?  A: when they disagree one of them is wrong, and this is how you find out. NOTE:
+// globals.css? When they disagree one of them is wrong, and this is how you find out. NOTE:
 // developer tooling, not part of the shipped app.
 /** Measures every route against the shared token system and reports only what deviates.
  *

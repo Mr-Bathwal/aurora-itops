@@ -2,10 +2,7 @@
 // FILE: ui/scroll-area.tsx  -  CUSTOM-STYLED SCROLL CONTAINER (Base UI ScrollArea: Root + Viewport
 // + Scrollbar + Thumb + Corner)
 // =====================================================================================
-// KEYWORDS: Base UI compound primitive (the parts are separate components that share state through
-// context), data-orientation, rounded-[inherit], focus-visible ring on the viewport, touch-none
-// scrollbar.
-// CROSS-Q: WHY a custom scrollbar?  A: native scrollbars look different on every OS; this keeps one
+// DESIGN NOTE: WHY a custom scrollbar? Native scrollbars look different on every OS; this keeps one
 // theme-matched look while the viewport still scrolls natively (keyboard, wheel, touch).
 // 'use client': the primitive uses state and effects.
 "use client"

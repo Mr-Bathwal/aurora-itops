@@ -1,6 +1,5 @@
 // FILE: src/components/home/activity-proof.tsx - a compact 'proof' panel: the 5 most recent runs
-// and a link to the full history. KEYWORDS: Zustand selector + slice, reuse of ActivityTable
-// (variant='compact').
+// and a link to the full history.
 // 'use client'.
 "use client";
 

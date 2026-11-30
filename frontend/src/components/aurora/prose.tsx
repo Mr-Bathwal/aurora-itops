@@ -1,9 +1,6 @@
 // FILE: src/components/aurora/prose.tsx - SAFE RENDERING OF LLM TEXT: paragraphs + **bold** only
-// KEYWORDS: no dangerouslySetInnerHTML (model output can never inject HTML/scripts), String.split
-// with a capturing regex, Fragment, keys, deliberately minimal markdown (a full parser would add
-// weight and attack surface).
-// WHY (cross-Q): agent reports are model-generated text; treating them as plain text + React
-// elements means React escapes everything, so XSS through the report is impossible.
+// WHY: agent reports are model-generated text; treating them as plain text + React elements means
+// React escapes everything, so XSS through the report is impossible.
 // Fragment: group elements without adding a DOM node.
 import { Fragment } from "react";
 

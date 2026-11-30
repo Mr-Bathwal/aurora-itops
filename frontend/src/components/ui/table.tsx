@@ -2,9 +2,7 @@
 // FILE: ui/table.tsx  -  SEMANTIC TABLE PRIMITIVES: Table (with a horizontal-scroll wrapper),
 // TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption
 // =====================================================================================
-// KEYWORDS: real <table> markup (accessibility), overflow-x-auto wrapper so wide tables scroll on
-// small screens, hover row styles, caption-bottom, data-slot attributes.
-// CROSS-Q: WHY wrap <table> in a div?  A: a table can't scroll itself; the wrapper provides the
+// DESIGN NOTE: WHY wrap <table> in a div? A table can't scroll itself; the wrapper provides the
 // horizontal scrollbar.
 "use client"
 

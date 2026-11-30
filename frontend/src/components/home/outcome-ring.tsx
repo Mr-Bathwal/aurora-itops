@@ -2,16 +2,12 @@
 // FILE: src/components/home/outcome-ring.tsx  -  LANDING "Operational certainty" band: ring artwork
 // + real text + a CTA button laid exactly over the artwork's drawn button
 // =====================================================================================
-// KEYWORDS: image cut-outs composited with mix-blend-mode: screen (black becomes transparent), a
-// real <button> positioned over the art with percentage coordinates (PILL), sr-only text for
-// accessibility, useRouter().push for client-side navigation, responsive three-column grid (auto |
-// 1fr | auto).
-// CROSS-Q: WHY cut the artwork and re-type the words as markup?  A: baked-in text is unreadable on
+// DESIGN NOTE: WHY cut the artwork and re-type the words as markup? Baked-in text is unreadable on
 // phones, unselectable and invisible to screen readers; separate pieces also scale independently.
-// WHY a real <button> over an image?  A: the image provides the look, the element provides
-// keyboard/focus/accessibility behaviour. WHY percentages for the pill?  A: they track the image at
-// any size. WHY sizes='220px' on next/image?  A: stops it asking for a needlessly large variant of
-// a small fixed-size image.
+// WHY a real <button> over an image? The image provides the look, the element provides
+// keyboard/focus/accessibility behaviour. WHY percentages for the pill? They track the image at any
+// size. WHY sizes='220px' on next/image? Stops it asking for a needlessly large variant of a small
+// fixed-size image.
 // 'use client': uses the router hook.
 "use client";
 

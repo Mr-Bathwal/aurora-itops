@@ -2,16 +2,12 @@
 // FILE: src/components/home/designed-for.tsx  -  LANDING SECTION "Designed for": a scroll-driven
 // orbit diagram (a satellite dot moves along an arc as you scroll) + four audience labels
 // =====================================================================================
-// KEYWORDS: scroll progress 0..1 (getBoundingClientRect), requestAnimationFrame throttling,
-// prefers-reduced-motion, hand-built SVG (viewBox, paths, gradients), <canvas> speckle halo with a
-// seeded RNG (LCG), ResizeObserver, polar-to-cartesian maths (sin/cos), two coordinate spaces
-// (branch diagram vs orbit square).
-// CROSS-Q: WHY SVG/canvas and not a Lottie animation?  A: it can use our colour tokens, be re-
+// DESIGN NOTE: WHY SVG/canvas and not a Lottie animation? It can use our colour tokens, be re-
 // timed, and ships no JSON blob - the comment block above explains it. WHY a canvas for the halo?
-// A: ~5,200 grain marks would be thousands of DOM nodes. WHY a seeded random generator?  A: the
-// same picture on every render (no shimmer). WHY one `progress` state?  A: satellite angle, trail
-// and glow all derive from it, so they cannot drift apart. WHY rAF-throttle the scroll handler?  A:
-// scroll fires faster than the screen paints and getBoundingClientRect forces layout.
+// ~5,200 grain marks would be thousands of DOM nodes. WHY a seeded random generator? The same
+// picture on every render (no shimmer). WHY one `progress` state? Satellite angle, trail and glow
+// all derive from it, so they cannot drift apart. WHY rAF-throttle the scroll handler? Scroll fires
+// faster than the screen paints and getBoundingClientRect forces layout.
 // 'use client': scroll listeners, canvas and state.
 "use client";
 

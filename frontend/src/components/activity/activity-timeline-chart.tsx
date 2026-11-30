@@ -2,9 +2,6 @@
 // FILE: src/components/activity/activity-timeline-chart.tsx  -  "EVENT ACTIVITY, LAST 14 DAYS" AREA
 // CHART + STATUS PILL
 // =====================================================================================
-// KEYWORDS: time BUCKETING (group events into 6-hour slots), Recharts AreaChart with gradient fill,
-// useMemo, useInView(once), module-scope impure helper (Date.now) to satisfy the purity lint rule,
-// custom tooltip, sizing pitfalls of ResponsiveContainer.
 // 'use client'.
 "use client";
 
@@ -17,9 +14,9 @@ import type { ActivityEntry } from "@/lib/activity-store";
 
 // The window: 14 days.
 const DAYS = 14;
-// WHY 6-hour buckets (cross-Q): one point per day over 14 days is a nearly featureless curve (14
-// vertices); 6-hour slots give 56 vertices so the shape of the working day appears, and the y-axis
-// stays in single digits.
+// WHY 6-hour buckets: one point per day over 14 days is a nearly featureless curve (14 vertices);
+// 6-hour slots give 56 vertices so the shape of the working day appears, and the y-axis stays in
+// single digits.
 /** Six-hour buckets, not daily ones.
  *
  * A day-per-point line over two weeks is fourteen vertices — a smooth, almost featureless
@@ -42,8 +39,8 @@ const BUCKET_MS = BUCKET_HOURS * 3600_000;
 //   - Chart margin `left: 0`, not a negative. `left: -24` against a 24px YAxis pushed the
 //     axis clean out of frame — the ticks were rendered and then cropped away.
 
-// WHY a module-level wrapper for Date.now (cross-Q): a lint rule rejects impure calls in the render
-// path; this wrapper is only called as a default parameter.
+// WHY a module-level wrapper for Date.now: a lint rule rejects impure calls in the render path;
+// this wrapper is only called as a default parameter.
 // Module-scope (not inlined in a component body) so the purity rule doesn't see a literal
 // Date.now() in the render path — same pattern as isWithinLast24h in activity-kpis.
 // currentMs: the current time in epoch milliseconds.
@@ -92,9 +89,9 @@ function buildBuckets(entries: ActivityEntry[], nowMs: number = currentMs()) {
   return { buckets, activeDays: activeDays.size };
 }
 
-// TimelineStatus: a pill showing how much of the 14-day window has data. WHY honest wording
-// (cross-Q): 'Fully populated' only when EVERY day had a run, otherwise the real 'n/14 days active'
-// - it never implies coverage the log lacks.
+// TimelineStatus: a pill showing how much of the 14-day window has data. WHY honest wording: 'Fully
+// populated' only when EVERY day had a run, otherwise the real 'n/14 days active' - it never
+// implies coverage the log lacks.
 /** How much of the window actually has data, as a pill for the panel header. Says
  * "fully populated" only when every day in the window saw at least one run — otherwise it
  * reports the real figure rather than implying coverage the log does not have. */

@@ -1,18 +1,13 @@
 // =====================================================================================
 // FILE: hooks/use-run-agent.ts  -  THE HOOK BEHIND EVERY "RUN AGENT" BUTTON
 // =====================================================================================
-// KEYWORDS: custom hook, useState for data/loading/error, async function with try/catch/finally, a
-// Zustand store
-//           (useActivityStore) to record history, inferOutcome (status chip), toast notifications
-// (sonner),
-//           union type RunnableAgent, Record<K, V> lookup tables.
 // FLOW: run() -> loading true -> call the API -> store the result -> infer the outcome -> add to
 // the activity log
 //       -> toast -> loading false (in finally, so it ALWAYS resets).
 // 'use client': hooks and state, so this runs in the browser.
-// WHY a custom hook (cross-Q): the 'call API -> track loading/error -> save to history -> toast'
-// routine is identical for all three agents, so it is written once and reused (no copy-paste in
-// three components).
+// WHY a custom hook: the 'call API -> track loading/error -> save to history -> toast' routine is
+// identical for all three agents, so it is written once and reused (no copy-paste in three
+// components).
 "use client";
 
 // useState: local state inside the hook.
@@ -55,8 +50,8 @@ export function useRunAgent(agentKey: RunnableAgent) {
   const [error, setError] = useState<string | null>(null);
   // Select ONLY the `add` action from the store. A selector means this hook re-renders only if
   // `add` changes (it never does).
-  // WHY a selector `(s) => s.add` (cross-Q): subscribing only to the function means this component
-  // does NOT re-render when the history list changes.
+  // WHY a selector `(s) => s.add`: subscribing only to the function means this component does NOT
+  // re-render when the history list changes.
   const add = useActivityStore((s) => s.add);
 
   // run(): the function the button calls. `query` is optional.
@@ -101,8 +96,8 @@ export function useRunAgent(agentKey: RunnableAgent) {
       // And as an error toast.
       toast.error(`${RUN_LABEL[agentKey]} failed`, { description: message });
       // Return null so callers can tell it failed.
-      // WHY return null instead of throwing (cross-Q): the error is already shown (inline + toast);
-      // returning null lets the caller continue without its own try/catch.
+      // WHY return null instead of throwing: the error is already shown (inline + toast); returning
+      // null lets the caller continue without its own try/catch.
       return null;
     // finally runs on success AND failure, so the spinner can never get stuck.
     } finally {
@@ -113,8 +108,8 @@ export function useRunAgent(agentKey: RunnableAgent) {
 
   // Return an object and give it an explicit type with `as`, so callers see the exact signature of
   // run().
-  // WHY the explicit `as {...}` type (cross-Q): it documents the hook's public contract and keeps
-  // the inferred return type from widening.
+  // WHY the explicit `as {...}` type: it documents the hook's public contract and keeps the
+  // inferred return type from widening.
   return { run, data, loading, error } as {
     run: (query?: string) => Promise<AgentReport | null>;
     data: AgentReport | null;

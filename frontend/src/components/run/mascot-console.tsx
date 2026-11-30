@@ -2,10 +2,6 @@
 // FILE: src/components/run/mascot-console.tsx  -  THE PRE-RUN "CHAT RAIL + ROBOT" SCREEN (what you
 // see before an agent has run)
 // =====================================================================================
-// KEYWORDS: presentational + light local state (the command text), controlled input, Enter-to-
-// submit, suggestion chips, Zustand selector for recent history, framer-motion (staggered
-//           entrance, idle float), inline SVG generated from maths (THREADS / RINGS), CSS group-
-// hover (`group/robot`), next/image (priority + unoptimized), accessibility (aria-hidden, alt='').
 // LAYOUT: LEFT rail = a chat-like panel (header, greeting bubble, the agent's plan, a command box,
 // 'Recent' history). RIGHT = the robot illustration with suggestion bubbles beside it.
 // FLOW: the user types (or clicks a suggestion) -> submit() -> onRun(query) -> the parent (run-
@@ -26,9 +22,9 @@ import { useActivityStore, AGENT_LABELS, AGENT_COLOR } from "@/lib/activity-stor
 // timeAgo: formats a timestamp like '3m ago' for the Recent list.
 import { timeAgo } from "@/lib/format";
 
-// WHY the robot half has no fill (cross-Q): so the page's constellation backdrop shows through and
-// the figure stands in the same sky instead of on a plate; the opaque left rail carries all the
-// small text that must stay legible.
+// WHY the robot half has no fill: so the page's constellation backdrop shows through and the figure
+// stands in the same sky instead of on a plate; the opaque left rail carries all the small text
+// that must stay legible.
 /** The pre-run state of the console: a chat rail on the left, the robot on the right.
  *
  * The robot's half has a hairline and no fill. That is the point of it — the constellation

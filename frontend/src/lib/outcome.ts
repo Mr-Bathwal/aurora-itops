@@ -1,22 +1,16 @@
 // =====================================================================================
 // FILE: lib/outcome.ts  -  inferOutcome: A SEVERITY FROM FREE-FORM LLM TEXT (with a NEGATION check)
 // =====================================================================================
-// KEYWORDS: regex, text.includes, negation window (look back 44 characters for 'not', 'no',
-// 'never'...),
-//           priority order of rules (errors > critical > unresolved > incomplete > warnings >
-// healthy),
-//           'in an ops tool a false amber is better than a false green'.
 // THE REAL INCIDENT: a report ending 'the issue appears not to be resolved' used to score RESOLVED
 // in green.
 // `includes('resolved')` cannot see the 'not'. Also a run that threw ('hit an error mid-run') used
 // to score Healthy.
-// HONEST LIMIT: this is heuristic text scanning. The proper fix is a structured status from the
-// backend.
+// LIMIT: this is heuristic text scanning. The proper fix is a structured status from the backend.
 // The three severities used for colours: green, amber, red.
-// WHY the frontend infers the outcome (cross-Q): the backend returns LLM prose by design, so the
-// chip colour is derived by READING it. Trade-off: heuristics can misjudge unusual wording; a
-// structured `status` field from the backend would be more robust (the evaluate() findings in
-// probes.py already provide that for the host pages).
+// WHY the frontend infers the outcome: the backend returns LLM prose by design, so the chip colour
+// is derived by READING it. Trade-off: heuristics can misjudge unusual wording; a structured
+// `status` field from the backend would be more robust (the evaluate() findings in probes.py
+// already provide that for the host pages).
 export type Severity = "ok" | "warn" | "crit";
 
 // The result of the inference: a severity and a short label for the chip.
@@ -75,8 +69,8 @@ export function inferOutcome(report: string): Outcome {
     // Label is 'At risk' if that phrase was used, otherwise 'Critical'.
     return { severity: "crit", label: text.includes("at risk") ? "At risk" : "Critical" };
   }
-// WHY unresolved/negation is checked before 'healthy' words (cross-Q): a report like 'healthy
-// overall but the issue was not resolved' must NOT show green.
+// WHY unresolved/negation is checked before 'healthy' words: a report like 'healthy overall but the
+// issue was not resolved' must NOT show green.
 
   // RULE 3: an EXPLICITLY DENIED resolution beats every positive word later in the report.
   // Explicitly-denied resolution outranks every positive word later in the same report.

@@ -2,10 +2,7 @@
 // FILE: ui/sonner.tsx  -  THE TOAST HOST (Sonner): <Toaster /> themed to the app tokens; mounted
 // once in the layout, toasts are fired with toast.success(...) etc.
 // =====================================================================================
-// KEYWORDS: sonner Toaster, next-themes useTheme (light/dark/system), custom icons (lucide-react),
-// CSS variables (--normal-bg etc.) mapped to our popover colours, `as React.CSSProperties` cast for
-// custom properties.
-// CROSS-Q: WHY sonner and not a hand-rolled toast?  A: stacking, auto-dismiss, promise toasts and
+// DESIGN NOTE: WHY sonner and not a hand-rolled toast? Stacking, auto-dismiss, promise toasts and
 // accessibility are already solved.
 "use client"
 

@@ -1,6 +1,4 @@
 // FILE: src/app/agents/page.tsx - the /agents route: 'The fleet' grid of all eight agents.
-// KEYWORDS: data-driven grid (.map over AGENT_CATALOG), derived counts (live vs standby),
-// responsive columns (1/2/4).
 // 'use client': FleetCard uses hooks and animation.
 "use client";
 

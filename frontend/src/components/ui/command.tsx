@@ -3,14 +3,11 @@
 // CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem,
 // CommandShortcut, CommandSeparator
 // =====================================================================================
-// KEYWORDS: cmdk (fuzzy filtering + keyboard navigation of a list: type to filter, arrows to move,
-// Enter to select), CommandDialog = the palette inside our Dialog, InputGroup with a search icon,
-// sr-only DialogTitle/Description (accessibility), data-selected / data-checked states.
 // USED BY: components/hosts/add-host-dialog.tsx, components/run/mascot-console.tsx and the hosts
 // page (app/hosts/page.tsx).
-// CROSS-Q: WHY cmdk?  A: filtering, ranking and keyboard navigation are already solved; we only
-// skin it. WHY hide the dialog header with sr-only?  A: the palette shows no visible title, but
-// screen readers still need one.
+// DESIGN NOTE: WHY cmdk? Filtering, ranking and keyboard navigation are already solved; we only
+// skin it. WHY hide the dialog header with sr-only? The palette shows no visible title, but screen
+// readers still need one.
 "use client"
 
 import * as React from "react"

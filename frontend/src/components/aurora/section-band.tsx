@@ -1,15 +1,12 @@
 // FILE: src/components/aurora/section-band.tsx - A FULL-WIDTH "CHAPTER" BAND (alternating dark
 // floor / raised surface)
-// KEYWORDS: full-bleed layout inside a constrained container (negative margins `calc(50% - 50vw)`),
-// CSS variable --sbw (scrollbar width) to avoid horizontal scroll, tone variants ('floor' |
-// 'raised'), children slot.
 // ReactNode type for children.
 import type { ReactNode } from "react";
 // cn() merges class names.
 import { cn } from "@/lib/utils";
 
-// WHY alternating bands (cross-Q): a page that is all one shade has no sense of where one idea ends
-// and the next begins; alternation makes it read as chapters.
+// WHY alternating bands: a page that is all one shade has no sense of where one idea ends and the
+// next begins; alternation makes it read as chapters.
 /** A full-bleed section band.
  *
  * The reference builds its page out of alternating blocks — the near-black floor, and

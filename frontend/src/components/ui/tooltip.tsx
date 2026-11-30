@@ -2,11 +2,8 @@
 // FILE: ui/tooltip.tsx  -  TOOLTIP (Base UI): Provider + Root + Trigger + Content (Portal >
 // Positioner > Popup > Arrow)
 // =====================================================================================
-// KEYWORDS: Portal (renders outside the DOM hierarchy so it isn't clipped by overflow), Positioner
-// (collision-aware placement: side, align, offsets), Popup, Arrow, delay on the Provider, data-slot
-// attributes.
-// CROSS-Q: WHY a portal?  A: a tooltip inside an overflow-hidden card would be cut off; the portal
-// puts it at the document level. WHY a Provider with `delay`?  A: one shared hover delay for all
+// DESIGN NOTE: WHY a portal? A tooltip inside an overflow-hidden card would be cut off; the portal
+// puts it at the document level. WHY a Provider with `delay`? One shared hover delay for all
 // tooltips (here 0 = instant).
 // 'use client': interactive primitive.
 "use client"

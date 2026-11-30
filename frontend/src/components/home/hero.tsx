@@ -2,13 +2,9 @@
 // FILE: src/components/home/hero.tsx  -  THE LANDING-PAGE HERO (headline, sub-line, two CTAs, and
 // the big 'console' card)
 // =====================================================================================
-// KEYWORDS: framer-motion VARIANTS with a `custom` index (staggered entrance), authored headline
-// line breaks, fluid typography clamp(), gradient text, full-bleed sky behind the navbar (negative
-// offsets + calc with --sbw), layered cards (bezel + gutter + two panels), blend-mode screen glows,
-// useRouter for CTAs.
-// WHY SO MANY MAGIC NUMBERS (cross-Q): the geometry (64px h1, 24px copy, 50px buttons, 84% card
-// width) was MEASURED off the reference design at 1440x900, because estimating from a screenshot
-// gives a page that is 'nearly right' in a way nobody can name.
+// WHY SO MANY MAGIC NUMBERS: the geometry (64px h1, 24px copy, 50px buttons, 84% card width) was
+// MEASURED off the reference design at 1440x900, because estimating from a screenshot gives a page
+// that is 'nearly right' in a way nobody can name.
 // 'use client': animation + router.
 "use client";
 

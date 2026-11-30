@@ -1,8 +1,6 @@
 // =====================================================================================
 // FILE: next.config.ts  -  NEXT.JS CONFIGURATION (typed)
 // =====================================================================================
-// KEYWORDS: NextConfig type, next/image optimisation, image formats (WebP vs AVIF), the Accept
-// header.
 // STORY: AVIF encoding hung on the dev machine, so images never painted and it looked like a broken
 // path. WebP is fast.
 // Import the type only (no runtime cost).

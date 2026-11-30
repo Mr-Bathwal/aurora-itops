@@ -1,6 +1,4 @@
-// FILE: src/components/dashboard/gauge.tsx - A CIRCULAR PERCENT GAUGE (SVG ring). KEYWORDS: stroke-
-// dasharray / stroke-dashoffset arc maths, circumference = 2 x PI x r, useCountUp animation,
-// severity colour thresholds, rotate(-90) so the arc starts at 12 o'clock.
+// FILE: src/components/dashboard/gauge.tsx - A CIRCULAR PERCENT GAUGE (SVG ring).
 // 'use client': uses the animation hook.
 "use client";
 

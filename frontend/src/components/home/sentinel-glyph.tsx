@@ -4,15 +4,11 @@
 // =====================================================================================
 // STATUS NOTE: only imported by sentinel-card.tsx, which itself is NOT used by any page, so these
 // glyphs are not currently on screen.
-// KEYWORDS: inline SVG art, useId for unique gradient/clip ids (several instances can share one
-// page), gradient paints (`url(#id)`), clipPath, CSS keyframe classes (glyph-beat / glyph-trace /
-// glyph-rim / glyph-scan / glyph-sheen in globals.css), per-agent colour PALETTE, stroke-dasharray
-// trick for a travelling highlight.
-// CROSS-Q: WHY useId and a sanitised id?  A: SVG ids are global in the document, so two glyphs
+// DESIGN NOTE: WHY useId and a sanitised id? SVG ids are global in the document, so two glyphs
 // would otherwise clash; React 19's useId contains characters that are invalid in an XML name, so
-// they are stripped. WHY `ink` (a gradient url) AND `glow` (a flat colour)?  A: SVG strokes accept
-// paint servers but CSS drop-shadow() only accepts colours. WHY SVG and not images?  A: crisp at
-// any size, themeable and animatable with CSS.
+// they are stripped. WHY `ink` (a gradient url) AND `glow` (a flat colour)? SVG strokes accept
+// paint servers but CSS drop-shadow() only accepts colours. WHY SVG and not images? Crisp at any
+// size, themeable and animatable with CSS.
 // 'use client': useId needs the client runtime.
 "use client";
 

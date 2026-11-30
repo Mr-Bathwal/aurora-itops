@@ -2,15 +2,11 @@
 // FILE: src/components/home/step-scenes.tsx  -  THREE LOOPING MINI-ANIMATIONS inside the step cards
 // of the landing page (typing a request / routing to an agent / fix-then-verify pipeline)
 // =====================================================================================
-// KEYWORDS: a single integer 'tick' drives every scene (useTick: setInterval every 60 ms, modulo
-// total), scenes are pure functions of the tick (no per-part animation state), `active` flag so
-// loops only run while on screen, derived booleans (armed/sent/routing/matched/done/running), cubic
-// Bezier maths for the moving dot, lucide-react icons, Tailwind arbitrary values.
-// CROSS-Q: WHY a tick and not CSS keyframes?  A: scenes need logic (typing text, which stage is
+// DESIGN NOTE: WHY a tick and not CSS keyframes? Scenes need logic (typing text, which stage is
 // done) and every part stays in sync because they all read the same number; resetting one integer
-// restarts the whole loop. WHY not Lottie?  A: the comment above - tokens/colours stay live and the
-// mockups can mirror the real product vocabulary. WHY setState inside the interval callback?  A:
-// the React Compiler lint rule rejects set-state-in-effect-body.
+// restarts the whole loop. WHY not Lottie? The comment above - tokens/colours stay live and the
+// mockups can mirror the real product vocabulary. WHY setState inside the interval callback? The
+// React Compiler lint rule rejects set-state-in-effect-body.
 // 'use client': timers and state.
 "use client";
 

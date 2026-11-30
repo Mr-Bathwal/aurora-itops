@@ -3,16 +3,13 @@
 // glyph + error badge or disclosure chevron + title + blurb + 'Run agent' button)   [NOT CURRENTLY
 // USED by any page]
 // =====================================================================================
-// KEYWORDS: framer-motion whileInView entrance, AnimatePresence height animation for the expandable
-// meters, Zustand selector (useActivityStore) to count warn/crit runs, router.push to the Run page
-// with ?tab=...&autorun=1, next/image fill backdrop, conditional styling by severity.
-// CROSS-Q: WHY two Zustand selectors with filter/some?  A: each returns a primitive
+// DESIGN NOTE: WHY two Zustand selectors with filter/some? Each returns a primitive
 // (number/boolean) so the component re-renders only when that value changes. WHY `mt-auto` on the
-// button block?  A: card heights differ; pinning the CTA to the bottom keeps the row of buttons
-// aligned. WHY a disclosure chevron where the error badge would be?  A: with no problems there is
-// no number worth showing, so the slot opens the agent's meters instead.
-// HONEST NOTE: the `meters` shown when expanded are fixed numbers from AGENT_CATALOG
-// (illustrative), not live readings.
+// button block? Card heights differ; pinning the CTA to the bottom keeps the row of buttons
+// aligned. WHY a disclosure chevron where the error badge would be? With no problems there is no
+// number worth showing, so the slot opens the agent's meters instead.
+// NOTE: the `meters` shown when expanded are fixed numbers from AGENT_CATALOG (illustrative), not
+// live readings.
 // 'use client': state, router and animation.
 "use client";
 

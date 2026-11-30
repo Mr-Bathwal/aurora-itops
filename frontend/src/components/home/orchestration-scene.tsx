@@ -3,19 +3,15 @@
 // ROUTER" ILLUSTRATION (hero card + /orchestrator page): a rendered image with an overlay of
 // shadows, a lit cable and hover/tap hotspots
 // =====================================================================================
-// KEYWORDS: image + SVG overlay in the SAME coordinate space (viewBox 0 0 2000 1242) so hotspots
-// and cables stay locked to the art at any width, AnimatePresence (mount/unmount animation), SVG
-// path animation (stroke-dasharray + a CSS keyframe 'orchestration-flow'), controlled highlight
-// (prop) vs hover state (hover wins), percentage-positioned transparent <button>s.
-// CROSS-Q: WHY an image plus overlay, not a pure 3D/SVG scene?  A: the art is a pre-rendered
+// DESIGN NOTE: WHY an image plus overlay, not a pure 3D/SVG scene? The art is a pre-rendered
 // isometric plate (rich look, tiny runtime cost); the overlay adds just the interactivity. WHY the
-// same 2000x1242 space for everything?  A: converting to percentages makes every layer scale with
-// the image. WHY `active = hovered ?? highlight`?  A: a parent (the orchestrator page) can light
-// the agent a request was routed to, but a live hover should win. WHY AnimatePresence?  A: lets
-// elements fade OUT when they unmount.
-// HONEST NOTE: the file's docblock says the layer is inert to the keyboard, but the hotspots are
-// real <button>s with onFocus/onBlur handlers, so they ARE focusable (an accessibility plus). It is
-// a diagram, not a real control.
+// same 2000x1242 space for everything? Converting to percentages makes every layer scale with the
+// image. WHY `active = hovered ?? highlight`? A parent (the orchestrator page) can light the agent
+// a request was routed to, but a live hover should win. WHY AnimatePresence? Lets elements fade OUT
+// when they unmount.
+// NOTE: the file's docblock says the layer is inert to the keyboard, but the hotspots are real
+// <button>s with onFocus/onBlur handlers, so they ARE focusable (an accessibility plus). It is a
+// diagram, not a real control.
 // 'use client': hover/focus state and animation.
 "use client";
 

@@ -5,13 +5,10 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: createContext/useContext with a null default and a throwing hook (misuse is caught),
-// useMemo derived state from the Zustand activity store, severity -> colour map (ok mint / warn
-// amber / crit red / idle blue), delayed navigation with setTimeout.
-// CROSS-Q: WHY pass `navigate` in as a prop instead of calling useRouter() here?  A: see the
+// DESIGN NOTE: WHY pass `navigate` in as a prop instead of calling useRouter() here? See the
 // comment on the prop - inside next/dynamic + Suspense the router can resolve to a detached context
-// whose push() silently does nothing. WHY a context and not props?  A: the scene tree is deep
-// (core, satellites, edges all need it).
+// whose push() silently does nothing. WHY a context and not props? The scene tree is deep (core,
+// satellites, edges all need it).
 // 'use client': context + hooks.
 "use client";
 

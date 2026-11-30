@@ -2,11 +2,6 @@
 // FILE: components/run/report-card.tsx  -  THE REPORT CARD (status chip + report text + exact
 // numbers)
 // =====================================================================================
-// KEYWORDS: props with an optional prop (kv?), conditional rendering, list rendering with
-// key={row.label},
-//           `cn` for severity colours, Prose (a minimal renderer for the model's text: paragraphs
-// and bold only, NO
-//           dangerouslySetInnerHTML, so model output can never inject markup).
 // WHAT YOU SEE: title + outcome chip (from inferOutcome), the report text, and below it key-value
 // rows parsed from the
 // tools' raw output.

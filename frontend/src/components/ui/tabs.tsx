@@ -2,10 +2,7 @@
 // FILE: ui/tabs.tsx  -  TABS (Base UI Tabs): Tabs (root) + TabsList + TabsTrigger + TabsContent,
 // with 'default' and 'line' list variants
 // =====================================================================================
-// KEYWORDS: compound components sharing state, orientation (data-horizontal / data-vertical), cva
-// variants for the list, `group/tabs` named groups so triggers style themselves from the list's
-// variant and the active state (data-active), underline indicator via ::after.
-// CROSS-Q: WHY Base UI Tabs?  A: it provides roles, arrow-key navigation and aria wiring; we only
+// DESIGN NOTE: WHY Base UI Tabs? It provides roles, arrow-key navigation and aria wiring; we only
 // add the look.
 // 'use client': interactive primitive.
 "use client"

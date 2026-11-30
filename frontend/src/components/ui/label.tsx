@@ -1,8 +1,6 @@
 // =====================================================================================
 // FILE: ui/label.tsx  -  FORM LABEL primitive
 // =====================================================================================
-// KEYWORDS: native <label> (clicking it focuses its input via htmlFor), disabled styling driven by
-// the parent's group data attribute, cn().
 "use client"
 
 import * as React from "react"

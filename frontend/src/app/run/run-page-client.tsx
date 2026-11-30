@@ -7,14 +7,6 @@
 // Each agent tab has a pre-run state (MascotConsole with suggestions), a loading state (skeletons)
 // and a result
 // state (ReasoningTrace + ReportCard).
-// KEYWORDS: 'use client', useState with a lazy initialiser, THREE useRunAgent hooks (one per
-// agent), a lookup table
-//           (Record<AgentTabValue, ...>) instead of if/else chains, useRef + useEffect for a ONE-
-// TIME autorun,
-//           router.replace to keep ?tab= in the URL, derived values (kv, outcome, showSkeleton,
-// showRunPanel),
-//           conditional rendering, AnimatePresence (framer-motion), props passed to child
-// components.
 // FLOW: pick tab -> type or click a suggestion -> runCurrent() -> useRunAgent().run() -> API ->
 // data -> trace
 //       parsed by parseHealthKv/parseBackupKv, outcome by inferOutcome -> render trace + report
@@ -58,9 +50,9 @@ import { parseBackupKv, parseHealthKv } from "@/lib/parse-trace";
 
 // PLAN: what each agent will do, shown before and during a run. A Record keyed by tab, so adding a
 // tab forces a new entry.
-// WHY lookup tables keyed by the agent tab (cross-Q): data lives in `Record<AgentTabValue, ...>`
-// objects instead of if/else chains, so adding a fourth agent is one new key per table and
-// TypeScript flags any table where it is missing.
+// WHY lookup tables keyed by the agent tab: data lives in `Record<AgentTabValue, ...>` objects
+// instead of if/else chains, so adding a fourth agent is one new key per table and TypeScript flags
+// any table where it is missing.
 const PLAN: Record<AgentTabValue, string> = {
   health: "Plan: inspect CPU, memory, disk, network, and top processes; flag anything above 85%.",
   log: "Plan: read the log file, then count and summarize errors and warnings.",
@@ -98,9 +90,9 @@ const TITLE: Record<AgentTabValue, string> = {
 
 // The component. Props come from the SERVER component page.tsx: initialTab (from ?tab=) and autorun
 // (from ?autorun=1).
-// SERVER vs CLIENT SPLIT (cross-Q): app/run/page.tsx is a Server Component that reads ?tab= and
-// ?autorun= from the URL and passes them here as props; this file is the Client Component that owns
-// the interactive state.
+// SERVER vs CLIENT SPLIT: app/run/page.tsx is a Server Component that reads ?tab= and ?autorun=
+// from the URL and passes them here as props; this file is the Client Component that owns the
+// interactive state.
 export function RunPageClient({ initialTab, autorun }: { initialTab: string | null; autorun: boolean }) {
   // router: used to update the URL when the tab changes.
   const router = useRouter();
@@ -110,8 +102,8 @@ export function RunPageClient({ initialTab, autorun }: { initialTab: string | nu
   // validating the URL value happens once, not on every render.
   const [activeTab, setActiveTab] = useState<RunTabValue>(() => (isRunTab(initialTab) ? initialTab : "health"));
   // ONE useRunAgent per agent, so each tab keeps its own result, loading and error state.
-  // WHY three hook instances instead of one (cross-Q): each agent keeps its OWN result, loading and
-  // error, so switching tabs does not lose or mix reports.
+  // WHY three hook instances instead of one: each agent keeps its OWN result, loading and error, so
+  // switching tabs does not lose or mix reports.
   const health = useRunAgent("health");
   const log = useRunAgent("log");
   const backup = useRunAgent("backup");
@@ -133,8 +125,8 @@ export function RunPageClient({ initialTab, autorun }: { initialTab: string | nu
   useEffect(() => {
     // Already ran: do nothing (also protects against React StrictMode running effects twice in
     // development).
-    // WHY a ref and not state for the autorun flag (cross-Q): changing a ref does not re-render,
-    // and the value survives re-renders - ideal for 'have I already done this?'.
+    // WHY a ref and not state for the autorun flag: changing a ref does not re-render, and the
+    // value survives re-renders - ideal for 'have I already done this?'.
     if (autoranRef.current) return;
     // If the URL said ?autorun=1 and the tab is an agent tab...
     if (autorun && isRunTab(initialTab) && isAgentTab(initialTab)) {
@@ -156,7 +148,7 @@ export function RunPageClient({ initialTab, autorun }: { initialTab: string | nu
     setActiveTab(tab);
     // router.replace (not push) updates ?tab= without adding a history entry; scroll:false keeps
     // the scroll position.
-    // WHY router.replace with scroll:false (cross-Q): the tab is mirrored into the URL so it can be
+    // WHY router.replace with scroll:false: the tab is mirrored into the URL so it can be
     // bookmarked/shared, but without adding a history entry per click and without jumping to the
     // top.
     router.replace(`/run?tab=${tab}`, { scroll: false });
@@ -185,8 +177,8 @@ export function RunPageClient({ initialTab, autorun }: { initialTab: string | nu
   // outcome = severity and label inferred from the report text (or null before a result exists).
   const outcome = current?.data ? inferOutcome(current.data.report) : null;
   // showSkeleton: a request is in flight and there is no data yet. `!!` converts to a real boolean.
-  // WHY `!!` (cross-Q): `current?.loading` may be undefined; `!!` coerces to a strict boolean for
-  // clean conditions.
+  // WHY `!!`: `current?.loading` may be undefined; `!!` coerces to a strict boolean for clean
+  // conditions.
   const showSkeleton = !!current?.loading && !current?.data;
   // showRunPanel: an agent tab with no data and not loading = show the pre-run MascotConsole.
   const showRunPanel = !!current && !current.data && !current.loading;

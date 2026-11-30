@@ -1,6 +1,5 @@
 // FILE: src/components/layout/footer.tsx - the site footer: logo, three links and the backend
-// online/offline indicator. KEYWORDS: shared hook useBackendStatus, data-driven links (LINKS array
-// + .map), cn() conditional dot colour.
+// online/offline indicator.
 // 'use client': uses a polling hook.
 "use client";
 
@@ -23,9 +22,8 @@ export function Footer() {
   // online: null (checking) | true | false.
   const online = useBackendStatus();
 
-  // WHY no margin-top on the footer (cross-Q, see the note): the gap above belongs to the content
-  // that ends above it; `main` owns the spacing alone so one negative margin can close it for full-
-  // bleed bands.
+  // WHY no margin-top on the footer: the gap above belongs to the content that ends above it;
+  // `main` owns the spacing alone so one negative margin can close it for full- bleed bands.
   // No top margin here. The gap above the footer belongs to the content that ends above it,
   // not to the footer itself — with the margin on this element there were two separate values
   // to cancel before a full-bleed band could meet the rule, and the home page's last band

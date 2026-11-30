@@ -3,12 +3,9 @@
 // stock video clip, to use as the backdrop of the agent cards (public/media/images/cards/*.jpg)
 // =====================================================================================
 // USAGE: node scripts/extract-posters.mjs [--origin http://localhost:3000]
-// KEYWORDS: no ffmpeg -> use the browser instead: create a <video>, seek it, draw the frame onto a
-// <canvas>, read it back with toDataURL('image/jpeg'); load over http (not file://) so the canvas
-// isn't tainted (SecurityError); 'cover' scaling; clamp the seek time.
-// CROSS-Q: WHY a still instead of a <video> on the page?  A: three autoplaying videos for blurred
-// backdrops is a lot of decode work for what is effectively an image. WHY http and not file://?  A:
-// file:// documents and videos are opaque origins to each other, which taints the canvas.
+// DESIGN NOTE: WHY a still instead of a <video> on the page? Three autoplaying videos for blurred
+// backdrops is a lot of decode work for what is effectively an image. WHY http and not file://?
+// File:// documents and videos are opaque origins to each other, which taints the canvas.
 /** Pulls a single still frame out of each stock clip, for use as a card backdrop.
  *
  * The sentinel cards are glass, and glass needs something behind it — the reference shows

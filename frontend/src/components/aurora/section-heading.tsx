@@ -1,8 +1,5 @@
 // FILE: src/components/aurora/section-heading.tsx - THE CENTRED SECTION TITLE USED ON THE LANDING /
 // STORY PAGES (eyebrow + gradient headline + subtitle, fading up on scroll)
-// KEYWORDS: reusable presentational component with slots (children, sub), framer-motion whileInView
-// + viewport once, gradient text (background-clip: text), fluid typography clamp(), design tokens
-// (var(--text-h2), var(--grad-text)).
 // 'use client': framer-motion animates in the browser.
 "use client";
 
@@ -13,8 +10,8 @@ import { motion } from "framer-motion";
 // cn(): conditional / mergeable class names.
 import { cn } from "@/lib/utils";
 
-// WHY a shared heading (cross-Q): every section announcing itself the same way is what makes the
-// page read as one family; otherwise each section would invent its own title style.
+// WHY a shared heading: every section announcing itself the same way is what makes the page read as
+// one family; otherwise each section would invent its own title style.
 /** The reference's section heading, and the single biggest thing that makes the page below
  * the hero read as one family with it: every section announces itself the same way — a
  * small accent eyebrow, a large heading in the symmetrical shimmer, an optional muted

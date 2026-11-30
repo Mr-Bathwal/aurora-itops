@@ -2,11 +2,8 @@
 // FILE: scripts/check-overflow.mjs  -  DEV/QA SCRIPT: fail if any route scrolls sideways at common
 // widths (run with the app up: node scripts/check-overflow.mjs [baseUrl])
 // =====================================================================================
-// KEYWORDS: playwright-core (drives a real Chrome), responsive QA across viewport widths,
-// document.scrollWidth vs clientWidth, offending-element detection via getBoundingClientRect,
-// process exit code for CI use.
-// CROSS-Q: WHY check scrollWidth > clientWidth?  A: that is exactly what produces a horizontal
-// scrollbar. WHY leave scrollbars visible?  A: hiding them masks the 100vw-includes-scrollbar bug.
+// DESIGN NOTE: WHY check scrollWidth > clientWidth? That is exactly what produces a horizontal
+// scrollbar. WHY leave scrollbars visible? Hiding them masks the 100vw-includes-scrollbar bug.
 // NOTE: this is a developer tool, not part of the web app; the Chrome paths listed are Windows
 // paths.
 /** Fails if any route scrolls sideways at any common width.

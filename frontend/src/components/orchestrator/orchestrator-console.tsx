@@ -2,9 +2,6 @@
 // FILE: src/components/orchestrator/orchestrator-console.tsx  -  THE "ORCHESTRATOR" TAB: describe a
 // problem in plain English, the backend ROUTER picks the right specialist
 // =====================================================================================
-// KEYWORDS: reuses MascotConsole (same chat-rail UI as the agents), async handler with
-// try/catch/finally, API call -> inferOutcome -> activity store -> toast, RouteFlow (Request ->
-// Orchestrator -> Result), 'unknown' route handled explicitly.
 // BACKEND: POST /api/orchestrate -> backend/orchestrator.py (a LangGraph graph: an LLM router
 // chooses health | log | backup | unknown, then runs that specialist ReAct agent).
 // 'use client'.
@@ -34,8 +31,8 @@ const ROUTE_LABEL: Record<OrchestrateResult["agent"], string> = {
   unknown: "No match",
 };
 
-// WHY symptoms and not agent names (cross-Q): the point of this tab is that you do NOT need to know
-// which specialist owns the problem, so the examples must not give it away.
+// WHY symptoms and not agent names: the point of this tab is that you do NOT need to know which
+// specialist owns the problem, so the examples must not give it away.
 /** Symptoms, deliberately — not agent names. The whole point of this tab is that you do not
  *  have to know which specialist owns the problem, so the examples must not give it away. */
 const EXAMPLES = [
@@ -48,8 +45,8 @@ const EXAMPLES = [
 const PLAN =
   "Plan: read the request, decide which specialist owns it, run that one, and report back with its verdict.";
 
-// WHY a panel and not a page (cross-Q): it is just 'a way of choosing one of the three specialists
-// without knowing their names' - the same job as the tabs on /run, so it lives beside them.
+// WHY a panel and not a page: it is just 'a way of choosing one of the three specialists without
+// knowing their names' - the same job as the tabs on /run, so it lives beside them.
 /** The orchestrator, as a panel rather than a page.
  *
  * It stopped deserving a nav slot of its own once you notice what it is: a way of picking

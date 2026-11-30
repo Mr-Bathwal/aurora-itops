@@ -1,9 +1,8 @@
 // FILE: eslint.config.mjs - ESLint 'flat config' (the new array-based format). It extends Next.js's
 // recommended rule sets and ignores build output.
-// CROSS-Q (brief): WHY core-web-vitals + typescript presets?  A: they enable the React/Next rules
-// (hooks rules, no-img-element, a11y basics) plus TypeScript-aware rules with no hand-tuning. WHY
-// flat config?  A: it is ESLint's current format (a plain exported array, no cascading .eslintrc
-// files).
+// DESIGN NOTE: WHY core-web-vitals + typescript presets? They enable the React/Next rules (hooks
+// rules, no-img-element, a11y basics) plus TypeScript-aware rules with no hand-tuning. WHY flat
+// config? It is ESLint's current format (a plain exported array, no cascading .eslintrc files).
 // defineConfig builds the config array; globalIgnores lists folders ESLint must skip.
 import { defineConfig, globalIgnores } from "eslint/config";
 // Next's core-web-vitals preset (React, hooks, Next-specific rules).

@@ -5,14 +5,10 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: CatmullRomCurve3 (smooth curve through points), InstancedMesh (32 particles drawn in
-// ONE draw call, positions written as matrices each frame), per-particle progress t in [0,1)
-// advanced by delta*speed, MathUtils.damp for the visible-count, useState lazy initialiser for one-
-// time random setup.
-// CROSS-Q: WHY an InstancedMesh?  A: many identical small objects cost one draw call instead of 32.
-// WHY useState(() => ...) for the random particles and not useMemo?  A: useMemo factories should be
-// pure; random setup must run once. WHY scale a hidden particle to 0 instead of removing it?  A:
-// the instance count is fixed; scale 0 = invisible.
+// DESIGN NOTE: WHY an InstancedMesh? Many identical small objects cost one draw call instead of 32.
+// WHY useState(() => ...) for the random particles and not useMemo? UseMemo factories should be
+// pure; random setup must run once. WHY scale a hidden particle to 0 instead of removing it? The
+// instance count is fixed; scale 0 = invisible.
 // 'use client': WebGL.
 "use client";
 

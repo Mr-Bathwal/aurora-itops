@@ -2,11 +2,6 @@
 // FILE: components/run/reasoning-trace.tsx  -  THE "REASONING TRACE" PANEL (what the agent thought
 // and called)
 // =====================================================================================
-// KEYWORDS: props typing, a Set for fast lookup, type-guard filter (s is {...}) to narrow a union,
-// Array.map with
-//           index + composite key, conditional rendering (&&), the `cn` class-merging helper, a
-// small presentational
-//           sub-component (Step), AI-generated-code display.
 // WHAT YOU SEE: Reason (the plan) -> one 'Tool call' per tool the agent used (with its raw output
 // underneath) ->
 // 'Report ready'. For tools that run AI-written code, the code itself is shown in a block.
@@ -22,8 +17,8 @@ import type { TraceStep } from "@/lib/api";
 import type { IconType } from "@/lib/icon-type";
 
 // Names of tools that run model-written code. A Set gives O(1) `has` lookups.
-// WHY a Set (cross-Q): `.has(name)` is O(1) and reads clearly; these two tools run model-written
-// Python, which the UI labels as 'AI-generated code' so operators can see exactly what ran.
+// WHY a Set: `.has(name)` is O(1) and reads clearly; these two tools run model-written Python,
+// which the UI labels as 'AI-generated code' so operators can see exactly what ran.
 const CODE_TOOLS = new Set(["run_custom_check", "save_custom_tool"]);
 
 // formatArgs: turn a tool call's arguments into a compact '(a, b)' string.
@@ -109,9 +104,9 @@ function Step({
 export function ReasoningTrace({ trace, plan, loading }: { trace: TraceStep[]; plan: string; loading: boolean }) {
   // Pick out only the tool_call steps. The filter callback is a TYPE GUARD (`s is {...}`) so the
   // result is typed as tool calls, not the whole union.
-  // WHY type-guard filters (cross-Q): `trace` is a DISCRIMINATED UNION; the `s is {...}` predicate
-  // tells TypeScript the filtered array contains only tool_call objects, so `.args` is typed
-  // without casts.
+  // WHY type-guard filters: `trace` is a DISCRIMINATED UNION; the `s is {...}` predicate tells
+  // TypeScript the filtered array contains only tool_call objects, so `.args` is typed without
+  // casts.
   const calls = trace.filter((s): s is { type: "tool_call"; name: string; args: Record<string, unknown> } => s.type === "tool_call");
   // Pick out only the tool_result steps the same way.
   const results = trace.filter((s): s is { type: "tool_result"; name: string; content: string } => s.type === "tool_result");
@@ -151,9 +146,9 @@ export function ReasoningTrace({ trace, plan, loading }: { trace: TraceStep[]; p
         <Step icon={Brain} kind="Reason" tone="think">
           <p className="text-[13px]">{plan}</p>
         </Step>
-        {/* One Step per tool call. WHY pair results[i] with calls[i] (cross-Q): the agent */}
-        {/* runs tools one at a time, so the i-th result belongs to the i-th call. (If tools */}
-        {/* ever ran in parallel this pairing would need ids.) */}
+        {/* One Step per tool call. WHY pair results[i] with calls[i]: the agent runs tools */}
+        {/* one at a time, so the i-th result belongs to the i-th call. (If tools ever ran in */}
+        {/* parallel this pairing would need ids.) */}
         {calls.map((call, i) => {
           // Is this tool one that runs model-written code?
           const isCodeTool = CODE_TOOLS.has(call.name);

@@ -5,8 +5,6 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: R3F <Canvas> options - frameloop='demand', dpr cap by GPU tier, antialias, alpha,
-// powerPreference 'high-performance'; Suspense; context provider around the canvas.
 "use client";
 
 import { Suspense } from "react";

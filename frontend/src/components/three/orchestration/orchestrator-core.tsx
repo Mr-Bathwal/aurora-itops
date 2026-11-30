@@ -5,12 +5,8 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: MeshPhysicalMaterial (metalness 1, roughness, clearcoat, a little transmission),
-// emissive core with toneMapped={false} (so bloom picks it up), useFrame per-frame animation with
-// delta-time smoothing (value += (target - value) * min(delta*4, 1)), refs to mutate
-// materials/lights without re-rendering.
-// CROSS-Q: WHY mutate refs in useFrame instead of React state?  A: per-frame state updates would
-// re-render the component 60 times a second. WHY `min(delta*4, 1)`?  A: frame-rate-independent
+// DESIGN NOTE: WHY mutate refs in useFrame instead of React state? Per-frame state updates would
+// re-render the component 60 times a second. WHY `min(delta*4, 1)`? Frame-rate-independent
 // exponential smoothing that can't overshoot on a slow frame.
 // 'use client': WebGL.
 "use client";

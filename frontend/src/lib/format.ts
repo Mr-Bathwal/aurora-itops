@@ -1,6 +1,4 @@
 // FILE: src/lib/format.ts - tiny PURE helpers that turn ISO date strings into display text.
-// KEYWORDS: Date arithmetic, Math.floor, padStart. Pure = same input, same output, no side effects,
-// easy to unit-test.
 // timeAgo: ISO timestamp -> 'just now' / '12s ago' / '3m ago' / '5h ago' / '2d ago'.
 export function timeAgo(iso: string): string {
   // Milliseconds between now and then (Date.now() is epoch ms; new Date(iso).getTime() parses the

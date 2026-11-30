@@ -2,19 +2,14 @@
 /* FILE: src/app/globals.css  -  THE GLOBAL STYLESHEET: Tailwind v4 setup, design tokens (colours, */
 /* type scale, radii), base styles, custom utilities and all keyframe animations */
 /* ===================================================================================== */
-/* KEYWORDS: Tailwind CSS v4 (CSS-first config: @import "tailwindcss", @theme inline, @utility, */
-/* @custom-variant), CSS custom properties (variables) on :root, semantic token mapping (shadcn */
-/* names -> our palette), @layer base, CSS nesting (&::before), background-clip:text gradients, */
-/* backdrop-filter glass, @keyframes + animation, prefers-reduced-motion, WebKit scrollbar pseudo- */
-/* elements. */
-/* CROSS-Q (brief): WHY CSS variables for the palette?  A: one place to retheme, usable from both */
-/* Tailwind utilities (via @theme) and plain CSS/inline styles. WHY @theme inline?  A: Tailwind */
-/* generates utilities (bg-brand, text-muted-foreground...) from these names, and `inline` resolves */
-/* the var() references at build time. WHY only two accents (blue + mint)?  A: a deliberate design */
-/* rule - the comment on :root explains drift came from adding 'one more colour'. WHY animate only */
-/* transform/opacity/stroke-dashoffset?  A: those composite off the main thread and avoid */
-/* layout/paint cost. WHY a prefers-reduced-motion block?  A: accessibility - motion is switched off */
-/* for users who ask for it. */
+/* DESIGN NOTE: WHY CSS variables for the palette? One place to retheme, usable from both Tailwind */
+/* utilities (via @theme) and plain CSS/inline styles. WHY @theme inline? Tailwind generates */
+/* utilities (bg-brand, text-muted-foreground...) from these names, and `inline` resolves the var() */
+/* references at build time. WHY only two accents (blue + mint)? A deliberate design rule - the */
+/* comment on :root explains drift came from adding 'one more colour'. WHY animate only */
+/* transform/opacity/stroke-dashoffset? Those composite off the main thread and avoid layout/paint */
+/* cost. WHY a prefers-reduced-motion block? Accessibility - motion is switched off for users who */
+/* ask for it. */
 /* Tailwind v4 entry point: pulls in Tailwind's base (preflight reset), theme and utilities. */
 @import "tailwindcss";
 /* tw-animate-css: animation utility classes (animate-in, fade-in, zoom-in...) used by the shadcn */

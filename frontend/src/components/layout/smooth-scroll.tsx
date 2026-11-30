@@ -1,8 +1,5 @@
 // FILE: src/components/layout/smooth-scroll.tsx - MOMENTUM ("smooth") SCROLLING via the Lenis
 // library + a scrollbar-width CSS variable.
-// KEYWORDS: Lenis, requestAnimationFrame loop, effect-only component (renders null), prefers-
-// reduced-motion respect, cleanup (cancelAnimationFrame + destroy), CSS custom property (--sbw) set
-// from JS.
 // 'use client': needs window / document.
 "use client";
 
@@ -11,9 +8,9 @@ import { useEffect } from "react";
 // Lenis: a small smooth-scroll library (damps wheel scrolling).
 import Lenis from "lenis";
 
-// WHY it exists (cross-Q, see the note): the page is full-height sections that reveal on scroll; a
-// trackpad flick would skip several sections and fire their entrances off-screen. Damped scrolling
-// keeps a flick inside one section.
+// WHY it exists: the page is full-height sections that reveal on scroll; a trackpad flick would
+// skip several sections and fire their entrances off-screen. Damped scrolling keeps a flick inside
+// one section.
 /** Momentum scrolling.
  *
  * Easy to dismiss as decoration, but it is load-bearing for a page built out of full-height
@@ -21,8 +18,8 @@ import Lenis from "lenis";
  * sections and skips their entrances entirely, so the reveals fire off-screen and the work
  * is never seen. Damped scrolling keeps a flick inside one section.
  *
- // WHY disabled for reduced motion (cross-Q): hijacking the scroll is exactly what that OS setting
- // opts out of.
+ // WHY disabled for reduced motion: hijacking the scroll is exactly what that OS setting opts out
+ // of.
  * Disabled outright under `prefers-reduced-motion` — hijacking the scroll is precisely the
  * kind of thing that setting exists to opt out of, and a damped scroll cannot be made
  * vestibular-safe by tuning it.
@@ -32,10 +29,10 @@ export function SmoothScroll() {
   // EFFECT 1: publish the scrollbar width as the CSS variable --sbw.
   // Publishes the scrollbar's width as --sbw.
   //
-  // WHY (cross-Q): full-bleed sections use width:100vw, but 100vw INCLUDES the classic scrollbar
-  // while the body does not - so each such section is one scrollbar-width too wide and the page
-  // scrolls horizontally. CSS cannot measure that, so JS does and the sections subtract it.
-  // Full-bleed sections escape their padded container with `width: 100vw`, but 100vw counts
+  // WHY: full-bleed sections use width:100vw, but 100vw INCLUDES the classic scrollbar while the
+  // body does not - so each such section is one scrollbar-width too wide and the page scrolls
+  // horizontally. CSS cannot measure that, so JS does and the sections subtract it. Full-bleed
+  // sections escape their padded container with `width: 100vw`, but 100vw counts
   // the classic scrollbar and the body's width does not — so every such section is a
   // scrollbar too wide and the whole page gains a horizontal scroll. It is invisible on a
   // trackpad and glaring on a phone. CSS cannot measure this, so one line of JS does, and

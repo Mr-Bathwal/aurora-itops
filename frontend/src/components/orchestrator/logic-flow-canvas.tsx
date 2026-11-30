@@ -2,12 +2,6 @@
 // FILE: src/components/orchestrator/logic-flow-canvas.tsx  -  THE ORCHESTRATION GRAPH: agent tiles
 // wired through a central 'logic' node
 // =====================================================================================
-// KEYWORDS: HTML tiles positioned by PERCENT over an SVG edge layer that shares one coordinate
-// space (W x H), data-driven NODES / EDGES, hover 'focus' (isolate the branch), `routedTo` prop
-// (highlight the branch the live orchestrator actually picked), SVG SMIL animation (<animate>,
-// <animateMotion>),
-//           framer-motion floating tiles, responsive fallback (stacked list below md), aspect-ratio
-// container.
 // 'use client': hover state + animation.
 "use client";
 
@@ -21,9 +15,9 @@ import { motion } from "framer-motion";
 import { AgentIcon, type AgentIconName } from "@/components/agents/agent-icon";
 import { cn } from "@/lib/utils";
 
-// WHY a fixed coordinate space (cross-Q): tiles are positioned in % of W x H and the SVG uses the
-// same viewBox, so HTML tiles and SVG wires always line up at any container size. The container
-// carries the matching aspect ratio.
+// WHY a fixed coordinate space: tiles are positioned in % of W x H and the SVG uses the same
+// viewBox, so HTML tiles and SVG wires always line up at any container size. The container carries
+// the matching aspect ratio.
 /** Nodes and edges are laid out in this fixed coordinate space; the container carries the
  * matching aspect ratio so percentage-positioned tiles line up with the SVG edge layer. */
 // Logical canvas size: 1000 x 560.

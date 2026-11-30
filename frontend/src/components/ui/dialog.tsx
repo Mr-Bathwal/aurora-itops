@@ -2,13 +2,9 @@
 // FILE: ui/dialog.tsx  -  MODAL DIALOG (Base UI Dialog): Dialog (root) / Trigger / Portal / Overlay
 // (backdrop) / Content / Header / Footer / Title / Description / Close
 // =====================================================================================
-// KEYWORDS: Base UI compound primitive (focus trap, Esc to close, aria-modal handled for us),
-// Portal (renders at document level), Backdrop with blur, the `render` prop (render the Close as
-// our <Button>), showCloseButton option, data-open animation classes, sr-only text for
-// accessibility.
-// CROSS-Q: WHY a library primitive for modals?  A: focus trapping, scroll lock, Esc/overlay click
-// and ARIA roles are easy to get wrong by hand. WHY Portal?  A: the dialog must escape any
-// overflow/transform ancestors. WHY `render={<Button .../>}`?  A: the close control keeps Base UI's
+// DESIGN NOTE: WHY a library primitive for modals? Focus trapping, scroll lock, Esc/overlay click
+// and ARIA roles are easy to get wrong by hand. WHY Portal? The dialog must escape any
+// overflow/transform ancestors. WHY `render={<Button .../>}`? The close control keeps Base UI's
 // behaviour but looks like our button.
 "use client"
 

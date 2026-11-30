@@ -4,12 +4,9 @@
 // text, placeholder copy) plus a full-page screenshot of each
 // =====================================================================================
 // USAGE: node scripts/audit-final.mjs [baseUrl]
-// KEYWORDS: playwright-core, page.on('console') / page.on('response') listeners, document.images
-// natural vs displayed size, getComputedStyle font-size scan, regex for lorem/TODO/NaN, fullPage
-// screenshots into screenshots/final.
-// CROSS-Q: WHY visit each route twice?  A: the dev server compiles on first request, and a half-
-// compiled page reports failures that don't exist in a built app. WHY numbers AND pictures?  A:
-// they catch different problems. NOTE: developer tooling, not part of the shipped app.
+// DESIGN NOTE: WHY visit each route twice? The dev server compiles on first request, and a half-
+// compiled page reports failures that don't exist in a built app. WHY numbers AND pictures? They
+// catch different problems. NOTE: developer tooling, not part of the shipped app.
 /** Pre-presentation sweep: every route, two widths, one pass.
  *
  * Collects the things that are embarrassing in a demo and invisible in development — console

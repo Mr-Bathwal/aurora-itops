@@ -2,11 +2,8 @@
 // FILE: src/components/layout/search-overlay.tsx  -  THE COMMAND-PALETTE STYLE SEARCH OVERLAY
 // (opened from the navbar)
 // =====================================================================================
-// KEYWORDS: modal overlay (fixed inset-0), controlled input + client-side filtering, useRef +
-// delayed focus, Escape-to-close keydown listener with cleanup, programmatic navigation
-// (router.push), hover state in a child component, early `return null` when closed.
-// HONEST NOTE: the footer hint shows '↑↓ navigate  ↵ select' but only Escape is handled in this
-// file - arrow-key selection is not implemented; items are chosen by mouse click.
+// NOTE: the footer hint shows '↑↓ navigate ↵ select' but only Escape is handled in this file -
+// arrow-key selection is not implemented; items are chosen by mouse click.
 // 'use client'.
 "use client";
 

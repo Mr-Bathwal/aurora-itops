@@ -5,13 +5,9 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: R3F pointer events on meshes (onPointerOver/Out/Click with e.stopPropagation), drei
-// useCursor (pointer cursor on hover), Billboard + Text (label always faces the camera),
-// MathUtils.damp (frame-rate-independent smoothing), shared state via context (use-orchestration-
-// activity).
-// CROSS-Q: WHY stopPropagation?  A: so the event doesn't also hit objects behind this one. WHY
-// damp?  A: smooth scale/glow changes without jitter at any frame rate. WHY the click waits 1.4 s
-// before navigating?  A: it plays the 'clicked' pulse before routing to /run.
+// DESIGN NOTE: WHY stopPropagation? So the event doesn't also hit objects behind this one. WHY
+// damp? Smooth scale/glow changes without jitter at any frame rate. WHY the click waits 1.4 s
+// before navigating? It plays the 'clicked' pulse before routing to /run.
 // 'use client': WebGL.
 "use client";
 

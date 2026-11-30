@@ -4,14 +4,10 @@
 // 'product' (one clean 2x screenshot of a route for use as marketing imagery)
 // =====================================================================================
 // USAGE: node scripts/shoot.mjs <url> <outDir>   |   node scripts/shoot.mjs <url> --shot <file.png>
-// KEYWORDS: playwright-core + installed Chrome, headless SwiftShader (software WebGL),
-// deviceScaleFactor 2 for retina-sharp images, hiding site chrome with injected CSS, stepped
-// scrolling (so lazy/scroll-triggered content renders), computed-style harvesting (fonts, font
-// sizes, colours, radii, shadows) with a frequency table.
-// CROSS-Q: WHY not networkidle?  A: `next dev` keeps an HMR websocket open so the network is never
-// idle. WHY step-scroll instead of a full-page shot?  A: scroll-triggered reveals stay hidden
-// otherwise. WHY 2x?  A: images shown at ~1100 CSS px look soft on retina if shot at 1x. NOTE:
-// tooling for building the marketing page, not part of the web app.
+// DESIGN NOTE: WHY not networkidle? `next dev` keeps an HMR websocket open so the network is never
+// idle. WHY step-scroll instead of a full-page shot? Scroll-triggered reveals stay hidden
+// otherwise. WHY 2x? Images shown at ~1100 CSS px look soft on retina if shot at 1x. NOTE: tooling
+// for building the marketing page, not part of the web app.
 /** Drives a real Chrome to photograph pages. Two modes, one rig.
  *
  *   study    node scripts/shoot.mjs <url> <outDir>
@@ -57,7 +53,7 @@ const productMode = shotIdx !== -1;
 const shotPath = productMode ? resolve(argv[shotIdx + 1]) : null;
 const outDir = productMode ? null : resolve(argv[1] ?? "screenshots/study");
 
-// Load options: DOMContentLoaded only (see the CROSS-Q).
+// Load options: DOMContentLoaded only (see the design note).
 // Never `networkidle` against `next dev`: it holds an HMR websocket open, so the network is
 // never idle and the wait can only time out.
 const LOAD = { waitUntil: "domcontentloaded", timeout: 90_000 };

@@ -2,11 +2,8 @@
 // FILE: ui/glass-card.tsx  -  FROSTED-GLASS CARD whose highlight follows the cursor (CSS custom
 // properties --spot-x / --spot-y)
 // =====================================================================================
-// KEYWORDS: useMousePosition hook (returns ref, x, y, onMouseMove), CSS variables set via the style
-// prop, `.glass-panel` class in globals.css (backdrop-blur + radial-gradient at var(--spot-x)
-// var(--spot-y)), `as CSSProperties` cast for custom properties.
 // STATUS NOTE: not currently imported by any page (available primitive).
-// CROSS-Q: WHY CSS variables and not per-frame JS styles?  A: the browser re-paints the gradient
+// DESIGN NOTE: WHY CSS variables and not per-frame JS styles? The browser re-paints the gradient
 // from the variables; React only updates two numbers.
 // 'use client': mouse events.
 "use client";

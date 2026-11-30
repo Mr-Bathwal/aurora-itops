@@ -2,13 +2,10 @@
 // FILE: ui/badge.tsx  -  SMALL PILL LABEL (shadcn-style primitive built on @base-ui/react + class-
 // variance-authority)
 // =====================================================================================
-// KEYWORDS: cva (class-variance-authority = map a `variant` prop to a class string), useRender +
-// mergeProps from Base UI (the `render` prop lets a caller change the element, e.g. render the
-// badge as a link, while props are merged), data-slot attribute, cn() class merging.
-// CROSS-Q: WHY cva?  A: variants (default / secondary / destructive / outline / ghost / link) live
-// in ONE typed table instead of conditional strings scattered around. WHY a `render` prop?  A:
-// polymorphism without an `as` prop - same pattern as Radix's asChild. WHY Base UI and not Radix?
-// A: this project's shadcn setup is generated on Base UI primitives.
+// DESIGN NOTE: WHY cva? Variants (default / secondary / destructive / outline / ghost / link) live
+// in ONE typed table instead of conditional strings scattered around. WHY a `render` prop?
+// Polymorphism without an `as` prop - same pattern as Radix's asChild. WHY Base UI and not Radix?
+// This project's shadcn setup is generated on Base UI primitives.
 // mergeProps combines two sets of props (class names, handlers) correctly; useRender renders either
 // the default tag or the caller's `render` element.
 import { mergeProps } from "@base-ui/react/merge-props"

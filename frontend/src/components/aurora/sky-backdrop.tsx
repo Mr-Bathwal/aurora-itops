@@ -1,13 +1,10 @@
 // FILE: src/components/aurora/sky-backdrop.tsx - THE SHARED FIXED BACKGROUND (image + scrim +
 // vignette) USED BY LOGIN / RUN / AUTO-REMEDIATE
-// KEYWORDS: position: fixed layer at a negative z-index, next/image `fill` + `priority` + `sizes`,
-// CSS-only drift animation (compositor-friendly), per-page props (src, opacity, scrim), gradient
-// overlays.
 // next/image: optimised image component.
 import Image from "next/image";
 
-// WHY fixed, not scrolling (cross-Q): the page becomes one continuous space its sections float
-// through, instead of a stack of unrelated screens.
+// WHY fixed, not scrolling: the page becomes one continuous space its sections float through,
+// instead of a stack of unrelated screens.
 /** A fixed field of light the page scrolls over.
  *
  * Fixed rather than scrolling on purpose: the page becomes one continuous space that its
@@ -22,8 +19,8 @@ import Image from "next/image";
  * dark pool placed under whatever column carries the small text. The edge vignette is shared,
  * because every page wants the field to fall off rather than be cropped by the viewport.
  *
- // WHY the drift is CSS (cross-Q): it runs for the page's whole life, and the browser compositor
- // can animate it without paying a JavaScript frame.
+ // WHY the drift is CSS: it runs for the page's whole life, and the browser compositor can animate
+ // it without paying a JavaScript frame.
  * The drift is CSS rather than a motion value: it runs for the life of the page, and there is
  * no reason to pay a JS frame for something the compositor can do on its own.
  *

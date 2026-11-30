@@ -3,12 +3,9 @@
 // a play-icon overlay and a caption strip (used on Activity > Media Audit Trail and the auto-
 // remediate fix gallery)
 // =====================================================================================
-// KEYWORDS: ref to the <video> element (play()/pause() imperatively), hovered state (hides the play
-// badge), muted + playsInline + preload='metadata' (cheap and autoplay-safe), gradient scrim for
-// caption legibility, aspect-video.
-// CROSS-Q: WHY preload='metadata'?  A: only fetch enough to show a frame, so many tiles on one page
-// stay cheap. WHY `.play().catch(() => {})`?  A: play() returns a promise that rejects if the
-// browser blocks it; ignore that quietly.
+// DESIGN NOTE: WHY preload='metadata'? Only fetch enough to show a frame, so many tiles on one page
+// stay cheap. WHY `.play().catch(() => {})`? Play() returns a promise that rejects if the browser
+// blocks it; ignore that quietly.
 // 'use client': hover handlers and a video ref.
 "use client";
 

@@ -1,26 +1,19 @@
 // =====================================================================================
 // FILE: lib/activity-store.ts  -  THE ZUSTAND STORE FOR RUN HISTORY (persisted, capped at 200)
 // =====================================================================================
-// KEYWORDS: Zustand (tiny global state, no providers, no reducers), create(), persist middleware
-// (saves to
-//           localStorage under 'aurora-ops-activity'), SELECTORS (a component re-renders only when
-// the slice it
-//           selected changes), immutable update with set(), Omit<> utility type, slice(0, 200) cap.
 // WHY NOT REDUX: one list and one `add` action do not justify the ceremony. Components subscribe to
 // just what they use.
 // 'use client': Zustand hooks only work in client components.
 "use client";
 
 // create: Zustand's store factory. It returns a React hook.
-// WHY Zustand (cross-Q): tiny global store with NO Provider component, selectors for fine-grained
-// re-renders, and a persist middleware in three lines - Redux/Context would be heavier for one
-// list.
+// WHY Zustand: tiny global store with NO Provider component, selectors for fine-grained re-renders,
+// and a persist middleware in three lines - Redux/Context would be heavier for one list.
 import { create } from "zustand";
 // persist: middleware that saves the store to localStorage and restores it on load, so the audit
 // trail survives a refresh.
-// WHY persist (cross-Q): the history survives a page reload. LIMIT: it is per browser
-// (localStorage), so it is a convenience log; the authoritative audit trail is the backend's `runs`
-// table.
+// WHY persist: the history survives a page reload. LIMIT: it is per browser (localStorage), so it
+// is a convenience log; the authoritative audit trail is the backend's `runs` table.
 import { persist } from "zustand/middleware";
 // Severity type reused from outcome.ts.
 import type { Severity } from "@/lib/outcome";
@@ -90,8 +83,8 @@ export const useActivityStore = create<ActivityState>()(
       add: (entry) =>
         // set(fn): the function receives the CURRENT state and returns the NEW partial state
         // (immutable update, never mutate).
-        // WHY a function inside set() (cross-Q): it receives the latest state, so two quick adds
-        // can never overwrite each other (no stale reads).
+        // WHY a function inside set(): it receives the latest state, so two quick adds can never
+        // overwrite each other (no stale reads).
         set((state) => ({
           // Build a new array: the new entry first, then all the old ones...
           entries: [
@@ -105,8 +98,8 @@ export const useActivityStore = create<ActivityState>()(
               timestamp: new Date().toISOString(),
               // The operator label is hard-coded to the author's name in this demo (a real build
               // would use the signed-in user).
-              // HONEST NOTE: hard-coded demo operator name; a real build would use the signed-in
-              // user from useSession.
+              // NOTE: hard-coded demo operator name; a real build would use the signed-in user from
+              // useSession.
               operator: "Gourav B.",
             },
             // ...followed by the previous entries.

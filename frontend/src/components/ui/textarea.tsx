@@ -1,8 +1,6 @@
 // =====================================================================================
 // FILE: ui/textarea.tsx  -  MULTI-LINE TEXT INPUT primitive
 // =====================================================================================
-// KEYWORDS: field-sizing-content (the box grows with its text in supporting browsers), min-height,
-// focus-visible ring, aria-invalid styling, cn().
 import * as React from "react"
 
 import { cn } from "@/lib/utils"

@@ -1,9 +1,7 @@
 // =====================================================================================
 // FILE: ui/input.tsx  -  TEXT INPUT primitive (Base UI Input + Tailwind classes)
 // =====================================================================================
-// KEYWORDS: @base-ui/react Input, data-slot, focus-visible ring, aria-invalid styling, file input
-// styles, cn().
-// CROSS-Q: WHY wrap the primitive?  A: consistent height/border/focus ring across the app and one
+// DESIGN NOTE: WHY wrap the primitive? Consistent height/border/focus ring across the app and one
 // place to change them.
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"

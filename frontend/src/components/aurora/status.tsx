@@ -1,6 +1,5 @@
 // FILE: src/components/aurora/status.tsx - SMALL STATUS PRIMITIVES: StatusBadge (coloured pill) and
-// StatusDot (coloured/pulsing dot). KEYWORDS: Record<Union, class> lookup, cn(), semantic colour
-// tokens (ok/warn/crit), a 'live' pulse modifier.
+// StatusDot (coloured/pulsing dot).
 // ReactNode for the badge's children.
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";

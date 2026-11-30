@@ -2,17 +2,13 @@
 // FILE: hooks/use-backend-status.ts  -  POLL THE BACKEND EVERY 15 SECONDS (online / offline /
 // unknown)
 // =====================================================================================
-// KEYWORDS: polling with setInterval inside useEffect, cleanup function (clearInterval), `active`
-// flag to avoid
-//           setState after unmount, tri-state boolean (null = not checked yet), default parameter
-// value.
 // NOTE: it calls api.vitals(), a legacy endpoint that uses a Windows disk path, so on Linux/macOS
 // it fails and the
 //       indicator shows offline even though the server is running.
 // 'use client': uses hooks.
-// WHY polling a cheap endpoint to learn 'online' (cross-Q): there is no push channel, and
-// /api/vitals is a few-millisecond read, so a 15 s ping is the simplest reliable heartbeat for the
-// status dot in the navbar.
+// WHY polling a cheap endpoint to learn 'online': there is no push channel, and /api/vitals is a
+// few-millisecond read, so a 15 s ping is the simplest reliable heartbeat for the status dot in the
+// navbar.
 "use client";
 
 // React hooks.
@@ -23,8 +19,8 @@ import { api } from "@/lib/api";
 // intervalMs defaults to 15000 (15 s) but callers can change it.
 export function useBackendStatus(intervalMs = 15000) {
   // Tri-state: null = not checked yet, true = online, false = offline.
-  // WHY tri-state `boolean | null` (cross-Q): 'unknown yet' must look different from 'offline',
-  // otherwise the indicator flashes red on every page load.
+  // WHY tri-state `boolean | null`: 'unknown yet' must look different from 'offline', otherwise the
+  // indicator flashes red on every page load.
   const [online, setOnline] = useState<boolean | null>(null);
 
   // Effect: starts polling after mount.

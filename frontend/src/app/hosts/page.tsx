@@ -1,14 +1,6 @@
 // =====================================================================================
 // FILE: app/hosts/page.tsx  -  THE FLEET INVENTORY PAGE (/hosts)  [Client Component]
 // =====================================================================================
-// KEYWORDS: useRequireSession (client-side auth guard), POLLING with setInterval every 6 s inside
-// useEffect,
-//           Promise.all with a per-call .catch (one failure must not hide the host list), `active`
-// cancel flag,
-//           reloadKey pattern, useCallback, early return for loading/unauthenticated,
-// window.confirm,
-//           conditional rendering (loading / empty / list), list rendering with map + key, framer-
-// motion stagger.
 // WHY POLL: enrolment is asynchronous (the agent must start, enrol and check in), so 'awaiting
 // enrolment' must turn
 // into 'online' by itself, without anyone pressing refresh.
@@ -37,8 +29,7 @@ import { useRequireSession } from "@/hooks/use-session";
 import { ControlApiError, control, type CollectorStatus, type Host } from "@/lib/control-api";
 
 // ROUTE: app/hosts/page.tsx = the /hosts URL. PATTERN: guard hook -> polling effect -> list UI ->
-// modal. KEYWORDS: setInterval polling, Promise.all, `active` flag, reloadKey, optimistic-free
-// refresh via load().
+// modal.
 /** The fleet inventory — every machine this organisation has connected.
  *
  * Polls while mounted. Enrolment is asynchronous by nature (the agent has to start, enrol and
@@ -46,9 +37,9 @@ import { ControlApiError, control, type CollectorStatus, type Host } from "@/lib
  * reaching for the refresh button, or the flow feels broken exactly when it is working.
  */
 // How often the list refreshes: every 6 seconds.
-// WHY polling (cross-Q): an agent enrols ASYNCHRONOUSLY (it must start, enrol, check in), so
-// 'awaiting enrolment' has to turn 'online' by itself. Simple setInterval beats WebSockets here: no
-// server push infrastructure, 6 s latency is fine for an inventory.
+// WHY polling: an agent enrols ASYNCHRONOUSLY (it must start, enrol, check in), so 'awaiting
+// enrolment' has to turn 'online' by itself. Simple setInterval beats WebSockets here: no server
+// push infrastructure, 6 s latency is fine for an inventory.
 const POLL_MS = 6000;
 
 // HostsPage: the default export Next.js renders for /hosts.
@@ -77,8 +68,8 @@ export default function HostsPage() {
   const [reloadKey, setReloadKey] = useState(0);
   // load(): a stable function (useCallback with no deps) that bumps reloadKey. It is passed to
   // children as onAdded and used by Refresh.
-  // WHY pass `load` down as a callback (cross-Q): children (the dialog, rows) can ask the parent to
-  // refetch without owning the data or the fetching logic.
+  // WHY pass `load` down as a callback: children (the dialog, rows) can ask the parent to refetch
+  // without owning the data or the fetching logic.
   const load = useCallback(() => setReloadKey((k) => k + 1), []);
 
   // Polling effect.
@@ -127,8 +118,8 @@ export default function HostsPage() {
     // Fetch immediately on mount...
     fetchAll();
     // ...and then every 6 seconds. window.setInterval returns a number id.
-    // WHY setInterval + clearInterval in the cleanup (cross-Q): without the cleanup the timer would
-    // keep running after the user navigates away (a memory/network leak).
+    // WHY setInterval + clearInterval in the cleanup: without the cleanup the timer would keep
+    // running after the user navigates away (a memory/network leak).
     const id = window.setInterval(fetchAll, POLL_MS);
     // Cleanup on unmount or before the effect re-runs.
     return () => {
@@ -330,9 +321,9 @@ function HostRow({
           <Link href={`/hosts/${host.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
             Open
           </Link>
-          {/* WHY the Remove button is hidden for the 'local' host (cross-Q): the built-in */}
-          {/* 'this server' host must always exist; only agent/SSH hosts can be removed. */}
-          {/* aria-label gives the icon-only button an accessible name. */}
+          {/* WHY the Remove button is hidden for the 'local' host: the built-in 'this */}
+          {/* server' host must always exist; only agent/SSH hosts can be removed. aria-label */}
+          {/* gives the icon-only button an accessible name. */}
           {host.connection_type !== "local" && (
             <Button
               variant="ghost"

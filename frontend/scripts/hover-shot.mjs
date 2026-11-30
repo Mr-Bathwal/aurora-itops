@@ -3,8 +3,6 @@
 // hover-only states can be reviewed)
 // =====================================================================================
 // USAGE: node scripts/hover-shot.mjs <url> <selector> <out.png> [--w 1440]
-// KEYWORDS: playwright-core, locator.hover(), page.screenshot with a clip rectangle, hiding the
-// Next dev overlay, waiting for fonts.
 /** Hovers an element and screenshots the result, so hover-only states (which the plain
  * product shot can never show) can be reviewed the same way as everything else.
  *

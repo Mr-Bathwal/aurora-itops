@@ -1,13 +1,12 @@
 // FILE: src/hooks/use-in-view.ts - fires ONCE when an element first scrolls into view (used to
-// start animations lazily). KEYWORDS: IntersectionObserver, ref, generic <T extends HTMLElement>,
-// one-shot disconnect.
+// start animations lazily).
 // 'use client': needs the browser's IntersectionObserver.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 
-// WHY IntersectionObserver (cross-Q): the browser tells us when an element enters the viewport
-// asynchronously - far cheaper than listening to scroll events and measuring on every scroll.
+// WHY IntersectionObserver: the browser tells us when an element enters the viewport asynchronously
+// - far cheaper than listening to scroll events and measuring on every scroll.
 /** Fires once when the element first scrolls into view. */
 // Generic <T> lets the caller say which element type the ref is for (div, section...). `threshold`
 // = what fraction of the element must be visible (0.25 = 25%).

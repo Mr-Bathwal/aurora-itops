@@ -3,10 +3,6 @@
 // generated banner image into public/media/images/hero/mascot.webp (transparent WebP) using the
 // 'sharp' image library
 // =====================================================================================
-// KEYWORDS: sharp (libvips) pipeline: extract (crop) -> linear (subtract the background colour and
-// apply gain) -> composite with 'multiply' masks (radial vignette + bottom fade) -> luminance
-// duotone colour grade through a ramp (LUT) -> alpha channel BAKED FROM LUMINANCE -> WebP with
-// alpha; SVG gradients rendered by sharp as masks.
 // WHY THESE STEPS: the robot is drawn as LIGHT on a solid teal field, so the background colour is
 // subtracted and what remains is treated as light (bright = opaque); a hard cut-out matte would
 // have to decide where the glow ends. The grade replaces the hue (brass/tan -> the product's

@@ -1,8 +1,5 @@
 // FILE: src/components/home/anchors.tsx  -  "ANCHOR" RAILS: hairline lines with a travelling pulse
 // that connect blocks into one visual argument (storytelling)
-// KEYWORDS: decorative positioned elements, CSS keyframe classes (anchor-fall / anchor-slide)
-// driven by animation-delay, no DOM measuring (rails inherit their length from the content), exact
-// grid arithmetic for gutter positions, aria-hidden decoration.
 // 'use client'.
 "use client";
 
@@ -11,9 +8,8 @@ import type { ReactNode } from "react";
 // cn(): class-name merge.
 import { cn } from "@/lib/utils";
 
-// WHY it exists (cross-Q): the page makes one argument (infrastructure breaks -> here is what
-// watches it -> here is the proof); physically joining the blocks lets the eye follow it without
-// reading.
+// WHY it exists: the page makes one argument (infrastructure breaks -> here is what watches it ->
+// here is the proof); physically joining the blocks lets the eye follow it without reading.
 /** The connective tissue the reference marks as "ANCHOR 1".
  *
  * The note in the design is a single arrow with the word *storytelling* on it, which is the
@@ -28,9 +24,9 @@ import { cn } from "@/lib/utils";
  * the direction the argument does — down the hero, down into the fleet, left to right across
  * the cards — so it is telling you where to look next rather than just twinkling.
  *
- // WHY no measuring (cross-Q): the rails are ordinary positioned elements that inherit their length
- // from the content they sit beside, so they survive reflow, font swaps and translated text without
- // a resize observer.
+ // WHY no measuring: the rails are ordinary positioned elements that inherit their length from the
+ // content they sit beside, so they survive reflow, font swaps and translated text without a resize
+ // observer.
  * Nothing here measures the DOM. The rails are ordinary positioned elements that inherit
  * their length from the content they sit beside, which means they survive a reflow, a font
  * swap and a translated string without a resize observer anywhere.
@@ -74,8 +70,8 @@ export function AnchorRailH({ className, delay = 0 }: { className?: string; dela
 }
 
 // AnchorBeat: wraps one block and adds a node dot centred on its left edge. WHY centred, not pinned
-// to the first line (cross-Q): block heights differ from an 11px eyebrow to a 49px headline, so a
-// first-line dot would be ragged.
+// to the first line: block heights differ from an 11px eyebrow to a 49px headline, so a first-line
+// dot would be ragged.
 /** One beat of the argument.
  *
  * The dot is centred on the block rather than pinned to its first line. Pinning looks more
@@ -102,9 +98,8 @@ export function AnchorBeat({ children, className }: { children: ReactNode; class
 // CardLinks: short links that sit in the gutters of a 3-column card row.
 /** The links that sit in the gutters of the three-card row.
  *
- // Gutter maths (cross-Q): with 3 equal columns and gap g, a column is (W - 2g)/3, so gutter 1
- // starts at W/3 - 2g/3 and gutter 2 at 2W/3 - g/3 - exact at every width (a percentage guess is
- // not).
+ // Gutter maths: with 3 equal columns and gap g, a column is (W - 2g)/3, so gutter 1 starts at W/3
+ // - 2g/3 and gutter 2 at 2W/3 - g/3 - exact at every width (a percentage guess is not).
  * Placed by the grid's own arithmetic rather than by measuring anything: with three equal
  * columns and a gap of `g`, a column is `(W - 2g)/3` wide, so the first gutter starts at
  * `W/3 - 2g/3` and the second at `2W/3 - g/3`. That is exact at every width, which a

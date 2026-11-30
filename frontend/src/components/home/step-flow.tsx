@@ -2,16 +2,12 @@
 // FILE: src/components/home/step-flow.tsx  -  LANDING SECTION "Simple 3-step flow": three cards
 // that build in left-to-right as you scroll (scroll-scrubbed), each with an animated mini-scene
 // =====================================================================================
-// KEYWORDS: framer-motion: useScroll (scrollYProgress), useSpring (smoothing), useTransform (map
-// progress range -> opacity / y), useInView (run a scene only while visible), useReducedMotion
-// (accessibility), motion.article; hand-drawn SVG 'glass plate' with panes + seams + masks; STEPS
-// config array + .map.
-// CROSS-Q: WHY scrub to scroll instead of a timer?  A: the cards build as you read down the page;
+// DESIGN NOTE: WHY scrub to scroll instead of a timer? The cards build as you read down the page;
 // the comment above explains the reference used a timer. WHY a stagger formula (index*STAGGER /
-// TOTAL)?  A: one shared 0..1 progress is sliced into overlapping windows, one per card. WHY
-// useSpring on the scroll value?  A: a small lag stops the value snapping frame to frame. WHY
-// useInView(margin 120px)?  A: the scenes loop on timers; no point running three timers off screen.
-// WHY SVG for the background plate?  A: vector at any size, tintable, no bitmap to ship.
+// TOTAL)? One shared 0..1 progress is sliced into overlapping windows, one per card. WHY useSpring
+// on the scroll value? A small lag stops the value snapping frame to frame. WHY useInView(margin
+// 120px)? The scenes loop on timers; no point running three timers off screen. WHY SVG for the
+// background plate? Vector at any size, tintable, no bitmap to ship.
 // 'use client': animation hooks and scroll tracking.
 "use client";
 

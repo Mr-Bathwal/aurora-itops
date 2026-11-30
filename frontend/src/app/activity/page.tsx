@@ -1,12 +1,9 @@
 // =====================================================================================
 // FILE: src/app/activity/page.tsx  -  THE "DASHBOARD / ACTIVITY & AUDIT LOG" PAGE (/activity)
 // =====================================================================================
-// KEYWORDS: Client Component page, Zustand selector (useActivityStore), composition of
-// presentational panels, CSS grid layout (3 columns), fixed full-bleed background layer, React
-// Fragment root.
 // DATA: everything on this page is derived from `entries` = the run history that useRunAgent saves
-// into the persisted Zustand store (localStorage). HONEST NOTE: so this is the BROWSER's history of
-// runs, not the server's `runs` table.
+// into the persisted Zustand store (localStorage). NOTE: so this is the BROWSER's history of runs,
+// not the server's `runs` table.
 // LAYOUT: Row 1 = three equal panels (rhythms | KPIs | outcome breakdown). Row 2 = timeline chart
 // (2/3) + tiles (1/3). Row 3 = the full log 'rack'.
 // 'use client': reads a browser-persisted store, so it is a Client Component.
@@ -30,8 +27,8 @@ import {
 // The persisted run-history store.
 import { useActivityStore } from "@/lib/activity-store";
 
-// WHY no outer card (cross-Q): a frame inside a frame looked heavy and covered the backdrop; cards
-// sitting directly on the background read like instruments on a surface.
+// WHY no outer card: a frame inside a frame looked heavy and covered the backdrop; cards sitting
+// directly on the background read like instruments on a surface.
 /** Activity & audit log.
  *
  * The panels sit *directly on the field* — there is no outer card. An earlier version

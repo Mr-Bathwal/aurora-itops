@@ -2,18 +2,13 @@
 // FILE: src/components/home/flow-mesh.tsx  -  A 3D 'FLOWING WAVE FIELD' (contour lines + glowing
 // nodes) drawn with raw GLSL shaders in React Three Fiber   [NOT CURRENTLY USED by any page]
 // =====================================================================================
-// KEYWORDS: GLSL vertex + fragment shaders (a sum of four sines displaces every vertex ON THE GPU),
-// shaderMaterial with uniforms (uTime, uDpr, uLo, uHi colours), BufferGeometry +
-// Float32BufferAttribute built ONCE on the CPU, LineSegments + Points, AdditiveBlending, seeded
-// random (mulberry32), edge fade attribute (aEdge) so the field dissolves, GPU-tier gate
-// (useGpuTier) + CSS glow fallback, density scaling by tier.
-// CROSS-Q: WHY do the displacement in the vertex shader?  A: moving ~11k vertices on the CPU every
+// DESIGN NOTE: WHY do the displacement in the vertex shader? Moving ~11k vertices on the CPU every
 // frame is the classic cause of stutter; here the CPU builds the grid once and each frame writes a
-// single uniform (time). WHY non-harmonically-related sine frequencies?  A: sines at a 2:1 ratio
-// make a visible repeating corrugation (fabric look). WHY additive blending + depthWrite false?  A:
-// overlapping lines add light (a glow) and don't occlude each other. WHY a CSS glow fallback?  A:
-// low-end/reduced-motion devices get the layout without a canvas, and the hero never has a hole.
-// 'use client': WebGL.
+// single uniform (time). WHY non-harmonically-related sine frequencies? Sines at a 2:1 ratio make a
+// visible repeating corrugation (fabric look). WHY additive blending + depthWrite false?
+// Overlapping lines add light (a glow) and don't occlude each other. WHY a CSS glow fallback? Low-
+// end/reduced-motion devices get the layout without a canvas, and the hero never has a hole. 'use
+// client': WebGL.
 "use client";
 
 // useMemo: build geometry/uniforms once; useRef: handles to the 3D objects.

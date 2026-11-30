@@ -2,10 +2,6 @@
 // FILE: src/components/dashboard/orchestration-canvas.tsx  -  THE INTERACTIVE "ORCHESTRATOR + 3
 // AGENTS" DIAGRAM (SVG with SMIL animation)
 // =====================================================================================
-// KEYWORDS: pure SVG scene (viewBox 720 x 390), <use href> to reuse paths, SMIL animations
-// (<animate>, <animateMotion>, <mpath>) for sparks travelling along edges, hover/click state,
-// colour driven by the LAST RUN's severity from the Zustand store, router.push after a 1.4 s click
-// animation, spread props helper (gProps).
 // INTERACTION: hover a node -> electric edge + sparks; click -> flash ring, then navigate to
 // /run?tab=<agent>&autorun=1 which auto-runs that agent.
 // 'use client': state, store and router.

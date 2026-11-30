@@ -1,9 +1,6 @@
 // =====================================================================================
 // FILE: src/app/page.tsx  -  THE LANDING PAGE ("/"): hero + chaptered bands
 // =====================================================================================
-// KEYWORDS: Server Component (no 'use client' - it only composes client components), composition of
-// full-bleed SectionBand chapters, alternating 'floor' / 'raised' tones, negative bottom margin
-// (-mb-36) to cancel the shell's padding, Fragment root.
 // CHAPTERS: Hero -> Designed for (who it is for) -> The fleet (constellation + link to /agents) ->
 // How it works (StepFlow) -> The outcome (ring) -> Final call to action.
 // Link: client-side navigation.
@@ -21,8 +18,7 @@ import { FinalCta } from "@/components/home/final-cta";
 import { SectionHeading } from "@/components/aurora/section-heading";
 import { SectionBand } from "@/components/aurora/section-band";
 
-// WHY the bands alternate tones (cross-Q, see the note): the page reads as chapters rather than one
-// scroll.
+// WHY the bands alternate tones: the page reads as chapters rather than one scroll.
 /** The landing page, built to the reference's section storyboard.
  *
  * Every block below the hero is a full-bleed band that announces itself with the same

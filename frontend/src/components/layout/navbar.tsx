@@ -1,11 +1,6 @@
 // =====================================================================================
 // FILE: src/components/layout/navbar.tsx  -  THE TOP NAVIGATION BAR (every page)
 // =====================================================================================
-// KEYWORDS: usePathname (active link), sticky header, scroll listener (passive) -> `scrolled`
-// state, 'floating' mode on the landing page, framer-motion `layoutId` (sliding active pill),
-// AnimatePresence (mobile menu), responsive visibility classes (hidden lg:flex),
-//           backend status dot from useBackendStatus (tri-state), accessibility (aria-label on
-// icon-only buttons, aria-hidden decoration).
 // 'use client': uses hooks, scroll events and animations.
 "use client";
 
@@ -23,9 +18,9 @@ import { useBackendStatus } from "@/hooks/use-backend-status";
 import { cn } from "@/lib/utils";
 import type { IconType } from "@/lib/icon-type";
 
-// WHY these four links (cross-Q, see the note): '/' is the landing page (the wordmark already goes
-// there); /activity IS the dashboard; /hosts is the only route not reachable elsewhere; the
-// orchestrator became a TAB on /run because it leads to the same three agents.
+// WHY these four links: '/' is the landing page (the wordmark already goes there); /activity IS the
+// dashboard; /hosts is the only route not reachable elsewhere; the orchestrator became a TAB on
+// /run because it leads to the same three agents.
 /** `/` is not here. It is the marketing landing page, not somewhere you navigate *back* to
  * while working — the wordmark already goes there, which is where every site on the web puts
  * that link. Spending a nav slot on it left the product with no item actually called
@@ -149,9 +144,8 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // scrolled: has the page scrolled more than 24px?
   const [scrolled, setScrolled] = useState(false);
 
-  // WHY transparent on the landing page then opaque (cross-Q, see the note): this is a console, not
-  // a brochure, so the nav stays put but only 'earns' a background once there is content behind it
-  // to read against.
+  // WHY transparent on the landing page then opaque: this is a console, not a brochure, so the nav
+  // stays put but only 'earns' a background once there is content behind it to read against.
   // On the landing page the bar floats over the sky until you scroll. The reference's nav
   // is `static` and simply leaves — but this is a console, not a brochure, so the nav stays
   // put and earns its background instead: transparent while the hero is in frame, opaque

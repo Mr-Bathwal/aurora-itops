@@ -1,15 +1,13 @@
 // FILE: src/components/orchestrator/logic-flow-panel.tsx - a sidebar of two LOCAL video loops
-// ('Watch logic flow', 'Routing activity') that play/pause on click. KEYWORDS: <video> ref, play()
-// returns a Promise (autoplay policy), muted + loop + playsInline + preload='metadata' (cheap by
-// default).
+// ('Watch logic flow', 'Routing activity') that play/pause on click.
 // 'use client': uses a video ref and click state.
 "use client";
 
 import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 
-// WHY cool-toned clips (cross-Q, see the note): the amber clip was the one hue the palette does not
-// contain, so blue cabling was chosen to stay in family.
+// WHY cool-toned clips: the amber clip was the one hue the palette does not contain, so blue
+// cabling was chosen to stay in family.
 /** Both clips are cool-toned on purpose. `neural-network-2` is a handsome piece of footage
  * but it is amber end to end, and it sat directly beside the flow canvas — a block of the
  * one hue this palette does not contain, in the frame that gets photographed for the

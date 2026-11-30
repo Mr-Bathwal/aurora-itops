@@ -5,9 +5,6 @@
 // =====================================================================================
 // USAGE: node scripts/measure-hero.mjs <url>   (run it on the reference site and on our site, then
 // diff the output)
-// KEYWORDS: getBoundingClientRect + getComputedStyle (font size/weight, line height, letter
-// spacing, radius, padding, colour), element heuristics (first long paragraph, buttons of CTA size,
-// widest image-like element).
 /** Pulls exact hero geometry off a page, so "match the reference" is a number rather than
  * an opinion. Run it against the reference and against ours, then diff the two.
  *

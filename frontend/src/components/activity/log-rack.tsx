@@ -2,12 +2,6 @@
 // FILE: src/components/activity/log-rack.tsx  -  THE RUN HISTORY AS A "SERVER RACK OF DRAWERS"
 // (hover a drawer to pull it open)
 // =====================================================================================
-// KEYWORDS: CSS-only interaction (group-hover / group-focus-within, no JS state), the grid-
-// template-rows 0fr -> 1fr trick to animate height, CSS 3D (perspective + translateZ/rotateX),
-// clip-path (chamfered corners), mask-image (fade-out edge),
-//           CSS custom properties for materials (--chrome, --drawer-face, --chassis-*), inline SVG
-// decoration, keyboard accessibility (tabIndex, role='button', aria-label), next/image (fill +
-// sizes + eager), line-clamp.
 // STRUCTURE: LogRack (chassis frame + header + scroll list) > RackUnit (one run = one drawer: face
 // row + hidden body) > small parts (RingLed, ChromePull, CircuitTrace, NotchedThumb, MetaRow,
 // CornerBracket, ChassisButton).
@@ -52,8 +46,8 @@ const AGENT_IMAGE: Record<ActivityEntry["agentKey"], string> = {
   auto: "/media/images/cards/health.jpg",
 };
 
-// WHY the same regex as inferOutcome (cross-Q): so the error count shown here always agrees with
-// the outcome badge instead of giving a second opinion.
+// WHY the same regex as inferOutcome: so the error count shown here always agrees with the outcome
+// badge instead of giving a second opinion.
 /** Pulled from the report the same way `inferOutcome` reads it, so the rail agrees with the
  * badge rather than offering a second opinion. Null when the report never mentions a count. */
 // errorCount: '3 errors' -> '3', otherwise null. `report?.` guards against a missing report on old
@@ -361,7 +355,7 @@ function RackUnit({ entry }: { entry: ActivityEntry }) {
         </div>
 
         {/* Contents. Zero height until the unit is pulled out. */}
-        {/* THE HEIGHT TRICK (cross-Q): `grid-rows-[0fr]` -> `grid-rows-[1fr]` on hover, with */}
+        {/* THE HEIGHT TRICK: `grid-rows-[0fr]` -> `grid-rows-[1fr]` on hover, with */}
         {/* `transition-[grid-template-rows]`. A grid row can animate between 0fr and 1fr, so */}
         {/* the body smoothly grows to its natural height WITHOUT JavaScript and without */}
         {/* knowing the height (animating `height: auto` is not possible in CSS). */}

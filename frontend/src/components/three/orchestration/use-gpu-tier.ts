@@ -2,11 +2,8 @@
 // FILE: three/orchestration/use-gpu-tier.ts  -  CLASSIFY THE DEVICE'S GPU as 'off' | 'lite' |
 // 'full' (once per page load) to decide whether to load 3D at all
 // =====================================================================================
-// KEYWORDS: detect-gpu (getGPUTier benchmark lookup), WebGL2 feature test via a throw-away canvas,
-// prefers-reduced-motion, module-level cache + shared pending Promise (resolve once, reuse),
-// useEffect with an `active` flag to avoid setting state after unmount.
-// CROSS-Q: WHY detect the GPU?  A: low-end/mobile devices should keep the cheap SVG, and never
-// download the 3D bundle. WHY module-scope cache?  A: navigating away and back must not re-run
+// DESIGN NOTE: WHY detect the GPU? Low-end/mobile devices should keep the cheap SVG, and never
+// download the 3D bundle. WHY module-scope cache? Navigating away and back must not re-run
 // detection.
 "use client";
 

@@ -1,10 +1,6 @@
 // =====================================================================================
 // FILE: lib/parse-trace.ts  -  EXACT NUMBERS FROM THE TOOL OUTPUTS (not from the LLM's prose)
 // =====================================================================================
-// KEYWORDS: trace (the list of tool_call / tool_result steps), discriminated-union narrowing
-// (s.type === ...),
-//           regular expressions with capture groups, Array.find, for...of with destructuring,
-// severityForPercent.
 // WHY: the numbers on the report card (CPU, memory, disk, backup age) come from the tools' RAW
 // output, which is a
 // deterministic string from psutil. The model's text can paraphrase or round. COST: regex that
@@ -12,9 +8,9 @@
 // wording changes; the proper fix is structured JSON from the backend plus unit tests on these
 // functions.
 // Types only: TraceStep (a tool_call or tool_result) and Severity ('ok' | 'warn' | 'crit').
-// WHY parse the TOOL OUTPUTS and not the model's prose (cross-Q): tool results are deterministic
-// strings from psutil, so the numbers are exact; LLM text can round, reword or omit them. The
-// report card shows both: prose for explanation, parsed rows for facts.
+// WHY parse the TOOL OUTPUTS and not the model's prose: tool results are deterministic strings from
+// psutil, so the numbers are exact; LLM text can round, reword or omit them. The report card shows
+// both: prose for explanation, parsed rows for facts.
 import type { TraceStep } from "@/lib/api";
 import type { Severity } from "@/lib/outcome";
 

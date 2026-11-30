@@ -5,11 +5,8 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: @react-three/postprocessing EffectComposer, Bloom (glow), ChromaticAberration (colour
-// fringing), Noise with BlendFunction.OVERLAY, luminanceThreshold (only bright/emissive things
-// bloom).
-// CROSS-Q: WHY a low bloom threshold/intensity?  A: only the emissive core and particles should
-// glow - 'one disciplined accent'. WHY multisampling 0 and no normal pass?  A: cheaper rendering.
+// DESIGN NOTE: WHY a low bloom threshold/intensity? Only the emissive core and particles should
+// glow - 'one disciplined accent'. WHY multisampling 0 and no normal pass? Cheaper rendering.
 "use client";
 
 import { EffectComposer, Bloom, ChromaticAberration, Noise } from "@react-three/postprocessing";

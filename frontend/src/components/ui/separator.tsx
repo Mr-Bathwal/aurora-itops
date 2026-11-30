@@ -2,8 +2,6 @@
 // FILE: ui/separator.tsx  -  THIN DIVIDER LINE (horizontal or vertical) built on Base UI's
 // Separator
 // =====================================================================================
-// KEYWORDS: orientation prop -> data-horizontal / data-vertical attributes used by Tailwind
-// variants (data-horizontal:h-px etc.), role='separator' semantics from the primitive.
 "use client"
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"

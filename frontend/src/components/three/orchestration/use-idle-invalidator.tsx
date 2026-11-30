@@ -6,10 +6,8 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// KEYWORDS: R3F frameloop='demand' + invalidate(), requestAnimationFrame throttled by timestamps,
-// Page Visibility API (document.hidden + 'visibilitychange'), effect cleanup.
-// CROSS-Q: WHY not frameloop='always'?  A: it would burn 60 fps forever, even for idle motion. WHY
-// stop when hidden?  A: no GPU/CPU use in a background tab.
+// DESIGN NOTE: WHY not frameloop='always'? It would burn 60 fps forever, even for idle motion. WHY
+// stop when hidden? No GPU/CPU use in a background tab.
 "use client";
 
 import { useEffect } from "react";

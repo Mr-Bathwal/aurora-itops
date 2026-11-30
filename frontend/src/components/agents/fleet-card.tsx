@@ -1,11 +1,6 @@
 // =====================================================================================
 // FILE: src/components/agents/fleet-card.tsx  -  ONE AGENT TILE ON THE /agents PAGE
 // =====================================================================================
-// KEYWORDS: props from data (CatalogAgent), Zustand selector with .find to show the LAST RUN of
-// this agent, framer-motion whileInView entrance + animated meter bars, CSS custom property set via
-// style (--tint), group-hover effects, navigation to a deep link that auto-runs the agent
-// (router.push('/run?tab=..&autorun=1')),
-//           conditional UI for live vs standby agents.
 // 'use client'.
 "use client";
 

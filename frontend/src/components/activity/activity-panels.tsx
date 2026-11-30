@@ -2,11 +2,6 @@
 // FILE: src/components/activity/activity-panels.tsx  -  THE DASHBOARD PANELS: PanelShell (card),
 // OperationalRhythms (bars by hour), OutcomeBreakdown (SVG ring), ActivityTiles (4 KPIs)
 // =====================================================================================
-// KEYWORDS: reusable layout component with slots (title / sub / icon / action / children), glass-
-// morphism (translucent bg + backdrop blur + gradient washes), data derived from the store (no
-// invented numbers), HAND-DRAWN SVG DONUT
-//           (stroke-dasharray / stroke-dashoffset on circles), CSS-height bar chart driven by
-// inView, useCountUp, named Tailwind groups (group/panel).
 // 'use client': animation hooks + in-view detection.
 "use client";
 
@@ -29,8 +24,8 @@ import { useCountUp } from "@/hooks/use-count-up";
 // Entry type + agent label lookup.
 import { AGENT_LABELS, type ActivityEntry } from "@/lib/activity-store";
 
-// WHY 'no invented figures' (cross-Q): this is the page whose claim is that the record is
-// trustworthy, so empty panels say 'nothing yet' instead of animating a plausible-looking shape.
+// WHY 'no invented figures': this is the page whose claim is that the record is trustworthy, so
+// empty panels say 'nothing yet' instead of animating a plausible-looking shape.
 /** The panels that make up the audit dashboard.
  *
  * Everything here is derived from the entries the store actually holds — no invented
@@ -157,9 +152,8 @@ export function OperationalRhythms({ entries }: { entries: ActivityEntry[] }) {
       {/* No `items-end` on the row: that sizes each column to its own content, which leaves
           the bar track with no height for a percentage to resolve against — and the bars
           silently render at zero. The row stretches; the track inside takes the slack. */}
-      {/* Bar row. WHY no `items-end` on it (cross-Q, see the note): that would size each */}
-      {/* column to its content and the bar's % height would resolve against nothing and */}
-      {/* render as zero. */}
+      {/* Bar row. WHY no `items-end` on it: that would size each column to its content and */}
+      {/* the bar's % height would resolve against nothing and render as zero. */}
       <div ref={ref} className="flex h-[150px] gap-3">
         {/* One column per window. */}
         {counts.map((c) => (
@@ -208,8 +202,8 @@ const OUTCOMES = [
   { key: "crit", label: "Critical", color: "var(--crit)", icon: CircleAlert },
 ] as const;
 
-// WHY a hand-drawn SVG instead of a chart library (cross-Q): three arcs and a label do not justify
-// a dependency, and drawing it directly makes stroke, gaps and caps match the page exactly.
+// WHY a hand-drawn SVG instead of a chart library: three arcs and a label do not justify a
+// dependency, and drawing it directly makes stroke, gaps and caps match the page exactly.
 /** Outcome mix as a ring. SVG rather than a chart library: three arcs and a label do not
  * justify the dependency, and drawing it directly means the stroke, the gap and the cap all
  * match the rest of the page exactly. */
@@ -285,8 +279,8 @@ export function OutcomeBreakdown({ entries }: { entries: ActivityEntry[] }) {
 
         {/* Severity glyphs, not colour swatches. A shield, a warning triangle and an alert
             circle say which row is which without relying on colour alone. */}
-        {/* Legend list. WHY icons AND colour (cross-Q, see the note): a shield / triangle / */}
-        {/* alert circle identify the row without relying on colour alone (accessibility). */}
+        {/* Legend list. WHY icons AND colour: a shield / triangle / alert circle identify */}
+        {/* the row without relying on colour alone (accessibility). */}
         <ul className="flex-1 space-y-3">
           {/* One row per severity: icon, label, count. */}
           {counts.map((c) => (

@@ -2,15 +2,11 @@
 // FILE: src/components/home/fleet-constellation.tsx  -  LANDING SECTION: the three agents as cards
 // that scatter/assemble with scroll (scrubbed, not timed)
 // =====================================================================================
-// KEYWORDS: framer-motion useScroll + useSpring + useTransform (scroll-linked animation via
-// MotionValues - no React re-render per frame), stagger windows (card i animates between i*STAGGER
-// and i*STAGGER+DUR of one 0..1 progress), CSS custom properties (--dx/--dy) for responsive
-// offsets, useReducedMotion, next/link cards that deep-link to /run?tab=...&autorun=1.
-// CROSS-Q: WHY MotionValues and not state?  A: they write to the DOM directly, so a scroll frame
-// never re-renders React. WHY a spring?  A: it reproduces GSAP's `scrub: 0.8` catch-up lag. WHY CSS
-// variables for the offsets?  A: a Tailwind class can read var(--dx) only at md and up, so mobile
-// stays in a single column. WHY slice the catalog?  A: only the first three agents are shown here.
-// 'use client': scroll hooks and animation.
+// DESIGN NOTE: WHY MotionValues and not state? They write to the DOM directly, so a scroll frame
+// never re-renders React. WHY a spring? It reproduces GSAP's `scrub: 0.8` catch-up lag. WHY CSS
+// variables for the offsets? A Tailwind class can read var(--dx) only at md and up, so mobile stays
+// in a single column. WHY slice the catalog? Only the first three agents are shown here. 'use
+// client': scroll hooks and animation.
 "use client";
 
 import Link from "next/link";

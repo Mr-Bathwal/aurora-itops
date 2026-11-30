@@ -1,13 +1,6 @@
 // =====================================================================================
 // FILE: app/login/page.tsx  -  SIGN IN / CREATE ACCOUNT (one page, two modes)  [Client Component]
 // =====================================================================================
-// KEYWORDS: controlled inputs (value + onChange), a mode state ('login' | 'signup'), form onSubmit
-// + preventDefault,
-//           async submit with try/catch, `busy` flag to block double submits, derived `canSubmit`,
-// redirect when
-//           already signed in (router.replace), FULL page navigation after login
-// (window.location.href),
-//           autoComplete attributes, role='alert' for errors, conditional rendering.
 // GOTCHA FOUND IN THIS FILE: the UI kit's Button (base-ui) does not take part in native form
 // submission, so a
 // type='submit' button does nothing by itself. The submit handler is therefore wired to BOTH the
@@ -37,8 +30,8 @@ import { ControlApiError, control } from "@/lib/control-api";
 // useSession: to detect an already signed-in visitor.
 import { useSession } from "@/hooks/use-session";
 
-// WHY ONE PAGE FOR BOTH (cross-Q): a separate /signup route would duplicate the whole form;
-// toggling `mode` in place is less code and friendlier.
+// WHY ONE PAGE FOR BOTH: a separate /signup route would duplicate the whole form; toggling `mode`
+// in place is less code and friendlier.
 /** Sign in / create an account.
  *
  * One page, two modes. A separate /signup route would duplicate the whole form to change a
@@ -74,8 +67,8 @@ export default function LoginPage() {
   useEffect(() => {
     // If authenticated, send them to /hosts. replace (not push) keeps /login out of the back-button
     // history.
-    // WHY replace() not push() (cross-Q): the login page should not stay in the back-button history
-    // after signing in.
+    // WHY replace() not push(): the login page should not stay in the back-button history after
+    // signing in.
     if (status === "authenticated") router.replace("/hosts");
   }, [status, router]);
 
@@ -89,8 +82,8 @@ export default function LoginPage() {
    *  the gap shows up. */
   // submit: used by the form's onSubmit AND the button's onClick. The event is optional because the
   // button calls it without one.
-  // WHY submit has an optional event (cross-Q): it is called from onSubmit (Enter key) and from
-  // onClick (button) - base-ui's Button does not trigger native form submit, so both are wired.
+  // WHY submit has an optional event: it is called from onSubmit (Enter key) and from onClick
+  // (button) - base-ui's Button does not trigger native form submit, so both are wired.
   async function submit(e?: React.FormEvent) {
     // preventDefault stops the browser's own form submission (a full page reload).
     e?.preventDefault();
@@ -128,8 +121,8 @@ export default function LoginPage() {
   // canSubmit: derived on every render (not stored in state). Email must look non-trivial, the
   // password needs 8+ characters when signing up (1+ when logging in), and nothing may be in
   // flight.
-  // WHY derived and not useState (cross-Q): canSubmit can always be computed from
-  // email/password/mode/busy, so storing it would risk it getting out of sync.
+  // WHY derived and not useState: canSubmit can always be computed from email/password/mode/busy,
+  // so storing it would risk it getting out of sync.
   const canSubmit =
     email.trim().length > 3 &&
     // Signup needs an 8+ character password; login only needs something non-empty (the server

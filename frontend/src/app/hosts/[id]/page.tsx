@@ -2,11 +2,6 @@
 // FILE: app/hosts/[id]/page.tsx  -  ONE HOST: live metrics, trends, thresholds and the AI health
 // check
 // =====================================================================================
-// KEYWORDS: dynamic route ([id]) read with useParams, Promise.allSettled (partial success), render-
-// as-soon-as-possible
-//           (identity first, slow snapshot second), `active` cancel flag, reloadKey, the `key` prop
-// to REMOUNT a form,
-//           derived UI tone from thresholds, small presentational components in one file.
 // TWO KINDS OF DATA ON THIS PAGE: (1) metrics and trends come from the structured snapshot and
 // stored history: NO LLM,
 // fast, deterministic, free to refresh; (2) the AI health report is a deliberate button, because it
@@ -70,9 +65,9 @@ export default function HostDetailPage() {
   // This host's warn/crit thresholds.
   const [thresholds, setThresholds] = useState<Thresholds | null>(null);
   // Loading flag for the host's identity.
-  // WHY two loading flags (cross-Q): `loading` = cheap host row (~100 ms); `metricsLoading` = slow
-  // live snapshot (an agent host is a queued job, 10 s+). One flag would hide the whole page for
-  // the slow part.
+  // WHY two loading flags: `loading` = cheap host row (~100 ms); `metricsLoading` = slow live
+  // snapshot (an agent host is a queued job, 10 s+). One flag would hide the whole page for the
+  // slow part.
   const [loading, setLoading] = useState(true);
   // Separate loading flag for the SLOW metrics (an agent snapshot is a queued job).
   const [metricsLoading, setMetricsLoading] = useState(true);
@@ -124,9 +119,8 @@ export default function HostDetailPage() {
         setMetricsLoading(true);
         // Promise.allSettled (not Promise.all): an unreachable host still has a name, status and
         // stored history worth showing. With Promise.all one timeout would fail the whole page.
-        // WHY Promise.allSettled and not Promise.all (cross-Q): all() rejects as soon as ONE
-        // request fails and would throw away the other result; allSettled always gives both
-        // outcomes.
+        // WHY Promise.allSettled and not Promise.all: all() rejects as soon as ONE request fails
+        // and would throw away the other result; allSettled always gives both outcomes.
         // Settled, not all-or-nothing: a host that is unreachable still has a name, a status
         // and stored history worth showing. Failing the whole page because the live snapshot
         // timed out would hide exactly the information needed to diagnose why.
@@ -185,8 +179,8 @@ export default function HostDetailPage() {
   }, [sessionStatus, hostId, reloadKey]);
 
   // runHealthCheck: the 'Run health check' button handler: the explicit AI action.
-  // WHY the AI check is a button and not automatic (cross-Q): it costs a model call and takes tens
-  // of seconds, while metrics are free and deterministic.
+  // WHY the AI check is a button and not automatic: it costs a model call and takes tens of
+  // seconds, while metrics are free and deterministic.
   async function runHealthCheck() {
     // Need a host id.
     if (!hostId) return;
@@ -364,9 +358,9 @@ export default function HostDetailPage() {
 function VerdictBanner({ evaluation }: { evaluation: Evaluation }) {
   // Pick the colours from the status with a nested ternary (an object of Tailwind classes per
   // case).
-  // Pick border/background/text classes from the status. WHY an object of class names (cross-Q):
-  // the full Tailwind class strings must appear literally in the source so the compiler keeps them
-  // (dynamic string building would be purged).
+  // Pick border/background/text classes from the status. WHY an object of class names: the full
+  // Tailwind class strings must appear literally in the source so the compiler keeps them (dynamic
+  // string building would be purged).
   const tone =
     evaluation.overall_status === "CRITICAL"
       ? { border: "border-crit/40", bg: "bg-crit-soft", text: "text-crit" }
@@ -406,8 +400,8 @@ function VerdictBanner({ evaluation }: { evaluation: Evaluation }) {
           ))}
         </ul>
       )}
-      {/* Checks that could not run are listed explicitly and 'not counted as passing' - WHY */}
-      {/* (cross-Q): silently omitting them would make the host look healthier than it is. */}
+      {/* Checks that could not run are listed explicitly and 'not counted as passing' - WHY: */}
+      {/* silently omitting them would make the host look healthier than it is. */}
       {evaluation.checks_unavailable?.length > 0 && (
         <p className="mt-2.5 text-[12px] text-faint">
           Could not run: {evaluation.checks_unavailable.join(", ")} — not counted as passing.

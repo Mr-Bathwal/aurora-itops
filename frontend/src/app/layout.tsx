@@ -1,19 +1,15 @@
 // =====================================================================================
 // FILE: app/layout.tsx  -  THE ROOT LAYOUT (wraps every page)
 // =====================================================================================
-// KEYWORDS: Next.js App Router root layout, next/font/google (self-hosted fonts, no layout shift,
-// CSS variables),
-//           metadata export, <html lang>, children prop, providers (TooltipProvider), global UI
-// (Toaster, SmoothScroll).
 // The layout is a Server Component; the interactive pieces it renders are Client Components.
 // Type for the exported metadata.
-// SERVER COMPONENT (cross-Q): this root layout has no 'use client', so it renders on the server; it
-// can export `metadata` and load fonts. Interactive parts (AppShell, SmoothScroll, Toaster) are
-// Client Components imported INTO it.
+// SERVER COMPONENT: this root layout has no 'use client', so it renders on the server; it can
+// export `metadata` and load fonts. Interactive parts (AppShell, SmoothScroll, Toaster) are Client
+// Components imported INTO it.
 import type { Metadata } from "next";
 // next/font/google downloads and self-hosts fonts at build time (no request to Google at runtime).
-// WHY next/font (cross-Q): fonts are downloaded at build time and served from our own domain with
-// size-adjust, so there is no layout shift and no third-party request at runtime.
+// WHY next/font: fonts are downloaded at build time and served from our own domain with size-
+// adjust, so there is no layout shift and no third-party request at runtime.
 import { Manrope, Inter, JetBrains_Mono } from "next/font/google";
 // Global stylesheet: Tailwind and the design tokens.
 import "./globals.css";

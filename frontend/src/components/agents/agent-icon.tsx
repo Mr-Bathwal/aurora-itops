@@ -2,11 +2,6 @@
 // FILE: src/components/agents/agent-icon.tsx  -  THE ILLUSTRATED AGENT TILES (pure inline SVG:
 // metal frame, dark faceplate, glowing symbol, status LEDs)
 // =====================================================================================
-// KEYWORDS: SVG as a React component, `useId` for unique gradient ids (several icons on one page
-// must not share <defs> ids), THEME lookup table (Record<union, colours>), a `switch` that returns
-// a different SVG symbol per agent, layered gradients (bevel, recess, bloom, specular gloss),
-//           SMIL <animate> for blinking LEDs, `viewBox` (crisp at any `size`), aria-label for
-// accessibility.
 // LAYERS (back to front): cast shadow -> bevelled frame -> recessed faceplate -> bloom glow ->
 // symbol -> 3 status LEDs -> corner screws -> specular sweep.
 // 'use client': useId is a React hook.
@@ -205,8 +200,8 @@ export function AgentIcon({
   /** Animates the status LEDs along the tile's lower edge. */
   live?: boolean;
 }) {
-  // WHY sanitise the id (cross-Q, see the note): React 19's useId returns «r0»-style values;
-  // browsers tolerate them in HTML but a standalone .svg is parsed as XML and rejects them.
+  // WHY sanitise the id: React 19's useId returns «r0»-style values; browsers tolerate them in HTML
+  // but a standalone .svg is parsed as XML and rejects them.
   // Strip everything XML wouldn't accept in an id, not just colons: React 19's useId
   // returns «r0»-style values, and while a browser parsing inline HTML tolerates the
   // guillemets, the same markup serialized into a standalone .svg is parsed as XML and

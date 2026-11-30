@@ -3,10 +3,6 @@
 // =====================================================================================
 // WHAT IT IS: one small fetch wrapper `request<T>()` plus an `api` object with a typed function per
 // endpoint.
-// KEYWORDS: generic function request<T>, TypeScript types for every response, custom Error class
-// (ApiError),
-//           fetch + try/catch for a network failure, FastAPI `detail` message, encodeURIComponent,
-// JSON body.
 // HOW IT CONNECTS: the hooks (use-run-agent, use-backend-status) call `api.*`. Authenticated routes
 // (hosts, runs,
 //           trends) live in control-api.ts, which sends the session cookie.
@@ -50,9 +46,9 @@ export type AutoRemediateResult = {
 };
 
 // ApiError: a custom Error subclass so callers can read .status and .path, not just a message.
-// WHY a separate ApiError AND ControlApiError (cross-Q): api.ts talks to the original single-
-// machine endpoints and sends no cookies; control-api.ts is the authenticated, host-scoped client.
-// Keeping them apart avoids a `credentials` flag on every call.
+// WHY a separate ApiError AND ControlApiError: api.ts talks to the original single- machine
+// endpoints and sends no cookies; control-api.ts is the authenticated, host-scoped client. Keeping
+// them apart avoids a `credentials` flag on every call.
 class ApiError extends Error {
   // TypeScript PARAMETER PROPERTIES: `public path` and `public status` automatically become fields.
   constructor(
@@ -69,8 +65,8 @@ class ApiError extends Error {
 
 // request<T>: a GENERIC wrapper. The caller says what shape the JSON should have, e.g.
 // request<AgentReport>(...).
-// WHY a generic request<T> helper (cross-Q): fetch + JSON headers + error mapping is written once;
-// each endpoint below is then a one-liner with a typed result.
+// WHY a generic request<T> helper: fetch + JSON headers + error mapping is written once; each
+// endpoint below is then a one-liner with a typed result.
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // Declared first so it can be used after the try/catch.
   let res: Response;
@@ -112,8 +108,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 // The `api` object: one typed function per backend endpoint. Hooks call these.
-// WHY a plain object of functions (cross-Q): simple to import (`api.systemHealth()`), easy to mock
-// in tests, no class or state needed.
+// WHY a plain object of functions: simple to import (`api.systemHealth()`), easy to mock in tests,
+// no class or state needed.
 export const api = {
   // Poll target for the backend-status indicator.
   vitals: () => request<Vitals>("/api/vitals"),

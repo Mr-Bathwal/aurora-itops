@@ -4,15 +4,11 @@
 // =====================================================================================
 // USAGE: node scripts/seed-shot.mjs <url> <out.png> [--w 1600] [--hover <sel>] [--clip <sel>]
 // [--scroll <sel>] [--n 34]
-// KEYWORDS: playwright addInitScript (runs BEFORE the app boots so Zustand persist rehydrates from
-// the seeded localStorage key 'aurora-ops-activity'), a seeded LCG pseudo-random generator
-// (reproducible fake data), fake run entries across 14 days, hover capture, element-clip
-// screenshots, overlay scrollbars only paint during a scroll.
-// CROSS-Q: WHY never fullPage for charts?  A: fullPage resizes the viewport, recharts re-measures
+// DESIGN NOTE: WHY never fullPage for charts? FullPage resizes the viewport, recharts re-measures
 // and restarts its entrance animation, and the series is captured before it has drawn - it looks
-// like an empty chart (the warning above). WHY forward slashes in the Chrome path?  A: backslashes
-// in a JS string literal eat the next character. NOTE: the entries are FAKE test data for
-// screenshots only.
+// like an empty chart (the warning above). WHY forward slashes in the Chrome path? Backslashes in a
+// JS string literal eat the next character. NOTE: the entries are FAKE test data for screenshots
+// only.
 /** Screenshots a route with the activity store pre-seeded, so dashboard panels can be
  * reviewed with data in them. Seeding happens in an init script (before the app boots) so
  * zustand's persist rehydrates from it rather than racing it.

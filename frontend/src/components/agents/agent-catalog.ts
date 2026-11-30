@@ -1,9 +1,7 @@
 // FILE: src/components/agents/agent-catalog.ts - THE AGENT ROSTER AS DATA (name, icon, colour,
 // blurb, whether it is wired to a real endpoint, two display meters)
-// KEYWORDS: static typed data, a tuple type for exactly-two meters, `runnable: RunnableAgent |
-// null` (live vs standby), single source of truth consumed by the /agents page and FleetCard.
-// HONEST NOTE: the meter values (e.g. 'Coverage 96', 'Confidence 88') are DEMO numbers hard-coded
-// here, not live measurements. Only the first three agents (health, log, backup) call real backend
+// NOTE: the meter values (e.g. 'Coverage 96', 'Confidence 88') are DEMO numbers hard-coded here,
+// not live measurements. Only the first three agents (health, log, backup) call real backend
 // endpoints; the other five are 'standby' tiles.
 // Type-only import of the icon-name union (no runtime cost).
 import type { AgentIconName } from "@/components/agents/agent-icon";
@@ -29,8 +27,8 @@ export type CatalogAgent = {
   meters: [{ label: string; value: number }, { label: string; value: number }];
 };
 
-// WHY a data file (cross-Q): the UI is a pure function of this list - adding an agent is adding an
-// object, no JSX changes.
+// WHY a data file: the UI is a pure function of this list - adding an agent is adding an object, no
+// JSX changes.
 /** The deployed fleet. Three agents call real endpoints; the rest are provisioned tiles
  * that report their standby posture rather than pretending to run. */
 // The roster. Order = display order.

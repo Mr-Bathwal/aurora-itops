@@ -1,6 +1,5 @@
 // FILE: src/hooks/use-spotlight.ts - a GLOBAL mouse-follow glow for every element with the CSS
-// class `.spot`. KEYWORDS: one document-level listener (event delegation), Element.closest, CSS
-// custom properties (--mx / --my) driving a radial-gradient.
+// class `.spot`.
 // 'use client'.
 "use client";
 

@@ -2,10 +2,6 @@
 // FILE: src/components/activity/activity-charts.tsx  -  TWO RECHARTS CHARTS: "Top agent performers"
 // (bar) and "Outcome breakdown" (donut)
 // =====================================================================================
-// KEYWORDS: Recharts (declarative SVG charts: ResponsiveContainer, BarChart, PieChart, Cell,
-// Tooltip), useMemo for derived chart data, framer-motion useInView(once) so the chart mounts and
-// ANIMATES only when scrolled into view,
-//           custom Tooltip component, empty state, color-coded data (fill per datum).
 // 'use client': Recharts and useInView need the browser.
 "use client";
 
@@ -13,8 +9,8 @@
 import { useMemo, useRef } from "react";
 // framer-motion's useInView: returns true once the referenced element is on screen.
 import { useInView } from "framer-motion";
-// Recharts building blocks. WHY Recharts (cross-Q): declarative React components over SVG,
-// responsive out of the box, good enough for dashboards without hand-writing D3.
+// Recharts building blocks. WHY Recharts: declarative React components over SVG, responsive out of
+// the box, good enough for dashboards without hand-writing D3.
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, PieChart, Pie, Cell } from "recharts";
 // Store lookups: display names and accent colours per agent.
 import { AGENT_LABELS, AGENT_COLOR, type ActivityEntry, type AgentKey } from "@/lib/activity-store";
@@ -48,8 +44,8 @@ export function AgentPerformersChart({ entries }: { entries: ActivityEntry[] }) 
   // ref on the wrapper so useInView can watch it.
   const ref = useRef<HTMLDivElement>(null);
   // once: true = flip to true the first time it is visible and stay true; margin '-60px' = wait
-  // until it is 60px INSIDE the viewport. WHY (cross-Q): Recharts animates on mount, so mounting it
-  // only when visible makes the draw-in animation actually be seen.
+  // until it is 60px INSIDE the viewport. WHY: Recharts animates on mount, so mounting it only when
+  // visible makes the draw-in animation actually be seen.
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   // byAgent: aggregate runs per agent (recomputed only when `entries` changes).

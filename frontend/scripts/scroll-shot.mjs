@@ -4,9 +4,6 @@
 // =====================================================================================
 // USAGE: node scripts/scroll-shot.mjs <url> <selector> <outDir> [--w 1600] [--n 5] [--start -0.75]
 // [--span 1.2]
-// KEYWORDS: window.scrollTo + waitForTimeout, element bounding box clips (never fullPage, which
-// would resize the viewport and restart animations), progress p = i/(N-1) walking the section from
-// entering to leaving the viewport.
 /** Capture a scroll-driven section at several scroll positions, to verify motion that only
  * exists as a function of scroll.
  *

@@ -1,14 +1,10 @@
 // FILE: src/app/run/page.tsx - the /run route as a SERVER COMPONENT that reads the URL's query
 // string and passes it to the Client Component.
-// KEYWORDS: Server Component (no 'use client'), async page, `searchParams` is a PROMISE in this
-// Next.js version (must be awaited), props down to RunPageClient, ?tab= / ?autorun=1 deep links
-// (used by the search palette, fleet cards, auto-run).
 // The interactive client half (state, hooks, animations).
 import { RunPageClient } from "./run-page-client";
 
-// WHY server-side searchParams and not useSearchParams (cross-Q, see the note): the docs'
-// alternative needs a Suspense boundary that stays unresolved here, and this route needs the tab
-// BEFORE first paint.
+// WHY server-side searchParams and not useSearchParams: the docs' alternative needs a Suspense
+// boundary that stays unresolved here, and this route needs the tab BEFORE first paint.
 /** Reads the query string on the server and hands it down as props. The docs' alternative —
  * `useSearchParams` inside a Suspense boundary — leaves the boundary unresolved here, and
  * this route needs the tab before first paint anyway. */

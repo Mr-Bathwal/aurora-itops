@@ -3,9 +3,9 @@
 // Reusable full-bleed background component (image + opacity + scrim).
 import { SkyBackdrop } from "@/components/aurora/sky-backdrop";
 
-// WHY a light scrim (cross-Q): everything with small text (rail, trace, report) brings its OWN
-// opaque surface, so the sky can stay visible; only the heading sits on bare background and needs
-// the dark patch.
+// WHY a light scrim: everything with small text (rail, trace, report) brings its OWN opaque
+// surface, so the sky can stay visible; only the heading sits on bare background and needs the dark
+// patch.
 /** The constellation field behind /run.
  *
  * The console's right half has a hairline and no fill so this reads straight through it, which

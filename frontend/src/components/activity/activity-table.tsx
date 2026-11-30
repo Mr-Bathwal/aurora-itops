@@ -1,9 +1,7 @@
 // FILE: src/components/activity/activity-table.tsx - THE RUN-HISTORY TABLE (two variants: 'compact'
 // = time/agent/outcome, 'full' = timestamp/id/operator/agent/action/outcome)
-// KEYWORDS: presentational component, early returns for empty/compact, .map with key={e.id},
-// shadcn-style Table primitives (semantic <table>), badge component, defensive formatting.
-// Table primitives that render real <table>/<thead>/<tr>/<td> elements (WHY real tables, cross-Q:
-// screen readers and keyboard users get proper row/column semantics for free).
+// Table primitives that render real <table>/<thead>/<tr>/<td> elements (WHY real tables: screen
+// readers and keyboard users get proper row/column semantics for free).
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 // StatusBadge: coloured chip for ok / warn / crit.
 import { StatusBadge } from "@/components/aurora/status";

@@ -2,16 +2,11 @@
 // FILE: src/components/auto-remediate/workflow-chart.tsx  -  THE 4-ROW "WORKFLOW" TIMELINE FOR THE
 // LAST AUTO-REMEDIATION RUN
 // =====================================================================================
-// KEYWORDS: derived row statuses (queued | running | done | skipped), lookup table (STATUS_META),
-// custom hook useElapsed (timer that only sets state inside a timer callback), accordion rows with
-// AnimatePresence height animation,
-//           staggered entrance (delay = index x 0.05 capped), honest UI: shows only what the
-// backend actually returned.
-// HONEST DESIGN NOTE (cross-Q): /api/auto-remediate is ONE request that returns the FINISHED chain,
-// so during a run there is no true per-stage progress - every stage says 'in flight' and only the
-// elapsed clock is live. To resolve rows one by one the backend would have to stream (SSE from
-// auto_ops.py after each node); this component already takes per-row statuses so that change would
-// not need a rewrite.
+// DESIGN NOTE: /api/auto-remediate is ONE request that returns the FINISHED chain, so during a run
+// there is no true per-stage progress - every stage says 'in flight' and only the elapsed clock is
+// live. To resolve rows one by one the backend would have to stream (SSE from auto_ops.py after
+// each node); this component already takes per-row statuses so that change would not need a
+// rewrite.
 // 'use client'.
 "use client";
 
@@ -54,9 +49,9 @@ const STATUS_META: Record<RowStatus, { icon: typeof Check; tone: string; label: 
   skipped: { icon: MinusCircle, tone: "text-muted-foreground", label: "Skipped" },
 };
 
-// WHY startedAt is passed IN (cross-Q, see the note): an effect that resets its own clock must call
-// setState synchronously, which is the cascading-render pattern the React Compiler lint rule
-// forbids; the start time belongs to the click event anyway.
+// WHY startedAt is passed IN: an effect that resets its own clock must call setState synchronously,
+// which is the cascading-render pattern the React Compiler lint rule forbids; the start time
+// belongs to the click event anyway.
 /** `startedAt` is stamped by the caller in the click handler rather than here in an effect.
  * An effect that resets its own clock has to setState synchronously to do it, which is the
  * cascading-render pattern the compiler's lint rule exists to stop; the timestamp belongs to

@@ -1,20 +1,17 @@
 // FILE: src/components/run/agent-tabs.tsx - THE TAB BAR ON /run (System Health | Log Analyzer |
 // Backup & DR | Orchestrator)
-// KEYWORDS: base-ui Tabs primitive (accessible: keyboard arrows, roles), `as const` + derived union
-// types, TYPE GUARDS (`value is X`), framer-motion `layoutId` (shared-element animation of the
-// active pill), controlled component.
 // 'use client': interactive + animated.
 "use client";
 
-// base-ui's unstyled, accessible Tabs (renamed TabsPrimitive). WHY a primitive library (cross-Q):
-// keyboard navigation, ARIA roles and focus handling come for free; we only add styling.
+// base-ui's unstyled, accessible Tabs (renamed TabsPrimitive). WHY a primitive library: keyboard
+// navigation, ARIA roles and focus handling come for free; we only add styling.
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 // framer-motion for the sliding highlight.
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
-// WHY the orchestrator is last and separated (cross-Q): it is not a fourth agent, it is a way INTO
-// the other three.
+// WHY the orchestrator is last and separated: it is not a fourth agent, it is a way INTO the other
+// three.
 /** Three specialists and, at the end, the one that picks a specialist for you. The
  * orchestrator sits last and behind a separator because it is a different kind of thing —
  * not a fourth agent, but a way into the other three. */
@@ -32,8 +29,8 @@ const TABS = [
 // sync).
 export type RunTabValue = (typeof TABS)[number]["value"];
 
-// WHY a second type (cross-Q): only three tabs are real agents - useRunAgent and the
-// plan/suggestion tables are keyed by exactly those.
+// WHY a second type: only three tabs are real agents - useRunAgent and the plan/suggestion tables
+// are keyed by exactly those.
 /** The three that are actually agents — `useRunAgent` and the plan/suggestion tables are
  * keyed by this, and the orchestrator has none of those. */
 // Exclude<Union, 'x'> = the union without 'x'.

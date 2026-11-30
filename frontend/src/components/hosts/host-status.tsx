@@ -1,8 +1,5 @@
 // FILE: src/components/hosts/host-status.tsx - SHARED VISUAL VOCABULARY FOR A HOST (status pill,
 // connection badge, 'seen 3m ago')
-// KEYWORDS: lookup table (Record<Union, config>) instead of if/else chains, `as const`,
-// accessibility (colour is never the only signal), presentational components, relative time
-// formatting.
 // 'use client': kept for consistency with the other UI components (this file has no hooks itself).
 "use client";
 
@@ -11,8 +8,8 @@ import { Cloud, HardDrive, Terminal } from "lucide-react";
 // Types only (`import type`): erased at build time, they add no code to the bundle.
 import type { ConnectionType, HostStatus } from "@/lib/control-api";
 
-// WHY a dot AND a text label (cross-Q): colour alone fails for people with colour-vision deficiency
-// (~8% of men), and 'which server is broken' is exactly what you cannot afford to misread.
+// WHY a dot AND a text label: colour alone fails for people with colour-vision deficiency (~8% of
+// men), and 'which server is broken' is exactly what you cannot afford to misread.
 /** Shared vocabulary for how a host is doing and how it is reached.
  *
  * Both dots carry a shape or a label as well as a colour. Colour alone fails for the ~8% of
@@ -70,8 +67,8 @@ export function ConnectionBadge({ type }: { type: ConnectionType }) {
   );
 }
 
-// WHY relative time (cross-Q): 'what matters is whether the host checked in recently enough to
-// trust the reading', not the exact timestamp.
+// WHY relative time: 'what matters is whether the host checked in recently enough to trust the
+// reading', not the exact timestamp.
 /** "3 minutes ago". Relative because the absolute timestamp is never the question — what you
  * want to know is whether this host checked in recently enough to trust the reading. */
 // relativeTime(iso): ISO date string -> '12s ago' / '3m ago' / '5h ago' / '2d ago'.

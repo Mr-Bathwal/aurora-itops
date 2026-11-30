@@ -5,8 +5,8 @@
 // STATUS NOTE: the whole src/components/three/orchestration/* set is an OPTIONAL 3D version of the
 // dashboard orchestration graph; its entry component (orchestration-showcase.tsx) is NOT imported
 // by any page, so none of it is currently mounted.
-// CROSS-Q: WHY procedural drift?  A: gives the scene life without authoring an animation. WHY damp?
-// A: smooth, frame-rate-independent following of the target.
+// DESIGN NOTE: WHY procedural drift? Gives the scene life without authoring an animation. WHY damp?
+// Smooth, frame-rate-independent following of the target.
 "use client";
 
 import { useFrame } from "@react-three/fiber";

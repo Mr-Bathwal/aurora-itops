@@ -2,13 +2,10 @@
 // FILE: src/components/home/fleet-overview-panel.tsx  -  THE "FLEET OVERVIEW" card shown beside the
 // 3D orchestration scene in the landing hero
 // =====================================================================================
-// KEYWORDS: useInView(once) + useCountUp (number counts up when the panel scrolls into view),
-// inline-style bar heights with CSS transitions + staggered transitionDelay, small presentational
-// StatTile.
-// HONEST NOTE: EVERY NUMBER HERE IS HARD-CODED MARKETING DATA (92 / 100 'Auto-resolved', '8 Agents
-// live', '4.5h Saved / wk', and the bar profile RHYTHM). The landing page has no backend to read,
-// so this is an illustration of the product, not live telemetry - the file's own comment says so.
-// CROSS-Q: WHY animate the bars with a CSS transition on `height`?  A: set the height from 0% to
+// NOTE: EVERY NUMBER HERE IS HARD-CODED MARKETING DATA (92 / 100 'Auto-resolved', '8 Agents live',
+// '4.5h Saved / wk', and the bar profile RHYTHM). The landing page has no backend to read, so this
+// is an illustration of the product, not live telemetry - the file's own comment says so.
+// DESIGN NOTE: WHY animate the bars with a CSS transition on `height`? Set the height from 0% to
 // the value when inView flips - the browser does the animation, no JS timer. WHY useInView once?
 // A: count up and grow only the first time it appears.
 // 'use client': hooks (refs, in-view detection, count-up).

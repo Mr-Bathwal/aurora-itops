@@ -2,11 +2,8 @@
 // FILE: ui/card.tsx  -  CARD + HEADER / TITLE / DESCRIPTION / ACTION / CONTENT / FOOTER (shadcn
 // layout primitives)
 // =====================================================================================
-// KEYWORDS: compound components (many small components that compose a card), data-slot attributes,
-// CSS variable --card-spacing, container queries (@container/card-header), group-
-// data-[size=sm]/card (child reacts to parent's data attribute), cn().
-// CROSS-Q: WHY many small components instead of one with props?  A: each region can be omitted or
-// reordered, and each takes its own className. WHY a data-size attribute + group selectors?  A: the
+// DESIGN NOTE: WHY many small components instead of one with props? Each region can be omitted or
+// reordered, and each takes its own className. WHY a data-size attribute + group selectors? The
 // parent's size switches every child's spacing/text size without prop drilling.
 import * as React from "react"
 

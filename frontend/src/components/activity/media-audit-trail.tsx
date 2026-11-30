@@ -1,6 +1,5 @@
 // FILE: src/components/activity/media-audit-trail.tsx - a 2x2 grid of short looping video previews,
-// one per kind of fix. KEYWORDS: static data array, VideoTile (plays on hover only), lazy media,
-// .map with key.
+// one per kind of fix.
 // 'use client': the VideoTile controls playback in the browser.
 "use client";
 
@@ -16,8 +15,8 @@ const MEDIA = [
   { src: "/media/video/library/fiber-optic-glow.mp4", event: "Network path reconfigured", agent: "Log Analyzer", type: "Network Reconfiguration [Local Video]" },
 ];
 
-// WHY play on hover only (cross-Q): autoplaying four videos costs bandwidth and CPU; hover-to-play
-// keeps the page fast by default.
+// WHY play on hover only: autoplaying four videos costs bandwidth and CPU; hover-to-play keeps the
+// page fast by default.
 /** "Media Audit Trail" bento panel — a grid of locally-stored video previews, one per
  * kind of fix/event, muted and playing only on hover to keep the page light by default. */
 // Component: purely presentational.
