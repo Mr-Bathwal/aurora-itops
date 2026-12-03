@@ -1,7 +1,7 @@
 # =====================================================================================
 # FILE: agents.py - THE THREE SPECIALIST ReAct AGENTS AND THEIR 33 TOOLS
 # =====================================================================================
-# WHAT IT IS: the model (Groq, Llama 3.3 70B), the TOOLS (plain Python functions the model may call)
+# WHAT IT IS: the model (on Groq; see GROQ_MODEL below), the TOOLS (plain Python functions the model may call)
 # and three
 # ReAct agents built from them. Read this file in this order:
 #   1) line ~79  `llm`  the one shared model
@@ -74,9 +74,12 @@ from langgraph.prebuilt import create_react_agent
 
 # Read GROQ_API_KEY (and other settings) from .env into the process environment.
 load_dotenv()
-# THE MODEL: Llama 3.3 70B on Groq. temperature=0 makes answers as repeatable as possible. All three
-# agents share this one object.
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+# THE MODEL, served by Groq. Default: openai/gpt-oss-120b. Set GROQ_MODEL to use another Groq model
+# (Groq retired the original llama-3.3-70b-versatile in August 2026, so a model name can go out of
+# date: changing this variable on the host avoids a code change). temperature=0 makes answers as
+# repeatable as possible. All three agents share this one object.
+GROQ_MODEL = os.environ.get("GROQ_MODEL") or "openai/gpt-oss-120b"
+llm = ChatGroq(model=GROQ_MODEL, temperature=0)
 
 # TOOLS: each @tool function below is one thing the model is ALLOWED to do. This list is the agent's
 # whole permission set.

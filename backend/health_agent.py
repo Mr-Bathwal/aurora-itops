@@ -62,7 +62,7 @@ from langchain_core.tools import StructuredTool
 # repeat -> answer).
 from langgraph.prebuilt import create_react_agent
 
-# `llm` = the shared ChatGroq model (llama-3.3-70b-versatile, temperature 0) defined in agents.py.
+# `llm` = the shared ChatGroq model (GROQ_MODEL, temperature 0) defined in agents.py.
 from agents import llm
 # The transport classes from transport.py: this file never needs to know which kind it is using.
 from transport import LocalTransport, Transport, TransportError

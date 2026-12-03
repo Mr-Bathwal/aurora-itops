@@ -17,8 +17,8 @@ from langchain_core.messages import HumanMessage
 
 # Load the environment variables.
 load_dotenv()
-# Create the model client: llama-3.3-70b-versatile, temperature 0 (repeatable answers).
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+# Create the model client: GROQ_MODEL (default openai/gpt-oss-120b), temperature 0 (repeatable answers).
+llm = ChatGroq(model=os.environ.get("GROQ_MODEL") or "openai/gpt-oss-120b", temperature=0)
 
 # invoke() makes one blocking request to the model.
 response = llm.invoke([HumanMessage(content="Say hello in one short sentence.")])

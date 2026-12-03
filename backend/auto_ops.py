@@ -35,7 +35,7 @@ from langchain_core.messages import HumanMessage
 # nodes).
 from langgraph.graph import StateGraph, START, END
 # run_log_analyzer / run_backup_dr: the two ReAct AGENTS from agents.py. `llm` is the shared Groq
-# LLAMA 3.3 70B model.
+# model (see GROQ_MODEL in agents.py).
 from agents import run_log_analyzer, run_backup_dr, llm
 
 # The shared STATE: one dictionary-like object every node can READ and every node returns UPDATES

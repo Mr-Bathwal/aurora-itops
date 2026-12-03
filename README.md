@@ -74,7 +74,7 @@ service with the settings below, and asks only for your `GROQ_API_KEY`.
 | `PYTHON_VERSION` | `3.11.9` (any 3.11 works) |
 | `GROQ_API_KEY` | your key from console.groq.com |
 
-Optional: `ITOPS_SECRET_KEY` (encrypts stored SSH credentials; generate one with
+Optional: `GROQ_MODEL` (the Groq model name; default `openai/gpt-oss-120b`), `ITOPS_SECRET_KEY` (encrypts stored SSH credentials; generate one with
 `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`) and
 `ITOPS_PUBLIC_URL` (on Render the service's own address is detected automatically).
 
@@ -136,7 +136,7 @@ installable on a managed corporate endpoint.
 
 | Dependency | Type | Notes |
 |---|---|---|
-| **Groq API** | External | The only one. Runs `llama-3.3-70b-versatile`. Swappable for a local model in one line. |
+| **Groq API** | External | The only one. Runs `openai/gpt-oss-120b` by default; set `GROQ_MODEL` for another Groq model (Groq retired the original `llama-3.3-70b-versatile` in August 2026). Swappable for a local model in one line. |
 | **SQLite** | Local file | Not a database server. No credentials, no connection string. |
 
 No cloud database, no other API keys, no telemetry. CPU, memory, disk and log readings come

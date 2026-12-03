@@ -173,7 +173,8 @@ def run_with_trace(agent, messages):
         return (
             [{"type": "tool_error", "name": "agent", "content": str(exc)}],
             "The agent hit an error mid-run and couldn't finish this request "
-            "(often a rate limit or a malformed generated snippet) — please try again.",
+            "(often a rate limit or a malformed generated snippet) — please try again. "
+            f"Details: {str(exc)[:240]}",
         )
     # Build the trace from the message history.
     trace = []
