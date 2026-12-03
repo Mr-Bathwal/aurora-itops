@@ -12,7 +12,7 @@
 #   5) line ~1169 Log Analyzer agent     (7 tools)  READ-ONLY + a path guard so it can never read
 # .env
 #   6) line ~1515 Backup & DR agent      (8 tools)  the ONLY agent that can change anything
-# NOTE: this module also has Windows-specific pieces (C:\ disk path, a Windows diagnostic menu). The
+# NOTE: this module also has a Windows-specific piece (the diagnostic command menu). The
 # host-aware,
 #       cross-platform path is health_agent.py + probes.py + transport.py.
 # ast: Python's own syntax-tree parser. Used to INSPECT model-written code before running it (the
@@ -109,9 +109,9 @@ def get_memory_usage() -> str:
 @tool
 def get_disk_usage() -> str:
     """Returns the current disk usage of the main drive."""
-    # Windows path (C:\). On Linux/macOS this would be '/'. The host-aware version (probes.py)
-    # handles both.
-    disk = psutil.disk_usage("C:\\")   # use "/" instead of "C:\\" on Mac/Linux
+    # Main drive: C:\ on Windows, the root filesystem '/' on Linux and macOS (so this also works on a
+    # Linux host such as a cloud server). The host-aware version (probes.py) does the same.
+    disk = psutil.disk_usage("C:\\" if os.name == "nt" else "/")
     return f"Disk usage: {disk.percent}% ({disk.used // (1024**3)} GB of {disk.total // (1024**3)} GB used)"
 
 # Next tool: swap (overflow memory used when RAM is full).

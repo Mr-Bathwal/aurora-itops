@@ -2,9 +2,8 @@
 // FILE: hooks/use-backend-status.ts  -  POLL THE BACKEND EVERY 15 SECONDS (online / offline /
 // unknown)
 // =====================================================================================
-// NOTE: it calls api.vitals(), a legacy endpoint that uses a Windows disk path, so on Linux/macOS
-// it fails and the
-//       indicator shows offline even though the server is running.
+// NOTE: it calls api.vitals(), which reads CPU, memory and disk of the machine the backend runs on
+// (the disk path is chosen per operating system, so it works on Windows, Linux and macOS).
 // 'use client': uses hooks.
 // WHY polling a cheap endpoint to learn 'online': there is no push channel, and /api/vitals is a
 // few-millisecond read, so a 15 s ping is the simplest reliable heartbeat for the status dot in the

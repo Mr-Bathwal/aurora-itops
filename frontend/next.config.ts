@@ -6,8 +6,23 @@
 // Import the type only (no runtime cost).
 import type { NextConfig } from "next";
 
+// BACKEND_URL (optional): the public address of the FastAPI backend, e.g. https://aurora-ops.onrender.com.
+// Set it on the host (Vercel) and the browser talks to THIS site only: Next forwards every /api/* request
+// to the backend (see rewrites below). That keeps the login cookie same-site, so it works in every
+// browser and no CORS setup is needed. Leave it unset for local development (the app then calls
+// http://localhost:8000 directly, exactly as before).
+const BACKEND_URL = (process.env.BACKEND_URL ?? "").replace(/\/+$/, "");
+
 // The config object, typed so the editor checks every option.
 const nextConfig: NextConfig = {
+  // With BACKEND_URL set, the two API clients (src/lib/api.ts and src/lib/control-api.ts) must use
+  // relative URLs. They read NEXT_PUBLIC_API_URL, and "" means "same origin". Without BACKEND_URL the
+  // value is left alone, so local development and any explicit NEXT_PUBLIC_API_URL keep working.
+  env: BACKEND_URL ? { NEXT_PUBLIC_API_URL: "" } : {},
+  // Forward /api/* to the backend when BACKEND_URL is set (a server-side proxy, invisible to the browser).
+  async rewrites() {
+    return BACKEND_URL ? [{ source: "/api/:path*", destination: `${BACKEND_URL}/api/:path*` }] : [];
+  },
   // next/image options.
   images: {
     /* WebP only, deliberately — not the AVIF-then-WebP pair.

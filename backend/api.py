@@ -204,9 +204,9 @@ def get_vitals():
         # CPU percent measured over 0.3 s.
         "cpu": psutil.cpu_percent(interval=0.3),
         "memory": psutil.virtual_memory().percent,
-        # NOTE: 'C:\' is a Windows path. On Linux/macOS this raises, so this legacy route is
-        # Windows-only (the host-aware routes in control_api.py are cross-platform).
-        "disk": psutil.disk_usage("C:\\").percent,
+        # Main drive: C:\ on Windows, the root filesystem '/' on Linux and macOS, so this route (the
+        # console's status-dot poll) also works when the backend runs on a Linux server.
+        "disk": psutil.disk_usage("C:\\" if os.name == "nt" else "/").percent,
     }
 
 

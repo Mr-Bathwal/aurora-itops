@@ -50,6 +50,50 @@ The database is a SQLite file created on first run — nothing to install or mig
 
 ---
 
+## Deploy a live copy (Render + Vercel)
+
+The console is a Next.js app (Vercel). The backend is a long-running FastAPI process with a SQLite
+file and a background collector, so it runs on a normal web-service host such as Render, not on
+Vercel's serverless functions. Vercel forwards `/api/*` to the backend, so the browser only ever
+talks to one site: the login cookie stays same-site (works in every browser) and no CORS setup is
+needed.
+
+**1. Backend (Render, free web service)** — New → Web Service → connect this repo.
+
+| Setting | Value |
+|---|---|
+| Root Directory | `backend` |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `uvicorn api:app --host 0.0.0.0 --port $PORT` |
+| Health Check Path | `/api/health` |
+| `PYTHON_VERSION` | `3.11.9` (any 3.11 works) |
+| `GROQ_API_KEY` | your key from console.groq.com |
+| `ITOPS_SECRET_KEY` | `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` |
+| `ITOPS_PUBLIC_URL` | the service's own `https://….onrender.com` address (add it after the first deploy) |
+
+**2. Frontend (Vercel)** — Add New → Project → import this repo.
+
+| Setting | Value |
+|---|---|
+| Root Directory | `frontend` |
+| Framework Preset | Next.js (detected) |
+| `BACKEND_URL` | the Render address, e.g. `https://aurora-ops.onrender.com` (no trailing slash) |
+
+`BACKEND_URL` is read at build time: after changing it, redeploy.
+
+Things to know on a free host:
+
+- The free backend sleeps after a quiet period, so the first request can take about a minute. Open
+  the site once before sharing it.
+- The SQLite file lives on the instance's disk, which is wiped on every restart or redeploy. Accounts
+  and history reset; sign up again. Use a persistent disk or a hosted database for anything lasting.
+- The agents inspect the machine the backend runs on, so on a live copy the "System Health" agent
+  reports on the cloud container, not on your computer. Connect your own machine from `/hosts`.
+- Set `ITOPS_REQUIRE_AUTH=1` on the backend to make the agent routes require a login. Left off,
+  anyone with the link can use your Groq quota.
+
+---
+
 ## What it does
 
 | Agent | Tools | Can it change anything? |
