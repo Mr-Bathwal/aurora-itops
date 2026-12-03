@@ -144,7 +144,7 @@ export default function AutoRemediatePage() {
           separates from the story half the way the home page's chapters do. */}
       {/* CHAPTERS 3 + 4: a 'raised' band (slightly lighter, translucent so the backdrop */}
       {/* shows through). */}
-      <SectionBand tone="raised" className="-mb-36 bg-[rgba(12,15,20,0.68)] backdrop-blur-[2px]">
+      <SectionBand tone="raised" className="-mb-36 bg-[rgba(12,15,20,0.68)]">
         <SectionHeading
           eyebrow="Run it"
           sub="Send one message and four stages answer — the diagnosis, the routing decision, the fix if one was needed, and the supervisor's verdict."

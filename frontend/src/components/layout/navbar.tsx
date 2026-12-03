@@ -167,14 +167,14 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const floating = pathname === "/" && !scrolled && !mobileOpen;
 
   // RENDER: a sticky <header> (stays at the top while scrolling). Background classes switch between
-  // transparent (floating) and translucent blurred glass (backdrop-blur).
+  // transparent (floating) and a translucent dark bar (no backdrop blur: a sticky blur is redrawn on every scroll frame).
   return (
     <header
       className={cn(
         "relative sticky top-0 z-50 transition-colors duration-300",
         floating
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-white/8 bg-[rgba(6,6,16,0.82)] backdrop-blur-2xl"
+          : "border-b border-white/8 bg-[rgba(6,6,16,0.92)]"
       )}
     >
       {/* Thin animated flow line under the bar (not shown while floating). */}

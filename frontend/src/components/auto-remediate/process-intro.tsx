@@ -475,7 +475,7 @@ export function ProcessIntro() {
             setSpot({ x: e.clientX - r.left, y: e.clientY - r.top });
           }}
           onPointerLeave={() => setSpot(null)}
-          className="group relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-[rgba(8,12,18,0.62)] p-5 backdrop-blur-xl transition-[border-color,box-shadow] duration-500 hover:border-brand-2/25 hover:shadow-[0_28px_70px_-40px_rgba(52,245,197,0.4)] sm:p-7"
+          className="group relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-[rgba(8,12,18,0.8)] p-5 transition-[border-color,box-shadow] duration-500 hover:border-brand-2/25 hover:shadow-[0_28px_70px_-40px_rgba(52,245,197,0.4)] sm:p-7"
         >
           {/* The wash. Mint into blue where the reference put red — same composition, our
               colours, and low enough that the plexus behind still reads through. */}
@@ -535,7 +535,7 @@ export function ProcessIntro() {
         transition={{ duration: 0.6, delay: 0.3 }}
         className="mt-7 flex justify-end"
       >
-        <div className="flex items-center gap-3 rounded-full border border-white/[0.07] bg-[rgba(8,12,18,0.6)] py-1.5 pl-1.5 pr-4 backdrop-blur-xl">
+        <div className="flex items-center gap-3 rounded-full border border-white/[0.07] bg-[rgba(8,12,18,0.8)] py-1.5 pl-1.5 pr-4">
           <span className="grid size-8 place-items-center rounded-full bg-grad text-[11px] font-bold text-[#0c0f14]">
             GB
           </span>

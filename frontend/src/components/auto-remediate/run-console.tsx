@@ -170,7 +170,7 @@ export function RunConsole({
 
   // RENDER: transcript area (scrolls) above a composer.
   return (
-    <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[rgba(8,11,18,0.6)] backdrop-blur-xl">
+    <div className="overflow-hidden rounded-[24px] border border-white/10 bg-[rgba(8,11,18,0.8)]">
       {/* Transcript */}
       {/* Transcript: fixed max height (560px) with its own scrollbar. */}
       <div ref={scrollerRef} className="max-h-[560px] min-h-[320px] space-y-5 overflow-y-auto p-5 sm:p-6">

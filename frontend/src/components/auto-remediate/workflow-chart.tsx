@@ -276,7 +276,7 @@ export function WorkflowChart({
 
   // RENDER: panel = header (title, summary sentence, elapsed time, outcome chip) + the four rows.
   return (
-    <div className="rounded-[24px] border border-white/10 bg-[rgba(8,11,18,0.6)] p-5 backdrop-blur-xl sm:p-6">
+    <div className="rounded-[24px] border border-white/10 bg-[rgba(8,11,18,0.8)] p-5 sm:p-6">
       {/* Header row. */}
       <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/8 pb-4">
         <div className="min-w-0 flex-1">
