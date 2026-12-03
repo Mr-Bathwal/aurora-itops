@@ -58,7 +58,12 @@ Vercel's serverless functions. Vercel forwards `/api/*` to the backend, so the b
 talks to one site: the login cookie stays same-site (works in every browser) and no CORS setup is
 needed.
 
-**1. Backend (Render, free web service)** — New → Web Service → connect this repo.
+**1. Backend (Render, free web service)**
+
+*Quickest:* Render dashboard → New → **Blueprint** → pick this repo. It reads `render.yaml`, creates the
+service with the settings below, and asks only for your `GROQ_API_KEY`.
+
+*Or set it up by hand:* New → Web Service → connect this repo.
 
 | Setting | Value |
 |---|---|
@@ -68,8 +73,10 @@ needed.
 | Health Check Path | `/api/health` |
 | `PYTHON_VERSION` | `3.11.9` (any 3.11 works) |
 | `GROQ_API_KEY` | your key from console.groq.com |
-| `ITOPS_SECRET_KEY` | `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` |
-| `ITOPS_PUBLIC_URL` | the service's own `https://….onrender.com` address (add it after the first deploy) |
+
+Optional: `ITOPS_SECRET_KEY` (encrypts stored SSH credentials; generate one with
+`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`) and
+`ITOPS_PUBLIC_URL` (on Render the service's own address is detected automatically).
 
 **2. Frontend (Vercel)** — Add New → Project → import this repo.
 

@@ -1,0 +1,17 @@
+# Render Blueprint: creates the backend web service from this repo (Render dashboard -> New -> Blueprint).
+# Render asks for GROQ_API_KEY when you apply it; the key is stored on Render and never lives in git.
+# The Next.js frontend is deployed separately on Vercel (Root Directory: frontend), see README.md.
+services:
+  - type: web
+    name: aurora-ops-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GROQ_API_KEY
+        sync: false

@@ -67,6 +67,12 @@ def require_auth_enabled() -> bool:
     return os.environ.get("ITOPS_REQUIRE_AUTH", "").lower() in ("1", "true", "yes")
 
 
+# public_url: the address this backend is reachable at. ITOPS_PUBLIC_URL wins; on Render the platform
+# sets RENDER_EXTERNAL_URL itself, so a Render deploy needs no extra setting; otherwise localhost.
+def public_url(default: str = "") -> str:
+    return os.environ.get("ITOPS_PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL") or default
+
+
 # legacy_guard: a DEPENDENCY attached to the old single-machine endpoints in api.py.
 def legacy_guard(request: Request) -> Principal | None:
     """Attached to the original single-machine endpoints.
@@ -228,7 +234,7 @@ def _set_session_cookie(response: Response, token: str) -> None:
         httponly=True, samesite="lax",
         # secure only when the public URL is https. Setting it on plain http://localhost would make
         # the cookie vanish in development.
-        secure=os.environ.get("ITOPS_PUBLIC_URL", "").startswith("https"),
+        secure=public_url().startswith("https"),
         # Valid for 14 days; available on all paths.
         max_age=60 * 60 * 24 * 14, path="/",
     )
@@ -270,8 +276,8 @@ def add_agent_host(body: AgentHostBody, principal: Principal = Depends(current_u
     # Creates a 'pending' host row and a one-time token (60 minutes). Only the token's SHA-256 is
     # stored.
     host = hosts_repo.create_agent_host(principal.org_id, body.name, principal.user_id)
-    # The address the daemon must call back (ITOPS_PUBLIC_URL).
-    base = os.environ.get("ITOPS_PUBLIC_URL", "http://localhost:8000")
+    # The address the daemon must call back (ITOPS_PUBLIC_URL, or the host's own address on Render).
+    base = public_url("http://localhost:8000")
     # A ready-to-paste install command for the customer.
     host["install_command"] = (
         f"python itops_agent.py --server {base} --token {host['enrol_token']}"
